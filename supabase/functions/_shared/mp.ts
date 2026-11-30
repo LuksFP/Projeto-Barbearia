@@ -103,8 +103,8 @@ export async function readState(state: string): Promise<OAuthState | null> {
  * configurado devolve null (não dá pra conferir) — o webhook não confia no
  * corpo de qualquer jeito: busca o pagamento na API do MP.
  */
-export async function webhookSignatureOk(req: Request, dataId: string): Promise<boolean | null> {
-  const secret = Deno.env.get('MP_WEBHOOK_SECRET')
+export async function webhookSignatureOk(req: Request, dataId: string, secretName = 'MP_WEBHOOK_SECRET'): Promise<boolean | null> {
+  const secret = Deno.env.get(secretName)
   const header = req.headers.get('x-signature')
   if (!secret || !header) return null
   const parts = Object.fromEntries(header.split(',').map(p => p.trim().split('=') as [string, string]))
