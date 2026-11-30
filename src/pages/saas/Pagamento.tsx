@@ -9,6 +9,8 @@ import { useSaasAccount } from '@/contexts/SaasAccountContext'
 import { SAAS_PLANS } from '@/types/saas'
 import type { SaasPlan } from '@/types/saas'
 import { motion } from 'framer-motion'
+import MpSubscription from '@/components/dashboard/MpSubscription'
+import { billingProvider } from '@/lib/billing'
 
 const Pagamento = () => {
   const navigate = useNavigate()
@@ -20,6 +22,7 @@ const Pagamento = () => {
   const [loading, setLoading] = useState(false)
   const prefetchedUrl = useRef<string | null>(null)
   const prefetchPromise = useRef<Promise<string | null> | null>(null)
+  const useMp = !!account && billingProvider(account, import.meta.env.VITE_SUBS_PROVIDER) === 'mp'
 
   // Só redireciona se não há sessão nem conta — evita redirect no intervalo pós-login
   useEffect(() => {
@@ -28,7 +31,8 @@ const Pagamento = () => {
 
   // Prefetch checkout URL no mount — guarda a Promise para o clique poder aguardá-la
   useEffect(() => {
-    if (!account || !accessToken) return
+    // No Mercado Pago nada é criado antes do clique (cada tentativa é uma assinatura)
+    if (!account || !accessToken || useMp) return
     const fnUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/billing-create-checkout`
     prefetchPromise.current = fetch(fnUrl, {
       method: 'POST',
@@ -46,7 +50,7 @@ const Pagamento = () => {
         return url
       })
       .catch(() => null)
-  }, [account, accessToken, plano])
+  }, [account, accessToken, plano, useMp])
 
   if (isLoading) return (
     <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">
@@ -161,6 +165,15 @@ const Pagamento = () => {
           </div>
 
           <h1 className="font-heading text-3xl tracking-wide text-white mb-3">PAGAMENTO</h1>
+          {useMp ? (
+            <>
+              <p className="text-white/65 text-sm font-body mb-6">
+                O pagamento é feito na página do Mercado Pago. Nenhum dado de cartão passa pelo nosso servidor.
+              </p>
+              <MpSubscription plan={planConfig.id} />
+            </>
+          ) : (
+          <>
           <p className="text-white/40 text-sm font-body mb-8">
             Você será redirecionado para o Stripe para finalizar com segurança.
             Nenhum dado de cartão trafega pelo nosso servidor.
@@ -191,6 +204,8 @@ const Pagamento = () => {
           <p className="text-white/15 text-xs font-body text-center mt-5">
             Processado pelo Stripe. Criptografia SSL. Não armazenamos dados de cartão.
           </p>
+          </>
+          )}
         </motion.div>
       </div>
     </div>

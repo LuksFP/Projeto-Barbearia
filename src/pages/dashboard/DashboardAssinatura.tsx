@@ -9,6 +9,10 @@ import {
 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { isDemoMode } from '@/lib/demo'
+import MpSubscription from '@/components/dashboard/MpSubscription'
+import { billingProvider } from '@/lib/billing'
+import { callBilling } from '@/lib/billingApi'
+import type { SaasPlan } from '@/types/saas'
 
 const STATUS_CONFIG = {
   pending:    { label: 'Aguardando pagamento',  color: 'text-amber-300',   bg: 'bg-amber-500/10 border-amber-500/20',   icon: Clock },
@@ -37,6 +41,13 @@ const DashboardAssinatura = () => {
   const [loading, setLoading] = useState(false)
   const [justUpgraded, setJustUpgraded] = useState(false)
   const [planChangedTo, setPlanChangedTo] = useState<string | null>(null)
+  const [mpNotice, setMpNotice] = useState('')
+  const [chosenPlan, setChosenPlan] = useState<SaasPlan | null>(null)
+  const returnedFromMp = searchParams.get('assinatura') === 'retorno'
+
+  useEffect(() => {
+    if (returnedFromMp) void refreshAccount()
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (searchParams.get('upgrade') === 'success') {
@@ -61,6 +72,29 @@ const DashboardAssinatura = () => {
   // Teste grátis, pendente ou cancelado: o caminho é o checkout do plano.
   const hasSubscription = ['active', 'past_due', 'cancelling'].includes(account.planStatus ?? '')
   const fmt = (v: number) => v.toFixed(2).replace('.', ',')
+  const useMp = billingProvider(account, import.meta.env.VITE_SUBS_PROVIDER) === 'mp'
+  const mpRunning = useMp && account.hasMpSubscription && (account.planStatus === 'active' || account.planStatus === 'past_due')
+  // Troca de plano numa assinatura viva do MP só depois da primeira cobrança aprovada
+  const mpLocked = mpRunning && (account.planStatus !== 'active' || !account.mpPaidAt)
+
+  const handleMpPlan = async (planId: SaasPlan) => {
+    setUpgradeError('')
+    setMpNotice('')
+    if (!mpRunning) { setChosenPlan(planId); window.scrollTo({ top: 0, behavior: 'smooth' }); return }
+    if (!accessToken) { setUpgradeError('Sessão expirada. Faça login novamente.'); return }
+    setUpgradeLoading(planId)
+    try {
+      await callBilling('billing-mp-manage', accessToken, { action: 'change', plan: planId })
+      await refreshAccount()
+      const price = (id: string) => SAAS_PLANS.find(p => p.id === id)?.price ?? 0
+      setMpNotice(price(planId) > price(account.plan ?? '')
+        ? 'Plano alterado. O acesso novo já está liberado, e o novo valor vem na próxima cobrança.'
+        : 'Mudança agendada. O plano muda quando a próxima cobrança, já no valor menor, for aprovada.')
+    } catch (e: unknown) {
+      setUpgradeError(e instanceof Error ? e.message : 'Erro ao trocar plano.')
+    }
+    setUpgradeLoading(null)
+  }
 
   const handleChangePlan = async (planId: string) => {
     if (isDemo) {
@@ -186,6 +220,13 @@ const DashboardAssinatura = () => {
         </div>
       )}
 
+      {mpNotice && (
+        <div className="flex items-center gap-3 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+          <p className="text-emerald-300 text-sm font-body">{mpNotice}</p>
+        </div>
+      )}
+
       {/* Card do plano atual */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
@@ -308,7 +349,13 @@ const DashboardAssinatura = () => {
 
         {/* Ações */}
         <div className="flex flex-col gap-2 pt-2 border-t border-[#252525]">
-          {hasSubscription ? (
+          {useMp ? (
+            (chosenPlan ?? account.plan) ? (
+              <MpSubscription plan={(chosenPlan ?? account.plan)!} returned={returnedFromMp} />
+            ) : (
+              <p className="text-white/55 text-xs font-body text-center">Escolha um plano abaixo pra voltar a usar o painel.</p>
+            )
+          ) : hasSubscription ? (
             <>
               <button
                 onClick={handleManageStripe}
@@ -372,7 +419,13 @@ const DashboardAssinatura = () => {
             </h2>
           </div>
           <p className="text-white/65 text-sm font-body">
-            {hasSubscription
+            {useMp
+              ? mpRunning
+                ? mpLocked
+                  ? 'A troca de plano libera com a assinatura ativa e a primeira cobrança aprovada.'
+                  : 'Subindo de plano, o acesso libera na hora e o novo valor vem na próxima cobrança. Descendo, o plano muda quando a cobrança menor for aprovada.'
+                : 'Escolha o plano e termine a assinatura no quadro acima.'
+              : hasSubscription
               ? 'Troque para qualquer plano. A diferença de valor é calculada proporcionalmente.'
               : 'Você vai pro pagamento do plano escolhido, sem passar por cadastro de novo.'}
           </p>
@@ -383,8 +436,8 @@ const DashboardAssinatura = () => {
               return (
                 <button
                   key={plan.id}
-                  onClick={() => handleChangePlan(plan.id)}
-                  disabled={upgradeLoading === plan.id}
+                  onClick={() => useMp ? void handleMpPlan(plan.id) : handleChangePlan(plan.id)}
+                  disabled={upgradeLoading !== null || mpLocked}
                   className="flex items-center justify-between p-4 rounded-xl border border-[#262626] bg-[#0f0f0f] hover:border-amber-500/30 hover:bg-amber-500/[0.03] transition-all group text-left disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <div>

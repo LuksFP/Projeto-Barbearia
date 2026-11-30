@@ -26,14 +26,15 @@ const Planos = () => {
   const [searchParams] = useSearchParams()
   const planoAtual = searchParams.get('plano') as SaasPlan | null
   const trialExpired = searchParams.get('trial') === 'expired'
-  const { account } = useSaasAccount()
+  const { account, hasActivePlan } = useSaasAccount()
 
   const handleSelect = (plan: SaasPlan) => {
     if (account) {
       // Já paga (ou está cancelando / com cobrança pendente): troca de plano é na Assinatura,
       // sem checkout novo. Teste grátis, pendente ou cancelado → checkout do plano escolhido.
       // Antes, quem estava no teste caía em /registrar e voltava pro painel sem pagar.
-      if (['active', 'past_due', 'cancelling'].includes(account.planStatus ?? '')) {
+      const blockedMp = account.planStatus === 'past_due' && account.hasMpSubscription && !hasActivePlan
+      if (!blockedMp && ['active', 'past_due', 'cancelling'].includes(account.planStatus ?? '')) {
         navigate('/dashboard/assinatura')
         return
       }

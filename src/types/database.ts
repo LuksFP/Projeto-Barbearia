@@ -1305,6 +1305,10 @@ export type Database = {
           created_at: string
           id: string
           last_login_at: string | null
+          mp_paid_at: string | null
+          mp_payer_email: string | null
+          mp_pending_plan: string | null
+          mp_preapproval_id: string | null
           owner_name: string
           past_due_since: string | null
           plan: string | null
@@ -1318,6 +1322,10 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          mp_paid_at?: string | null
+          mp_payer_email?: string | null
+          mp_pending_plan?: string | null
+          mp_preapproval_id?: string | null
           barbershop_id?: string | null
           barbershop_name: string
           barbershop_slug: string
@@ -1338,6 +1346,10 @@ export type Database = {
           user_id: string
         }
         Update: {
+          mp_paid_at?: string | null
+          mp_payer_email?: string | null
+          mp_pending_plan?: string | null
+          mp_preapproval_id?: string | null
           barbershop_id?: string | null
           barbershop_name?: string
           barbershop_slug?: string

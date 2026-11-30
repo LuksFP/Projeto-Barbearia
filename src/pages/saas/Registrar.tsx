@@ -19,7 +19,8 @@ const Registrar = () => {
   // Aquece a edge function assim que a página carrega para evitar cold start no submit
   useEffect(() => {
     fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/auth-register`, { method: 'OPTIONS' }).catch(() => {})
-    fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/billing-create-checkout`, { method: 'OPTIONS' }).catch(() => {})
+    const checkout = import.meta.env.VITE_SUBS_PROVIDER === 'mp' ? 'billing-mp-subscribe' : 'billing-create-checkout'
+    fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/${checkout}`, { method: 'OPTIONS' }).catch(() => {})
   }, [])
 
   const [form, setForm] = useState({

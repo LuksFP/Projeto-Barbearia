@@ -21,6 +21,12 @@ export interface SaasAccount {
   trialEndsAt: string | null
   cancelAt: string | null
   pastDueSince: string | null
+  hasStripeSubscription: boolean
+  hasMpSubscription: boolean
+  /** Plano que espera uma cobrança aprovada no Mercado Pago. */
+  mpPendingPlan: SaasPlan | null
+  mpPaidAt: string | null
+  mpPayerEmail: string | null
   createdAt: string
 }
 

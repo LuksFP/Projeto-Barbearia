@@ -131,6 +131,11 @@ function mapAccount(row: SaasAccountRow, email: string): SaasAccount {
     trialEndsAt: row.trial_ends_at ?? null,
     cancelAt: row.cancel_at ?? null,
     pastDueSince: row.past_due_since ?? null,
+    hasStripeSubscription: !!row.stripe_subscription_id,
+    hasMpSubscription: !!row.mp_preapproval_id,
+    mpPendingPlan: (row.mp_pending_plan ?? null) as SaasAccount['mpPendingPlan'],
+    mpPaidAt: row.mp_paid_at ?? null,
+    mpPayerEmail: row.mp_payer_email ?? null,
     createdAt: row.created_at,
   }
 }

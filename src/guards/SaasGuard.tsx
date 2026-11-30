@@ -10,13 +10,15 @@ const SaasGuard = ({ children }: { children: React.ReactNode }) => {
   const location = useLocation()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
-  const isCheckoutSuccess = searchParams.get('checkout') === 'success'
+  const isStripeReturn = searchParams.get('checkout') === 'success'
+  const isMpReturn = searchParams.get('assinatura') === 'retorno'
+  const isCheckoutSuccess = isStripeReturn || isMpReturn
 
   const [pollTimedOut, setPollTimedOut] = useState(false)
   const pollingRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  // Inicia polling apenas quando retorna do Stripe sem plano ainda ativo
+  // Inicia polling apenas quando retorna do pagamento sem plano ainda ativo
   useEffect(() => {
     if (!isCheckoutSuccess || hasActivePlan || isLoading) return
 
@@ -37,12 +39,12 @@ const SaasGuard = ({ children }: { children: React.ReactNode }) => {
 
   // Quando plano ativa durante polling → remove ?checkout=success da URL
   useEffect(() => {
-    if (isCheckoutSuccess && hasActivePlan) {
+    if (isStripeReturn && hasActivePlan) {
       if (pollingRef.current) clearInterval(pollingRef.current)
       if (timeoutRef.current) clearTimeout(timeoutRef.current)
       navigate('/dashboard', { replace: true })
     }
-  }, [hasActivePlan, isCheckoutSuccess, navigate])
+  }, [hasActivePlan, isStripeReturn, navigate])
 
   if (isLoading) {
     return (
@@ -56,15 +58,18 @@ const SaasGuard = ({ children }: { children: React.ReactNode }) => {
     return <Navigate to="/entrar" state={{ from: location }} replace />
   }
 
-  // Volta do Stripe: aguarda webhook ativar o plano antes de redirecionar
+  // Volta do pagamento: aguarda o webhook ativar o plano antes de redirecionar
   if (isCheckoutSuccess && !hasActivePlan) {
     if (pollTimedOut) {
       return (
         <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center gap-4 px-6 text-center">
-          <p className="text-white font-heading text-xl tracking-wide">PAGAMENTO RECEBIDO</p>
+          <p className="text-white font-heading text-xl tracking-wide">
+            {isMpReturn ? 'ASSINATURA EM PROCESSAMENTO' : 'PAGAMENTO RECEBIDO'}
+          </p>
           <p className="text-white/50 text-sm font-body max-w-sm">
-            Estamos processando sua assinatura. Isso pode levar alguns instantes.
-            Recarregue a página ou entre em contato se o problema persistir.
+            {isMpReturn
+              ? 'Estamos processando sua assinatura. Pode levar cerca de 1 hora.'
+              : 'Estamos processando sua assinatura. Isso pode levar alguns instantes. Recarregue a página ou entre em contato se o problema persistir.'}
           </p>
           <button
             onClick={() => window.location.reload()}
@@ -78,7 +83,7 @@ const SaasGuard = ({ children }: { children: React.ReactNode }) => {
     return (
       <div className="min-h-screen bg-[#0a0a0a] flex flex-col items-center justify-center gap-4">
         <div className="w-8 h-8 rounded-full border-2 border-amber-500/30 border-t-amber-500 animate-spin" />
-        <p className="text-white/50 text-sm font-body">Confirmando pagamento…</p>
+        <p className="text-white/50 text-sm font-body">{isMpReturn ? 'Consultando sua assinatura…' : 'Confirmando pagamento…'}</p>
       </div>
     )
   }
