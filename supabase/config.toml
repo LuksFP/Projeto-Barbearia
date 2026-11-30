@@ -68,3 +68,7 @@ verify_jwt = false
 
 [functions.mp-webhook]
 verify_jwt = false
+
+# Mensalidade do BarberPro pelo Mercado Pago
+[functions.billing-mp-webhook]
+verify_jwt = false
