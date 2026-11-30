@@ -27,6 +27,20 @@ interface Announcement {
 
 const ANNOUNCEMENTS: Announcement[] = [
   {
+    key: 'produtos-ilimitados-2026-11',
+    badge: 'Mudou na Loja',
+    title: 'Cadastre quantos produtos quiser',
+    description:
+      'O cadastro de produtos ficou livre em todos os planos. O plano define quantos aparecem no “Leve junto no dia”: 1 no Básico, 3 no Pro e sem limite no Premium.',
+    steps: [
+      'Em “Loja”, toque em “Cadastrar produto”',
+      'Em Configurações › Vendas no site, marque os que aparecem no agendamento',
+      'Pra trocar, desmarque um e marque outro',
+    ],
+    ctaLabel: 'Abrir a Loja',
+    ctaTo: '/dashboard/loja',
+  },
+  {
     key: 'link-do-cliente-retorno-2026-11',
     badge: 'Novidade no ar',
     title: 'O cliente cancela e remarca sozinho',

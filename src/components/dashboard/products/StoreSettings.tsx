@@ -10,7 +10,7 @@ import { Switch } from '@/components/ui/switch'
 import { useTenant } from '@/contexts/TenantContext'
 import { useSaasAccount } from '@/contexts/SaasAccountContext'
 import { demoStoreSettings, productErrorMessage, saveDemoStoreSettings, useProducts } from '@/hooks/useProducts'
-import { bumpLimit, hasFullStore } from '@/lib/storePlan'
+import { bumpLimit, bumpSelection, hasFullStore } from '@/lib/storePlan'
 import { toast } from '@/hooks/use-toast'
 import { PLAN_NAME } from '@/types/saas'
 import OnlinePaymentSettings from './OnlinePaymentSettings'
@@ -61,9 +61,9 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
     }
   }
 
-  // Fora do Premium só os N mais antigos entram, mesmo que haja mais marcados
-  const marked = products.filter(p => p.inBump && p.visibleOnSite)
-  const atLimit = limit !== null && marked.length >= limit
+  // Marcado e dentro do limite do plano = o que o cliente vê no agendamento
+  const selected = bumpSelection(products, limit)
+  const atLimit = limit !== null && selected.size >= limit
 
   return (
     <div className="space-y-6">
@@ -74,7 +74,7 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
             <p className="text-white text-sm font-semibold font-body">“Leve junto no dia” no agendamento</p>
             <p className="text-white/60 text-xs font-body mt-0.5">
               Na última etapa do agendamento o cliente separa um produto e paga junto com o corte{ONLINE_PAYMENT_ON ? ' (ou online, se você ligar abaixo)' : ''}.
-              {' '}No {PLAN_NAME[plan]}: {limit === null ? 'quantos produtos quiser' : limit === 1 ? '1 produto' : `até ${limit} produtos`}.
+              {' '}No {PLAN_NAME[plan]} aparecem: {limit === null ? 'quantos produtos quiser' : limit === 1 ? '1 produto' : `até ${limit} produtos`}.
             </p>
           </div>
           <Switch
@@ -95,17 +95,18 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
           ) : (
             <div>
               <p className="text-white/50 text-xs font-body mb-2">
-                Aparecem no agendamento: {marked.length}{limit !== null ? ` de ${limit}` : ''}
+                Aparecem no agendamento: {selected.size}{limit !== null ? ` de ${limit}` : ''}
               </p>
               <ul className="divide-y divide-white/5 rounded-lg border border-white/5">
                 {products.map(p => {
-                  const blocked = !p.inBump && atLimit
+                  const on = p.visibleOnSite ? selected.has(p.id) : p.inBump
+                  const blocked = !on && atLimit
                   return (
                     <li key={p.id} className="flex items-center gap-3 px-3 py-2.5">
                       <input
                         type="checkbox"
                         id={`bump-${p.id}`}
-                        checked={p.inBump}
+                        checked={on}
                         disabled={!canEdit || blocked || busy === p.id || !p.visibleOnSite}
                         onChange={e => void toggleProduct(p.id, e.target.checked)}
                         className="w-4 h-4 accent-amber-500"
@@ -120,7 +121,7 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
                   )
                 })}
               </ul>
-              {atLimit && products.length > marked.length && (
+              {atLimit && products.length > selected.size && (
                 <p className="text-white/50 text-xs font-body mt-2">Limite do {PLAN_NAME[plan]}. Desmarque um pra trocar.</p>
               )}
             </div>
@@ -141,7 +142,7 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
             </p>
           ) : (
             <Link to="/dashboard/assinatura" className="mt-0.5 inline-flex items-center gap-1 text-amber-300 text-xs font-body hover:text-amber-200">
-              Vem no Premium: página da loja, produtos sem limite, sacola e reserva sem horário
+              Vem no Premium: página da loja, sacola e reserva sem horário
               <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
           )}

@@ -3,7 +3,7 @@
 // Real: Supabase (estoque é mexido pelo banco). Demo: localStorage com
 // exemplos, mesmas regras reproduzidas aqui — e o site demo (/b/atlas) grava
 // os pedidos no mesmo lugar, então dá pra ver o fluxo inteiro sem banco.
-import { errorText, planLimitError, planLimitMessage } from '@/lib/errors'
+import { errorText, planLimitMessage } from '@/lib/errors'
 import { useCallback, useEffect, useState } from 'react'
 import { getDemoBarbershop, isDemoMode } from '@/lib/demo'
 import {
@@ -15,7 +15,8 @@ import {
   type ProductSale,
 } from '@/repositories/productRepository'
 import type { PublicProduct, StoreMode } from '@/repositories/publicStoreRepository'
-import { bumpLimit, hasFullStore, storeLimitMessage } from '@/lib/storePlan'
+import { bumpLimit, bumpSelection, hasFullStore } from '@/lib/storePlan'
+import { useSaasAccount } from '@/contexts/SaasAccountContext'
 import type { SaasPlan } from '@/types/saas'
 
 export const monthStartISO = (d = new Date()) => new Date(d.getFullYear(), d.getMonth(), 1).toISOString()
@@ -42,7 +43,7 @@ const demoKey = (bsId: string) => `barberos:loja2:${bsId}${DEMO_KEY_SUFFIX[demoP
 function demoSeed(bsId: string): DemoState {
   const p = (id: string, name: string, category: string, price: number, cost: number, stock: number, description = ''): Product => ({
     id, barbershopId: bsId, name, description, category, price, cost, stock, lowStockAt: 2,
-    imageUrls: [], visibleOnSite: true, inBump: true, active: true,
+    imageUrls: [], visibleOnSite: true, inBump: true, active: true, createdAt: '',
   })
   const products = [
     p('demo-p1', 'Pomada efeito matte 120g', 'Cabelo', 45, 22, 8, 'Fixação média, sem brilho.'),
@@ -91,7 +92,7 @@ function loadDemo(bsId: string): DemoState {
       if (parsed && typeof parsed === 'object' && 'products' in parsed && 'sales' in parsed) {
         const st = parsed as DemoState
         // Estado salvo antes do "Leve junto" configurável: todo produto entra
-        return { ...st, products: st.products.map(p => ({ ...p, inBump: p.inBump ?? true })) }
+        return { ...st, products: st.products.map(p => ({ ...p, inBump: p.inBump ?? true, createdAt: p.createdAt ?? '' })) }
       }
     }
   } catch {
@@ -122,6 +123,7 @@ const visibleSales = (sales: ProductSale[]) => {
 
 export function useProducts(barbershopId: string | undefined) {
   const demo = isDemoMode()
+  const { account } = useSaasAccount()
   const [products, setProducts] = useState<Product[]>([])
   const [sales, setSales] = useState<ProductSale[]>([])
   const [loading, setLoading] = useState(true)
@@ -167,21 +169,23 @@ export function useProducts(barbershopId: string | undefined) {
 
   const save = async (input: ProductInput, id?: string): Promise<Product> => {
     if (!barbershopId) throw new Error('sem barbearia')
+    // Cadastro é livre; o produto novo só entra no "Leve junto" se sobrar vaga
+    const limit = bumpLimit(demo ? demoPlanOf(barbershopId) : account?.plan)
+    const current = demo ? loadDemo(barbershopId).products.filter(p => p.active) : products
+    const hasSlot = limit === null || bumpSelection(current, limit).size < limit
     if (demo) {
-      const plan = demoPlanOf(barbershopId)
-      const limit = bumpLimit(plan)
-      if (!id && limit !== null && loadDemo(barbershopId).products.filter(p => p.active).length >= limit) {
-        throw planLimitError(storeLimitMessage(plan))
+      const before = current.find(p => p.id === id)
+      const product: Product = {
+        id: id ?? `demo-${crypto.randomUUID()}`, barbershopId, active: true,
+        inBump: before?.inBump ?? hasSlot, createdAt: before?.createdAt ?? new Date().toISOString(), ...input,
       }
-      const before = loadDemo(barbershopId).products.find(p => p.id === id)
-      const product: Product = { id: id ?? `demo-${crypto.randomUUID()}`, barbershopId, active: true, inBump: before?.inBump ?? true, ...input }
       mutateDemo(s => ({
         ...s,
         products: id ? s.products.map(p => (p.id === id ? product : p)) : [...s.products, product],
       }))
       return product
     }
-    const saved = id ? await productRepository.update(id, input) : await productRepository.create(barbershopId, input)
+    const saved = id ? await productRepository.update(id, input) : await productRepository.create(barbershopId, input, hasSlot)
     setProducts(prev => {
       const rest = prev.filter(p => p.id !== saved.id)
       return [...rest, saved].sort((a, b) => a.name.localeCompare(b.name))
@@ -210,12 +214,21 @@ export function useProducts(barbershopId: string | undefined) {
 
   /** Liga/desliga o produto no "Leve junto no dia". */
   const setInBump = async (id: string, inBump: boolean) => {
+    // Quem está marcado mas ficou fora do limite é desmarcado antes: senão
+    // entraria sozinho no lugar do produto que o dono acabou de tirar
+    const limit = bumpLimit(demo && barbershopId ? demoPlanOf(barbershopId) : account?.plan)
+    const inUse = bumpSelection(products, limit)
+    const changes = new Map(
+      products.filter(p => p.inBump && p.visibleOnSite && !inUse.has(p.id)).map(p => [p.id, false]),
+    )
+    changes.set(id, inBump)
+    const apply = (p: Product): Product => ({ ...p, inBump: changes.get(p.id) ?? p.inBump })
     if (demo) {
-      mutateDemo(s => ({ ...s, products: s.products.map(p => (p.id === id ? { ...p, inBump } : p)) }))
+      mutateDemo(s => ({ ...s, products: s.products.map(apply) }))
       return
     }
-    await productRepository.setInBump(id, inBump)
-    setProducts(prev => prev.map(p => (p.id === id ? { ...p, inBump } : p)))
+    for (const [productId, value] of changes) await productRepository.setInBump(productId, value)
+    setProducts(prev => prev.map(apply))
   }
 
   /** Retirou (reservado → retirado) ou cancelou (estoque volta). */
@@ -262,10 +275,7 @@ function demoRules(bsId: string) {
   const { storeEnabled, bumpEnabled } = demoStoreSettings(bsId)
   const open = hasFullStore(plan) && storeEnabled
   const onSite = s.products.filter(p => p.active && p.visibleOnSite)
-  const limit = bumpLimit(plan)
-  const bumpIds = new Set(
-    bumpEnabled ? onSite.filter(p => p.inBump).slice(0, limit ?? undefined).map(p => p.id) : [],
-  )
+  const bumpIds = bumpEnabled ? bumpSelection(onSite, bumpLimit(plan)) : new Set<string>()
   const mode: StoreMode = open ? 'loja' : bumpEnabled ? 'leve_junto' : 'nenhuma'
   return { s, open, onSite, bumpIds, mode }
 }

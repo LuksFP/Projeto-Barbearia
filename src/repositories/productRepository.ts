@@ -21,6 +21,7 @@ export interface Product {
   visibleOnSite: boolean
   inBump: boolean              // oferecido no "Leve junto no dia" (escolha em Configurações)
   active: boolean
+  createdAt: string            // define quem entra primeiro no "Leve junto"
 }
 
 export interface ProductSale {
@@ -73,6 +74,7 @@ export const mapProduct = (r: Tables<'products'>): Product => ({
   visibleOnSite: r.visible_on_site,
   inBump: r.in_bump,
   active: r.active,
+  createdAt: r.created_at,
 })
 
 export const mapSale = (r: Tables<'product_sales'>): ProductSale => ({
@@ -123,10 +125,10 @@ export const productRepository = {
     return (data ?? []).map(mapProduct)
   },
 
-  async create(barbershopId: string, input: ProductInput): Promise<Product> {
+  async create(barbershopId: string, input: ProductInput, inBump: boolean): Promise<Product> {
     const { data, error } = await supabase
       .from('products')
-      .insert({ barbershop_id: barbershopId, ...toRow(input) })
+      .insert({ barbershop_id: barbershopId, in_bump: inBump, ...toRow(input) })
       .select()
       .single()
     if (error) throw error

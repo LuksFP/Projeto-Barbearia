@@ -18,7 +18,7 @@ const fadeUp = {
 
 // Features exclusivas do Premium — destacadas visualmente
 const PREMIUM_FEATURES = [
-  'Loja completa no site: produtos sem limite, sacola e reserva sem horário',
+  'Loja completa no site: sacola, reserva sem horário e produtos sem limite no agendamento',
 ]
 
 const Planos = () => {
@@ -154,7 +154,7 @@ const Planos = () => {
                 </div>
               </div>
               <p className="text-white/45 text-sm font-body leading-relaxed">
-                Tudo do Pro + loja no site: produtos sem limite, sacola e reserva sem horário. E a gente configura a barbearia junto com você.
+                Tudo do Pro + loja no site, com sacola e reserva sem horário. E a gente configura a barbearia junto com você.
               </p>
             </div>
           </div>
@@ -264,7 +264,7 @@ const Planos = () => {
             <p className="text-white/60 text-sm font-body leading-relaxed">
               <span className="text-white font-semibold">Básico</span> tem agenda, site com agendamento online e 1 produto no agendamento.{' '}
               <span className="text-white font-semibold">Pro</span> libera equipe sem limite e até 3 produtos no agendamento.{' '}
-              <span className="text-white font-semibold">Premium</span> abre a loja completa no site, com produtos sem limite.
+              <span className="text-white font-semibold">Premium</span> abre a loja completa no site. Cadastrar produto é livre em todos os planos.
             </p>
           </div>
           <p className="text-white/25 text-xs font-body shrink-0">Cancele quando quiser. Sem multa.</p>

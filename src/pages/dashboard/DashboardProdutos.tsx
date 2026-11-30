@@ -1,9 +1,9 @@
 // Loja da barbearia (lado do barbeiro): catálogo, estoque e os pedidos que
 // chegam do site do cliente (reserva avulsa ou "leve junto" no agendamento).
 // Dono/admin cadastra e edita; a equipe marca retirado ou cancela.
-// Básico: 1 produto, Pro: até 3 — oferecidos no fim do agendamento ("Leve
-// junto"; o banco trava o resto). Premium: loja completa no site. As chaves
-// e a escolha do "Leve junto" ficam em Configurações › Vendas no site.
+// Cadastro livre em todos os planos. O plano define quantos entram no "Leve
+// junto" do agendamento (Básico 1, Pro 3, Premium sem limite) e só o Premium
+// tem loja no site. As chaves e a escolha ficam em Configurações.
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -78,8 +78,6 @@ const DashboardProdutos = () => {
 
   if (!barbershop) return null
 
-  const canAdd = isAdmin && (limit === null || products.length < limit)
-
   const openNew = () => { setEditing(null); setFormOpen(true) }
   const openEdit = (p: Product) => { setEditing(p); setFormOpen(true) }
 
@@ -121,10 +119,10 @@ const DashboardProdutos = () => {
           <p className="text-white/65 text-sm font-body mt-1">
             {fullStore
               ? 'O cliente reserva pelo site da barbearia, sozinho ou junto com o horário, e paga aqui. O estoque desce na hora.'
-              : `No ${planName} você oferece ${limit === 1 ? '1 produto' : `até ${limit} produtos`} no fim do agendamento, no “Leve junto no dia”. O cliente separa e paga aqui junto com o corte.`}
+              : `Cadastre quantos produtos quiser. No ${planName}, ${limit === 1 ? '1 deles aparece' : `até ${limit} deles aparecem`} no fim do agendamento, no “Leve junto no dia”, e o cliente paga aqui junto com o corte.`}
           </p>
         </div>
-        {canAdd && (
+        {isAdmin && (
           <button onClick={openNew} className="flex items-center gap-2 px-4 py-2.5 rounded-md bg-amber-500 text-black text-sm font-semibold font-body hover:bg-amber-400 transition-colors">
             <Plus className="w-4 h-4" />Cadastrar produto
           </button>
@@ -134,15 +132,8 @@ const DashboardProdutos = () => {
       {!fullStore && (
         <ProUpsell
           icon={false}
-          linkLabel="Loja completa no Premium: produtos sem limite, página da loja no site e reserva sem horário"
-          message={<>
-            {limit !== null && products.length > limit
-              ? `Só ${limit === 1 ? 'o mais antigo aparece' : `os ${limit} mais antigos aparecem`} no agendamento. Os outros ficam guardados aqui até você voltar pro Premium ou arquivar.`
-              : limit !== null && products.length >= limit && isAdmin
-                ? `${products.length === 1 ? 'Seu produto já está cadastrado' : `Os ${limit} produtos já estão cadastrados`}. Pra trocar, edite ou exclua e cadastre outro.`
-                : 'O produto aparece pro cliente na última etapa do agendamento, com foto e preço.'}{' '}
-            <Link to="/dashboard/configuracoes" className="text-amber-300 hover:text-amber-200 underline underline-offset-2">Ligar ou desligar em Configurações</Link>
-          </>}
+          linkLabel="Loja completa no Premium: página da loja no site, sacola e reserva sem horário"
+          message={<Link to="/dashboard/configuracoes#vendas" className="text-amber-300 hover:text-amber-200 underline underline-offset-2">Escolher o que aparece no agendamento</Link>}
         />
       )}
 
@@ -178,7 +169,7 @@ const DashboardProdutos = () => {
         </div>
       )}
 
-      {fullStore && products.length > 0 && (
+      {products.length > 3 && (
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative w-full sm:w-64">
             <Search className="w-4 h-4 text-white/55 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -199,13 +190,13 @@ const DashboardProdutos = () => {
       ) : products.length === 0 ? (
         <div className="py-12 max-w-sm">
           <Package className="w-7 h-7 text-amber-400/60 mb-3" />
-          <p className="text-white/80 font-body">{fullStore ? 'Nenhum produto na loja ainda.' : 'Nenhum produto no agendamento ainda.'}</p>
+          <p className="text-white/80 font-body">{fullStore ? 'Nenhum produto na loja ainda.' : 'Nenhum produto cadastrado ainda.'}</p>
           <p className="text-white/65 text-sm font-body mt-1">
             {!isAdmin
               ? 'O dono da barbearia cadastra os produtos; os pedidos aparecem aqui.'
               : fullStore
                 ? 'Cadastre pomada, óleo, shampoo… com preço e estoque. Eles aparecem na loja do site e no agendamento.'
-                : 'Escolha o que mais sai no balcão, uma pomada ou um óleo, com preço e estoque. Ele aparece no fim do agendamento.'}
+                : 'Cadastre pomada, óleo, shampoo… com preço e estoque. Depois escolha o que aparece no fim do agendamento.'}
           </p>
           {isAdmin && (
             <button onClick={openNew} className="mt-4 flex items-center gap-2 px-4 py-2.5 rounded-md border border-amber-500/40 text-amber-300 text-sm font-body hover:bg-amber-500/10">
