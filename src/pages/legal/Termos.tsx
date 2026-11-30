@@ -43,6 +43,10 @@ const sections: LegalSection[] = [
           <Link to="/planos">página de planos</Link>.
         </p>
         <p>
+          Nas assinaturas pelo Mercado Pago, quem sobe de plano ganha o acesso na hora e paga o valor novo a partir
+          da próxima cobrança. Quem desce de plano muda quando a cobrança com o valor menor for aprovada.
+        </p>
+        <p>
           Se um preço mudar, avisamos no painel antes de a nova cobrança acontecer. A mudança não vale para o mês
           que você já pagou.
         </p>
@@ -55,11 +59,12 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          A assinatura é mensal e cobrada no cartão de crédito, de forma recorrente, pela Stripe. Os dados do
-          cartão ficam com a Stripe; o BarberOS não vê nem guarda o número do cartão.
+          A assinatura é mensal e cobrada de forma recorrente pelo Mercado Pago ou pela Stripe, conforme a página de
+          pagamento em que você assinou. Os dados do cartão ficam com esse provedor; o BarberOS não vê nem guarda o
+          número do cartão.
         </p>
         <p>
-          Se uma cobrança falhar, a Stripe tenta de novo e o painel continua liberado por{' '}
+          Se uma cobrança falhar, o provedor tenta de novo e o painel continua liberado por{' '}
           <strong>3 dias</strong>. Passado esse prazo sem pagamento, o painel fica bloqueado até a assinatura ser
           regularizada. Nada é apagado por causa do bloqueio.
         </p>
@@ -90,7 +95,12 @@ const sections: LegalSection[] = [
       <>
         <p>
           O BarberOS não cobra nada do cliente da barbearia. O agendamento pelo site é uma reserva gratuita, e
-          serviços e produtos reservados são pagos direto na barbearia.
+          serviços e produtos reservados podem ser pagos direto na barbearia.
+        </p>
+        <p>
+          Quando a barbearia ativa o recebimento online, o cliente também pode pagar pelo Mercado Pago. O dinheiro
+          vai para a conta Mercado Pago da barbearia, e desse valor é descontada uma taxa de <strong>1,5%</strong>{' '}
+          para a plataforma, além das tarifas do próprio Mercado Pago.
         </p>
         <p>
           Preço, atendimento, atraso, falta e cancelamento com o cliente são combinados entre a barbearia e ele. O

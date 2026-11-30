@@ -36,7 +36,14 @@ const sections: LegalSection[] = [
             Chave Pix, nome do dono da conta e cidade, se a barbearia quiser receber na própria chave. São mostrados
             ao cliente que vai pagar.
           </li>
-          <li>Situação da assinatura e o identificador de cliente da Stripe. O número do cartão não passa por nós.</li>
+          <li>
+            Situação da assinatura e o identificador dela no Mercado Pago ou na Stripe. No Mercado Pago, guardamos
+            também o e-mail da conta usada para pagar. O número do cartão não passa por nós.
+          </li>
+          <li>
+            Se a barbearia ativar o recebimento online, os dados de conexão da conta Mercado Pago dela, com as chaves
+            de acesso criptografadas.
+          </li>
         </ul>
         <p><strong>Dos clientes da barbearia</strong></p>
         <ul>
@@ -93,6 +100,10 @@ const sections: LegalSection[] = [
         <ul>
           <li><strong>Supabase</strong>: banco de dados, login e arquivos, em servidores em São Paulo.</li>
           <li><strong>Vercel</strong>: hospedagem do site.</li>
+          <li>
+            <strong>Mercado Pago</strong>: cobrança da assinatura e, quando a barbearia ativa, pagamento online de
+            serviços e produtos. Nesse pagamento, enviamos o nome do cliente e os itens cobrados.
+          </li>
           <li><strong>Stripe</strong>: cobrança da assinatura.</li>
           <li><strong>Mercado Pago</strong>: pagamento online no site da barbearia.</li>
           <li><strong>Resend</strong>: envio de e-mails do sistema.</li>
