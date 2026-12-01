@@ -180,7 +180,7 @@ const Registrar = () => {
               try {
                 await supabase.auth.signInWithOAuth({
                   provider: 'google',
-                  options: { redirectTo: `${window.location.origin}/bem-vindo?plano=${plano}` },
+                  options: { redirectTo: `${window.location.origin}/auth/callback?plano=${plano}` },
                 })
               } catch (error) {
                 setError(getAuthErrorMessage(error))

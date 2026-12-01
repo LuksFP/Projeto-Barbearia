@@ -1,44 +1,49 @@
-// Página de callback do OAuth (Google, etc.)
-// Supabase redireciona aqui após autenticação social.
-// Verifica se o usuário já tem saas_account:
-//   - Sim → /dashboard ou /pagamento
-//   - Não → /registrar/completar (pede nome da barbearia)
+// Página de callback do OAuth (Google).
+// O Supabase volta pra cá depois do login; /auth/callback?plano=… vem do botão
+// "Cadastrar com Google". Quem decide o destino é afterOAuth (src/lib/oauthRedirect.ts).
 
 import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from '@/lib/supabase'
 import { saasAccountRepository } from '@/repositories/saasAccountRepository'
+import { afterOAuth, asPlan } from '@/lib/oauthRedirect'
 
 const AuthCallback = () => {
   const navigate = useNavigate()
+  const [params] = useSearchParams()
+  const plano = asPlan(params.get('plano'))
 
   useEffect(() => {
     const handle = async () => {
-      // Supabase troca o code/hash por uma sessão automaticamente
+      // O Supabase troca o code/hash por uma sessão automaticamente
       const { data: { session }, error } = await supabase.auth.getSession()
-
       if (error || !session) {
-        navigate('/entrar?erro=oauth', { replace: true })
+        navigate(afterOAuth({ hasSession: false, account: null, isMember: false, plano }), { replace: true })
         return
       }
 
-      const account = await saasAccountRepository.getByUserId(session.user.id)
-
-      if (!account) {
-        // Novo usuário via Google — precisa completar o cadastro
-        navigate('/registrar/completar', { replace: true })
-        return
+      const row = await saasAccountRepository.getByUserId(session.user.id)
+      let isMember = false
+      if (!row) {
+        const { data, error: memberErr } = await supabase.rpc('my_barbershop_ids')
+        if (memberErr) {
+          // Sem saber se é da equipe, não cria barbearia à toa
+          navigate('/entrar?erro=oauth', { replace: true })
+          return
+        }
+        isMember = (data ?? []).length > 0
       }
 
-      if (account.plan_status === 'active') {
-        navigate('/dashboard', { replace: true })
-      } else {
-        navigate(`/pagamento?plano=${account.plan ?? 'pro'}`, { replace: true })
-      }
+      navigate(afterOAuth({
+        hasSession: true,
+        account: row ? { status: row.plan_status ?? '', plan: row.plan } : null,
+        isMember,
+        plano,
+      }), { replace: true })
     }
 
-    handle()
-  }, [navigate])
+    void handle()
+  }, [navigate, plano])
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center">

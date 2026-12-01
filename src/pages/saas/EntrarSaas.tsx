@@ -40,7 +40,7 @@ const EntrarSaas = () => {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState('')
+  const [error, setError] = useState(() => (searchParams.get('erro') === 'oauth' ? 'Não deu pra entrar com o Google. Tente de novo ou use e-mail e senha.' : ''))
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -118,7 +118,7 @@ const EntrarSaas = () => {
                 setRememberSession(remember)
                 await supabase.auth.signInWithOAuth({
                   provider: 'google',
-                  options: { redirectTo: `${window.location.origin}/dashboard` },
+                  options: { redirectTo: `${window.location.origin}/auth/callback` },
                 })
               } catch (error) {
                 setError(getAuthErrorMessage(error))
