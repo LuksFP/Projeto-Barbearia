@@ -34,12 +34,12 @@ const sections: LegalSection[] = [
   },
   {
     id: 'planos',
-    title: 'Teste grátis e planos',
+    title: 'Planos',
     body: (
       <>
         <p>
-          Toda conta nova tem <strong>2 dias grátis</strong>, sem cadastrar cartão. Depois disso, o painel só
-          continua liberado com um plano pago. Os planos, preços e o que cada um inclui estão na{' '}
+          O painel só fica liberado com um plano pago, e você pode cancelar quando quiser. A demonstração abre sem
+          criar conta. Os planos, preços e o que cada um inclui estão na{' '}
           <Link to="/planos">página de planos</Link>.
         </p>
         <p>

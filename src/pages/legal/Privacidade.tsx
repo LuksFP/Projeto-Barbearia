@@ -67,7 +67,7 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>Fazer o sistema funcionar: agenda, site de agendamento, lembretes, financeiro e loja.</li>
-        <li>Cobrar a assinatura e avisar sobre teste grátis, pagamento e mudanças.</li>
+        <li>Cobrar a assinatura e avisar sobre pagamento e mudanças.</li>
         <li>Manter a segurança e impedir abuso.</li>
         <li>Responder quando você fala com a gente.</li>
       </ul>

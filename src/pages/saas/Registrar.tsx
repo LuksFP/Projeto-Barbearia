@@ -72,8 +72,8 @@ const Registrar = () => {
     setLoading(true)
     try {
       await signup({ ...form, plan: plano })
-      // Após signup a conta está em teste (planStatus='trial'): passa pela tela de boas-vindas, que pede pra baixar o app
-      window.location.replace('/bem-vindo?teste=1')
+      // Sem teste grátis: a conta nasce pendente e o painel só abre depois do pagamento
+      window.location.replace(`/pagamento?plano=${plano}`)
     } catch (signupError) {
       setLoading(false)
       setError(
@@ -107,7 +107,7 @@ const Registrar = () => {
       <div className="shrink-0 border-b border-white/5">
         <div className="max-w-xl mx-auto px-6 py-4">
           <div className="flex items-center gap-3">
-            {['Plano', 'Teste grátis', 'Baixar o app'].map((step, i) => (
+            {['Plano', 'Cadastro', 'Pagamento'].map((step, i) => (
               <div key={step} className="flex items-center gap-3 flex-1">
                 <div className="flex items-center gap-2">
                   <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold font-heading ${
@@ -143,8 +143,8 @@ const Registrar = () => {
                 <Scissors className="w-4 h-4 text-amber-400" />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-amber-400 text-xs font-semibold font-body">Você vai testar o plano</p>
-                <p className="text-white font-semibold font-body">{planConfig.name} <span className="text-white/45 font-normal">· depois dos 2 dias, R$ {planConfig.price.toFixed(2).replace('.', ',')}/mês</span></p>
+                <p className="text-amber-400 text-xs font-semibold font-body">Você vai assinar o plano</p>
+                <p className="text-white font-semibold font-body">{planConfig.name} <span className="text-white/45 font-normal">· R$ {planConfig.price.toFixed(2).replace('.', ',')}/mês</span></p>
               </div>
               <button
                 onClick={() => navigate('/planos')}
@@ -154,9 +154,9 @@ const Registrar = () => {
               </button>
             </div>
 
-            <h1 className="font-heading text-3xl tracking-wide text-white mb-2">COMEÇAR O TESTE GRÁTIS</h1>
+            <h1 className="font-heading text-3xl tracking-wide text-white mb-2">CRIAR MINHA CONTA</h1>
             <p className="text-white/40 text-sm font-body mb-5">
-              2 dias com o painel liberado, sem cartão. Só cobra se você assinar.
+              Depois do cadastro você vai pro pagamento. O painel libera quando ele for confirmado.
             </p>
 
             <div className="border-l-2 border-amber-500 pl-4 mb-8">
@@ -297,7 +297,7 @@ const Registrar = () => {
                 disabled={loading}
                 className="w-full py-3.5 rounded-xl bg-amber-500 text-[#0a0a0a] font-semibold font-body text-sm tracking-wide hover:bg-amber-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed mt-2"
               >
-                {loading ? 'Criando conta...' : 'Começar 2 dias grátis →'}
+                {loading ? 'Criando conta...' : 'Criar conta e ir pro pagamento →'}
               </button>
             </form>
 

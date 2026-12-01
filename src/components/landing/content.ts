@@ -63,9 +63,9 @@ export interface Pergunta {
 
 export const PERGUNTAS: Pergunta[] = [
   {
-    pergunta: 'Dá pra testar antes de pagar?',
+    pergunta: 'Dá pra ver antes de pagar?',
     resposta:
-      'Dá. São 2 dias grátis com acesso ao painel, sem cadastrar cartão. E a demonstração abre agora mesmo, sem criar conta.',
+      'Dá. A demonstração abre agora mesmo, sem criar conta. Pra usar de verdade, você assina um plano e cancela quando quiser.',
   },
   {
     pergunta: 'Tem app pra instalar no celular?',
