@@ -80,11 +80,11 @@ const Hero = () => {
                 largura={1920}
                 altura={1080}
                 controles
-                descricao="Tutorial do BarberOS em 37 segundos: agendamento pelo link, agenda, lembretes, clube e financeiro"
+                descricao="Tutorial do BarberPro em 37 segundos: agendamento pelo link, agenda, lembretes, clube e financeiro"
               />
             </div>
           </motion.div>
-          <p className="lp-miudo lp-hero__nota">37 segundos · gravado no próprio BarberOS, na conta de demonstração</p>
+          <p className="lp-miudo lp-hero__nota">37 segundos · gravado no próprio BarberPro, na conta de demonstração</p>
         </div>
       </div>
 

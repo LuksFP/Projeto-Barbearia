@@ -4,11 +4,11 @@ import LegalPage, { LEGAL_COMPANY, type LegalSection } from './LegalPage'
 const sections: LegalSection[] = [
   {
     id: 'servico',
-    title: 'O que é o BarberOS',
+    title: 'O que é o BarberPro',
     body: (
       <>
         <p>
-          O BarberOS é um sistema para barbearias: agenda, site de agendamento online, cadastro de clientes,
+          O BarberPro é um sistema para barbearias: agenda, site de agendamento online, cadastro de clientes,
           equipe, serviços, lembretes, financeiro e, dependendo do plano, clube de assinatura e loja de produtos.
           Ele é fornecido pela {LEGAL_COMPANY}.
         </p>
@@ -60,7 +60,7 @@ const sections: LegalSection[] = [
       <>
         <p>
           A assinatura é mensal e cobrada de forma recorrente pelo Mercado Pago ou pela Stripe, conforme a página de
-          pagamento em que você assinou. Os dados do cartão ficam com esse provedor; o BarberOS não vê nem guarda o
+          pagamento em que você assinou. Os dados do cartão ficam com esse provedor; o BarberPro não vê nem guarda o
           número do cartão.
         </p>
         <p>
@@ -94,7 +94,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          O BarberOS não cobra nada do cliente da barbearia. O agendamento pelo site é uma reserva gratuita, e
+          O BarberPro não cobra nada do cliente da barbearia. O agendamento pelo site é uma reserva gratuita, e
           serviços e produtos reservados podem ser pagos direto na barbearia.
         </p>
         <p>
@@ -104,7 +104,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           Preço, atendimento, atraso, falta e cancelamento com o cliente são combinados entre a barbearia e ele. O
-          BarberOS é a ferramenta, não parte desse acordo.
+          BarberPro é a ferramenta, não parte desse acordo.
         </p>
       </>
     ),
@@ -172,9 +172,9 @@ const sections: LegalSection[] = [
 
 const Termos = () => (
   <LegalPage
-    kicker="BarberOS · Termos de Uso"
+    kicker="BarberPro · Termos de Uso"
     title="Termos de Uso"
-    intro={<p>As regras de uso do BarberOS, escritas para serem lidas.</p>}
+    intro={<p>As regras de uso do BarberPro, escritas para serem lidas.</p>}
     sections={sections}
     other={{ to: '/privacidade', label: 'Política de Privacidade' }}
   />

@@ -72,7 +72,7 @@ const Planos = () => {
         {trialExpired && (
           <div className="mb-10 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-center">
             <p className="text-red-400 text-sm font-semibold font-body mb-1">Seu período de teste encerrou.</p>
-            <p className="text-red-400/60 text-xs font-body">Escolha um plano abaixo para continuar usando o BarberOS.</p>
+            <p className="text-red-400/60 text-xs font-body">Escolha um plano abaixo para continuar usando o BarberPro.</p>
           </div>
         )}
 
@@ -84,7 +84,7 @@ const Planos = () => {
           className="text-center mb-14"
         >
           <p className="text-amber-400 text-xs font-semibold tracking-[0.3em] uppercase mb-4 font-body">
-            Plataforma BarberOS
+            Plataforma BarberPro
           </p>
           <h1 className="font-heading text-5xl md:text-6xl tracking-wider text-white mb-6">
             ESCOLHA SEU PLANO

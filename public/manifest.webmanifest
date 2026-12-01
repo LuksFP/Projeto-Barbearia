@@ -1,6 +1,6 @@
 {
-  "name": "BarberOS — Painel",
-  "short_name": "BarberOS",
+  "name": "BarberPro — Painel",
+  "short_name": "BarberPro",
   "description": "Agenda, equipe e clientes da barbearia.",
   "start_url": "/dashboard",
   "scope": "/dashboard",

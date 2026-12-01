@@ -2,7 +2,7 @@
 // navegador fechado. A inscrição (endpoint + chaves) vai pra tabela
 // push_subscriptions; quem envia é a edge function push-new-booking.
 //
-// iPhone: só funciona com o BarberOS instalado na tela de início
+// iPhone: só funciona com o BarberPro instalado na tela de início
 // (Compartilhar → Adicionar à Tela de Início), iOS 16.4+. Regra da Apple.
 import { supabase } from '@/lib/supabase'
 import { notifyPermission, swRegistration } from '@/lib/bookingAlert'

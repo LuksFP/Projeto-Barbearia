@@ -1,4 +1,4 @@
-// "Instalar app" no menu do painel. Some quando o BarberOS já está instalado
+// "Instalar app" no menu do painel. Some quando o BarberPro já está instalado
 // ou quando o navegador não oferece instalação.
 import { Download } from 'lucide-react'
 import { useInstallApp } from '@/hooks/useInstallApp'

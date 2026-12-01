@@ -1,4 +1,4 @@
-// Caixa de sugestões: a equipe da barbearia pede o que quer ver no BarberOS.
+// Caixa de sugestões: a equipe da barbearia pede o que quer ver no BarberPro.
 // Modo real grava em app_suggestions (Supabase); demo guarda no navegador.
 
 import { useCallback, useEffect, useState } from 'react'
@@ -149,7 +149,7 @@ const DashboardSugestoes = () => {
       <div>
         <h1 className="font-heading text-3xl tracking-wide text-white">SUGESTÕES</h1>
         <p className="text-white/65 text-sm font-body mt-2 max-w-xl">
-          O que falta no BarberOS pro dia a dia da sua barbearia? Escreve do seu jeito,
+          O que falta no BarberPro pro dia a dia da sua barbearia? Escreve do seu jeito,
           a gente lê cada uma e responde aqui.
         </p>
       </div>
@@ -241,7 +241,7 @@ const DashboardSugestoes = () => {
                     {s.reply && (
                       <p className="mt-2 flex gap-1.5 text-xs font-body text-amber-200/80">
                         <CornerDownRight className="w-3.5 h-3.5 shrink-0 mt-px" />
-                        <span><span className="text-amber-300 font-semibold">BarberOS:</span> {s.reply}</span>
+                        <span><span className="text-amber-300 font-semibold">BarberPro:</span> {s.reply}</span>
                       </p>
                     )}
                   </div>

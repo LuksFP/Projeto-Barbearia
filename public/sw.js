@@ -1,4 +1,4 @@
-// Service worker do BarberOS (PWA). Faz três coisas:
+// Service worker do BarberPro (PWA). Faz três coisas:
 // 1. mostra o push de agendamento novo (chega com o navegador fechado);
 // 2. abre a Agenda ao tocar na notificação;
 // 3. sem internet, mostra /offline.html em vez da tela de erro do navegador.

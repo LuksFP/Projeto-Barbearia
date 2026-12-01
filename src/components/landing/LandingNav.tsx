@@ -16,7 +16,7 @@ const LandingNav = () => {
 
   return (
     <header className={`lp-nav ${rolou ? 'lp-nav--rolou' : ''}`}>
-      <Link to="/" className="lp-marca" aria-label="BarberOS, início">
+      <Link to="/" className="lp-marca" aria-label="BarberPro, início">
         Barber<em>OS</em>
       </Link>
 

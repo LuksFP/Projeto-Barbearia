@@ -52,7 +52,7 @@ const PriceBoard = () => {
       >
         <header className="lp-folha__topo">
           <div>
-            <p className="lp-folha__sobre">BarberOS · cobrança mensal</p>
+            <p className="lp-folha__sobre">BarberPro · cobrança mensal</p>
             <h2 className="lp-folha__titulo">
               Tabela <em>de preços</em>
             </h2>

@@ -75,7 +75,7 @@ export const PERGUNTAS: Pergunta[] = [
   {
     pergunta: 'O cliente paga pelo site?',
     resposta:
-      'Não. O agendamento é uma reserva gratuita e o pagamento acontece na barbearia, como sempre. A única cobrança do BarberOS é a sua assinatura.',
+      'Não. O agendamento é uma reserva gratuita e o pagamento acontece na barbearia, como sempre. A única cobrança do BarberPro é a sua assinatura.',
   },
   {
     pergunta: 'O lembrete de WhatsApp é um robô?',

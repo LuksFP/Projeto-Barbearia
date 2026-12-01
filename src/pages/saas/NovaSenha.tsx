@@ -138,7 +138,7 @@ const NovaSenha = () => {
         >
           <h1 className="font-heading text-3xl tracking-wide text-white mb-2">NOVA SENHA</h1>
           <p className="text-white/40 text-sm font-body mb-8">
-            Crie uma senha segura para sua conta BarberOS.
+            Crie uma senha segura para sua conta BarberPro.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-5">

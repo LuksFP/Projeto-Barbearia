@@ -25,7 +25,7 @@ interface Props {
 const LegalPage = ({ kicker, title, intro, sections, other }: Props) => {
   useEffect(() => {
     const prev = document.title
-    document.title = `${title} · BarberOS`
+    document.title = `${title} · BarberPro`
     window.scrollTo(0, 0)
     return () => { document.title = prev }
   }, [title])
@@ -33,7 +33,7 @@ const LegalPage = ({ kicker, title, intro, sections, other }: Props) => {
   return (
     <div className="legal">
       <header className="legal__topo">
-        <Link to="/" className="legal__marca">BarberOS</Link>
+        <Link to="/" className="legal__marca">BarberPro</Link>
         <Link to={other.to} className="legal__link">{other.label}</Link>
       </header>
 
@@ -82,7 +82,7 @@ const LegalPage = ({ kicker, title, intro, sections, other }: Props) => {
       </div>
 
       <footer className="legal__rodape">
-        <p>© 2026 BarberOS · {LEGAL_COMPANY}</p>
+        <p>© 2026 BarberPro · {LEGAL_COMPANY}</p>
         <nav aria-label="Rodapé">
           <Link to="/termos">Termos de Uso</Link>
           <Link to="/privacidade">Privacidade</Link>

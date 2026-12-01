@@ -60,7 +60,7 @@ const BookingAlertToggle = ({ barbershopId, compact = false, locked = false }: P
 
     if (needsInstallForPush()) {
       toast({
-        title: 'No iPhone, instale o BarberOS',
+        title: 'No iPhone, instale o BarberPro',
         description:
           'Pra receber aviso com o app fechado: Compartilhar → “Adicionar à Tela de Início” e abra por lá.',
       })
@@ -135,7 +135,7 @@ const BookingAlertToggle = ({ barbershopId, compact = false, locked = false }: P
           toast({
             title: 'Som de moeda baixado',
             description:
-              'Pra tocar a moeda mesmo com o app fechado: Configurações do celular → Apps → BarberOS → Notificações → Som → escolha “som-moeda-barberos” (em Downloads).',
+              'Pra tocar a moeda mesmo com o app fechado: Configurações do celular → Apps → BarberPro → Notificações → Som → escolha “som-moeda-barberos” (em Downloads).',
             duration: 15000,
           })
         }

@@ -12,7 +12,7 @@ const TAGS: Array<{ tag: 'link' | 'meta'; attrs: Record<string, string> }> = [
   { tag: 'link', attrs: { rel: 'manifest', href: '/manifest.webmanifest' } },
   { tag: 'meta', attrs: { name: 'apple-mobile-web-app-capable', content: 'yes' } },
   { tag: 'meta', attrs: { name: 'apple-mobile-web-app-status-bar-style', content: 'black' } },
-  { tag: 'meta', attrs: { name: 'apple-mobile-web-app-title', content: 'BarberOS' } },
+  { tag: 'meta', attrs: { name: 'apple-mobile-web-app-title', content: 'BarberPro' } },
 ]
 
 const MARK = 'data-pwa-painel'

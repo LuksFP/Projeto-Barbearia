@@ -1,5 +1,5 @@
 // Caixa de sugestões do app (tabela app_suggestions). Equipe da barbearia lê e
-// escreve as da própria barbearia via RLS; status/resposta são da equipe BarberOS.
+// escreve as da própria barbearia via RLS; status/resposta são da equipe BarberPro.
 import { supabase } from '@/lib/supabase'
 import type { Tables } from '@/types/database'
 

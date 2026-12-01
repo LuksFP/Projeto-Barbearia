@@ -365,7 +365,7 @@ const DashboardOverview = () => {
               <p className="text-emerald-400 text-sm font-semibold font-body">
                 Plano {account?.plan ?? ''} ativado com sucesso!
               </p>
-              <p className="text-emerald-400/60 text-xs font-body">Seu painel está pronto. Bem-vindo ao BarberOS.</p>
+              <p className="text-emerald-400/60 text-xs font-body">Seu painel está pronto. Bem-vindo ao BarberPro.</p>
             </div>
             <button onClick={() => setShowSuccess(false)} className="text-emerald-400/40 hover:text-emerald-400 transition-colors text-xs">✕</button>
           </motion.div>

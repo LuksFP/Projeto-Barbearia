@@ -27,7 +27,7 @@ const Closing = () => {
 
       <footer className="lp-rodape">
         <div className="lp-rodape__linha">
-          <p>© 2026 BarberOS</p>
+          <p>© 2026 BarberPro</p>
           <nav aria-label="Rodapé">
             <a href="#planos" className="lp-link">
               Planos

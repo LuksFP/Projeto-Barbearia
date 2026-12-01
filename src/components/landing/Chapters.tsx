@@ -120,7 +120,7 @@ const Chapters = () => (
             Mensalidade do clube <em>sem planilha.</em>
           </h2>
           <p className="lp-corpo">
-            Assinante, dia de vencimento e quem está atrasado, numa tela. O BarberOS não cobra ninguém por você: ele deixa
+            Assinante, dia de vencimento e quem está atrasado, numa tela. O BarberPro não cobra ninguém por você: ele deixa
             a mensagem com a sua chave PIX pronta no WhatsApp e você dá baixa quando o dinheiro cair.
           </p>
           <Pontos

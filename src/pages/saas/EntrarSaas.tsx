@@ -203,7 +203,7 @@ const EntrarSaas = () => {
             <p className="text-white/20 text-xs font-body">
               Não tem conta?{' '}
               <Link to="/planos" className="text-amber-400/70 hover:text-amber-400 transition-colors">
-                Assinar BarberOS
+                Assinar BarberPro
               </Link>
             </p>
             <Link to="/esqueci-senha" className="text-white/25 hover:text-white/50 text-xs font-body transition-colors">

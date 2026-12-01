@@ -152,7 +152,7 @@ const Pagamento = () => {
             <div className="flex items-center justify-between mb-3">
               <div>
                 <p className="text-white/40 text-xs font-body">Você está assinando</p>
-                <p className="text-white font-semibold font-body">BarberOS {planConfig.name}</p>
+                <p className="text-white font-semibold font-body">BarberPro {planConfig.name}</p>
               </div>
               <div className="text-right">
                 <p className="font-heading text-2xl text-amber-400">R$ {planConfig.price.toFixed(2).replace('.', ',')}</p>

@@ -8,7 +8,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          O BarberOS é fornecido pela {LEGAL_COMPANY}. Seguimos a Lei Geral de Proteção de Dados (Lei 13.709/2018).
+          O BarberPro é fornecido pela {LEGAL_COMPANY}. Seguimos a Lei Geral de Proteção de Dados (Lei 13.709/2018).
         </p>
         <ul>
           <li>
@@ -17,7 +17,7 @@ const sections: LegalSection[] = [
           </li>
           <li>
             <strong>Dados dos clientes da barbearia</strong> (quem agenda pelo site ou é cadastrado no painel): a
-            barbearia é a responsável, e o BarberOS guarda e processa esses dados em nome dela (operador).
+            barbearia é a responsável, e o BarberPro guarda e processa esses dados em nome dela (operador).
           </li>
         </ul>
       </>
@@ -187,9 +187,9 @@ const sections: LegalSection[] = [
 
 const Privacidade = () => (
   <LegalPage
-    kicker="BarberOS · Privacidade"
+    kicker="BarberPro · Privacidade"
     title="Política de Privacidade"
-    intro={<p>Quais dados o BarberOS guarda, por quê, com quem compartilha e como pedir para ver ou apagar.</p>}
+    intro={<p>Quais dados o BarberPro guarda, por quê, com quem compartilha e como pedir para ver ou apagar.</p>}
     sections={sections}
     other={{ to: '/termos', label: 'Termos de Uso' }}
   />

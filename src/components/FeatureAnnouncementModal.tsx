@@ -227,7 +227,7 @@ const ANNOUNCEMENTS: Announcement[] = [
     badge: 'Novidade no ar',
     title: 'Fala pra gente o que falta no app',
     description:
-      'Agora tem uma caixa de sugestões no painel. Você e sua equipe pedem o que querem ver no BarberOS, e a resposta aparece ali mesmo.',
+      'Agora tem uma caixa de sugestões no painel. Você e sua equipe pedem o que querem ver no BarberPro, e a resposta aparece ali mesmo.',
     steps: [
       'Abra o menu e toque em “Sugestões”',
       'Escolha do que se trata (Agenda, Clientes, Financeiro…) e escreva a ideia do seu jeito',
@@ -253,7 +253,7 @@ const ANNOUNCEMENTS: Announcement[] = [
   {
     key: 'som-moeda-agendamento-2026-11',
     badge: 'Novidade no ar',
-    title: 'Plim! BarberOS virou app e avisa cada agendamento',
+    title: 'Plim! BarberPro virou app e avisa cada agendamento',
     description:
       'Cliente marcou pelo site: com o painel aberto toca som de moeda; com ele fechado chega notificação no celular, igual app de venda.',
     steps: [

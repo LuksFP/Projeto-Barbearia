@@ -287,7 +287,7 @@ export function openBoletoPrint(b: SubscriberBilling, barbershop: Barbershop): v
     </div>
     <div class="barcode">${bars(linha)}</div>
     <div class="warn">⚠️ Documento de controle interno — não possui validade bancária. Pagamento via PIX ou presencial na barbearia.</div>
-    <div class="foot">Gerado pelo BarberOS · ${escapeHtml(barbershop.name)}</div>
+    <div class="foot">Gerado pelo BarberPro · ${escapeHtml(barbershop.name)}</div>
   </div>
   <div class="actions"><button onclick="window.print()">Imprimir / Salvar PDF</button></div>
 </body></html>`
