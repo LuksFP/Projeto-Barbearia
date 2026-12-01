@@ -56,7 +56,7 @@ const PriceBoard = () => {
             <h2 className="lp-folha__titulo">
               Tabela <em>de preços</em>
             </h2>
-            <p className="lp-folha__nota">Cancele quando quiser. Sem fidelidade.</p>
+            <p className="lp-folha__nota">7 dias grátis pra testar, sem cartão. Sem fidelidade.</p>
           </div>
 
           <div className="lp-escolha">

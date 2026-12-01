@@ -58,7 +58,7 @@ const Hero = () => {
 
           <div className="lp-hero__acoes">
             <Botao onClick={() => irParaPlano('basic')}>
-              {isLoggedIn ? 'Abrir o painel' : 'Criar minha conta'}
+              {isLoggedIn ? 'Abrir o painel' : 'Começar 7 dias grátis'}
             </Botao>
             <a href="#planos" className="lp-botao lp-botao--contorno">
               <span>Ver planos</span>
@@ -68,7 +68,7 @@ const Hero = () => {
             </Link>
           </div>
 
-          <p className="lp-miudo">A partir de R$ 19,90 por mês · cancele quando quiser · sem fidelidade</p>
+          <p className="lp-miudo">A partir de R$ 19,90 por mês · sem cartão no teste · sem fidelidade</p>
         </motion.div>
 
         <div className="lp-hero__palco" ref={palco}>

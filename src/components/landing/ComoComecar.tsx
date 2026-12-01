@@ -12,7 +12,7 @@ interface Passo {
 const PASSOS: Passo[] = [
   {
     titulo: 'Crie a conta',
-    texto: 'Escolha o plano e cadastre a barbearia. Assine e o painel libera assim que o pagamento é confirmado.',
+    texto: 'Escolha o plano e cadastre a barbearia. São 7 dias grátis com acesso ao painel, sem cadastrar cartão.',
     extra: 'conta',
   },
   {

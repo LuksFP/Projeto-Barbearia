@@ -103,7 +103,7 @@ const BemVindoTeste = () => {
 
         <div className="border-t border-white/10 lg:border-t-0 lg:border-l lg:pl-10 pt-8 lg:pt-0">
           <p className="text-white/45 text-xs font-semibold tracking-wide uppercase font-body mb-5">
-            O que fazer nos 2 dias
+            O que fazer nos 7 dias
           </p>
           <ol className="space-y-5">
             {[
@@ -119,7 +119,7 @@ const BemVindoTeste = () => {
             ))}
           </ol>
           <p className="mt-8 text-white/35 text-xs font-body leading-relaxed">
-            Se não assinar, o painel trava quando os 2 dias acabarem. Seus dados ficam guardados.
+            Se não assinar, o painel trava quando os 7 dias acabarem. Seus dados ficam guardados.
           </p>
         </div>
       </motion.div>

@@ -66,7 +66,8 @@ const CompletarRegistro = () => {
       }
 
       await refreshAccount()
-      navigate(`/pagamento?plano=${plano}`)
+      // Conta nova começa nos 7 dias grátis: mesma tela de boas-vindas do cadastro por e-mail
+      navigate('/bem-vindo?teste=1')
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Erro ao criar conta.')
     } finally {
@@ -118,7 +119,7 @@ const CompletarRegistro = () => {
             disabled={loading}
             className="w-full py-3.5 rounded-xl bg-amber-500 text-[#0a0a0a] font-semibold font-body text-sm tracking-wide hover:bg-amber-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading ? 'Criando conta...' : 'Criar conta e ir para pagamento →'}
+            {loading ? 'Criando conta...' : 'Começar 7 dias grátis →'}
           </button>
         </form>
       </motion.div>
