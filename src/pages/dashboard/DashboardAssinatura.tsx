@@ -86,10 +86,9 @@ const DashboardAssinatura = () => {
     try {
       await callBilling('billing-mp-manage', accessToken, { action: 'change', plan: planId })
       await refreshAccount()
-      const price = (id: string) => SAAS_PLANS.find(p => p.id === id)?.price ?? 0
-      setMpNotice(price(planId) > price(account.plan ?? '')
-        ? 'Plano alterado. O acesso novo já está liberado, e o novo valor vem na próxima cobrança.'
-        : 'Mudança agendada. O plano muda quando a próxima cobrança, já no valor menor, for aprovada.')
+      setMpNotice(planId === account.plan
+        ? 'Troca desfeita. Você continua no plano atual.'
+        : 'Troca agendada. O plano novo libera quando a próxima cobrança, já no valor dele, for aprovada.')
     } catch (e: unknown) {
       setUpgradeError(e instanceof Error ? e.message : 'Erro ao trocar plano.')
     }
@@ -423,7 +422,7 @@ const DashboardAssinatura = () => {
               ? mpRunning
                 ? mpLocked
                   ? 'A troca de plano libera com a assinatura ativa e a primeira cobrança aprovada.'
-                  : 'Subindo de plano, o acesso libera na hora e o novo valor vem na próxima cobrança. Descendo, o plano muda quando a cobrança menor for aprovada.'
+                  : 'A troca vale na próxima cobrança: o plano novo libera quando ela, já no valor dele, for aprovada.'
                 : 'Escolha o plano e termine a assinatura no quadro acima.'
               : hasSubscription
               ? 'Troque para qualquer plano. A diferença de valor é calculada proporcionalmente.'

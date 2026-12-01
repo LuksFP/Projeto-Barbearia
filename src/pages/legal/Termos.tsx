@@ -43,8 +43,8 @@ const sections: LegalSection[] = [
           <Link to="/planos">página de planos</Link>.
         </p>
         <p>
-          Nas assinaturas pelo Mercado Pago, quem sobe de plano ganha o acesso na hora e paga o valor novo a partir
-          da próxima cobrança. Quem desce de plano muda quando a cobrança com o valor menor for aprovada.
+          Nas assinaturas pelo Mercado Pago, a troca de plano, para cima ou para baixo, vale a partir da próxima
+          cobrança: o plano novo libera quando a cobrança no valor dele for aprovada.
         </p>
         <p>
           Se um preço mudar, avisamos no painel antes de a nova cobrança acontecer. A mudança não vale para o mês

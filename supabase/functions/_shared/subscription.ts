@@ -91,13 +91,18 @@ function decideCharge(a: Account, e: Extract<MpEvent, { kind: 'charge' }>): Deci
   if ((a.status === 'cancelling' || a.status === 'cancelled') && !a.pendingPlan) {
     return ignore('assinatura já cancelada')
   }
-  const plan = a.pendingPlan ?? a.plan
-  if (!plan || Math.abs(e.amount - PLAN_PRICES[plan]) > 0.009) return ignore('valor diferente do plano')
+  // A troca agendada só vale com a cobrança no valor dela. Cobrança no valor
+  // do plano atual (já estava a caminho quando a troca foi feita) renova o
+  // plano atual e deixa a troca para a próxima.
+  const paid = (p: Plan | null): p is Plan => p !== null && Math.abs(e.amount - PLAN_PRICES[p]) <= 0.009
+  const switching = paid(a.pendingPlan)
+  if (!switching && !paid(a.plan)) return ignore('valor diferente do plano')
 
   const alreadySubscriber = a.status === 'active' || a.status === 'past_due'
+  const base = { status: 'active' as const, paidAt: e.date, cancelAt: null, pastDueSince: null }
   return {
     action: 'update',
-    patch: { plan, pendingPlan: null, status: 'active', paidAt: e.date, cancelAt: null, pastDueSince: null },
+    patch: switching ? { plan: a.pendingPlan, pendingPlan: null, ...base } : { plan: a.plan, ...base },
     ...(alreadySubscriber ? {} : { email: 'welcome' as const }),
   }
 }
@@ -136,6 +141,10 @@ export function canSubscribe(a: Account, remoteStatus: string | null, now: Date 
   return { ok: true, cancelPrevious: remoteStatus === 'pending' || remoteStatus === 'paused', startDate }
 }
 
+// Toda troca (subir ou descer) fica agendada: o plano liberado é sempre o que
+// já foi pago, e o novo entra quando a cobrança no valor dele for aprovada.
+// Liberar a subida na hora deixava subir e descer antes da cobrança e usar o
+// Premium pagando o Básico.
 export function planChange(a: Account, to: Plan):
   | { ok: true; amount: number; patch: Partial<Account> }
   | { ok: false; reason: string } {
@@ -147,6 +156,6 @@ export function planChange(a: Account, to: Plan):
     if (!a.pendingPlan) return { ok: false, reason: 'Você já está neste plano.' }
     return { ok: true, amount, patch: { pendingPlan: null } }
   }
-  if (amount > PLAN_PRICES[a.plan]) return { ok: true, amount, patch: { plan: to, pendingPlan: null } }
+  if (to === a.pendingPlan) return { ok: false, reason: 'Essa troca já está agendada.' }
   return { ok: true, amount, patch: { pendingPlan: to } }
 }

@@ -40,7 +40,7 @@ const MpSubscription = ({ plan, returned = false }: Props) => {
   const waiting = account.hasMpSubscription && !!account.mpPendingPlan && !account.mpPaidAt && status !== 'active'
   const chosen = SAAS_PLANS.find(p => p.id === plan) ?? SAAS_PLANS[1]
   const startsLater = status === 'cancelling' && account.cancelAt ? account.cancelAt : null
-  const downgrade = status === 'active' && account.mpPendingPlan ? account.mpPendingPlan : null
+  const scheduled = status === 'active' && account.mpPendingPlan ? account.mpPendingPlan : null
 
   const run = async (key: string, task: () => Promise<void>) => {
     if (isDemoMode()) { setError('Pagamento não disponível no modo demo.'); return }
@@ -86,10 +86,10 @@ const MpSubscription = ({ plan, returned = false }: Props) => {
         </p>
       )}
 
-      {downgrade && (
+      {scheduled && (
         <div className="p-3 rounded-xl border border-[#2a2a2a] space-y-2">
           <p className="text-white/75 text-sm font-body">
-            Mudança agendada para o {PLAN_NAME[downgrade]}. Ela vale quando a próxima cobrança, já no valor menor, for aprovada.
+            Troca agendada para o {PLAN_NAME[scheduled]}. Ela vale quando a próxima cobrança, já no valor dele, for aprovada.
           </p>
           {account.plan && (
             <button type="button" className="text-amber-400 text-sm font-body underline underline-offset-4 disabled:opacity-50"

@@ -105,7 +105,6 @@ const sections: LegalSection[] = [
             serviços e produtos. Nesse pagamento, enviamos o nome do cliente e os itens cobrados.
           </li>
           <li><strong>Stripe</strong>: cobrança da assinatura.</li>
-          <li><strong>Mercado Pago</strong>: pagamento online no site da barbearia.</li>
           <li><strong>Resend</strong>: envio de e-mails do sistema.</li>
           <li><strong>Google</strong>: login com Google, para quem escolher, e as fontes do site.</li>
         </ul>

@@ -47,7 +47,7 @@ test('cobrança repetida ou mais antiga que a última é ignorada', () => {
 test('data com fuso diferente é comparada pelo instante', () => ignored(active, charge({ date: '2026-11-30T20:00:00-04:00' })))
 test('downgrade só vale quando a cobrança menor é aprovada', () => {
   const a: Account = { ...active, pendingPlan: 'basic' }
-  ignored(a, charge())
+  assert.equal(updated(a, charge()).patch.plan, 'pro')
   assert.equal(updated(a, charge({ amount: 19.9 })).patch.plan, 'basic')
 })
 test('resultado intermediário não muda nada', () => ignored(attempt, charge({ result: 'other' })))
@@ -123,12 +123,38 @@ test('fim de acesso já passado cobra na hora', () =>
   assert.deepEqual(canSubscribe({ ...active, status: 'cancelling', cancelAt: '2026-12-09T00:00:00Z' }, 'cancelled', now),
     { ok: true, cancelPrevious: false, startDate: null }))
 
-test('subir libera na hora', () =>
-  assert.deepEqual(planChange(active, 'premium'), { ok: true, amount: 79.9, patch: { plan: 'premium', pendingPlan: null } }))
+test('subir fica agendado até a cobrança com o valor novo', () =>
+  assert.deepEqual(planChange(active, 'premium'), { ok: true, amount: 79.9, patch: { pendingPlan: 'premium' } }))
 test('descer fica agendado', () =>
   assert.deepEqual(planChange(active, 'basic'), { ok: true, amount: 19.9, patch: { pendingPlan: 'basic' } }))
-test('escolher o plano atual desfaz a descida', () =>
+test('escolher o plano atual desfaz a troca agendada', () =>
   assert.deepEqual(planChange({ ...active, pendingPlan: 'basic' }, 'pro'), { ok: true, amount: 59.9, patch: { pendingPlan: null } }))
+test('escolher de novo o plano já agendado é recusado', () =>
+  assert.equal(planChange({ ...active, pendingPlan: 'premium' }, 'premium').ok, false))
+test('furo fechado: subir e descer todo mês não dá Premium pelo preço do Básico', () => {
+  const basic: Account = { ...active, plan: 'basic' }
+  const up = planChange(basic, 'premium')
+  assert.ok(up.ok)
+  const afterUp: Account = { ...basic, ...up.patch }
+  assert.equal(afterUp.plan, 'basic')                       // nada liberado sem pagar
+  const down = planChange(afterUp, 'basic')
+  assert.ok(down.ok)
+  const afterDown: Account = { ...afterUp, ...down.patch }
+  const d = updated(afterDown, charge({ amount: 19.9, date: '2027-01-01T00:00:00Z' }))
+  assert.equal(d.patch.plan, 'basic')
+})
+test('subida vale quando a cobrança maior é aprovada', () => {
+  const d = updated({ ...active, pendingPlan: 'premium' }, charge({ amount: 79.9 }))
+  assert.equal(d.patch.plan, 'premium'); assert.equal(d.patch.pendingPlan, null)
+})
+test('cobrança no valor antigo mantém o plano pago e a troca agendada', () => {
+  const d = updated({ ...active, pendingPlan: 'premium' }, charge({ amount: 59.9 }))
+  assert.equal(d.patch.plan, 'pro'); assert.equal('pendingPlan' in d.patch, false)
+})
+test('cancelar desfaz a troca agendada e mantém o plano pago', () => {
+  const p = cancelPatch({ ...active, pendingPlan: 'premium' }, '2027-01-01T00:00:00Z', now)
+  assert.equal(p.pendingPlan, null); assert.equal('plan' in p, false)
+})
 test('trocar exige assinatura ativa e já paga', () => {
   assert.equal(planChange(active, 'pro').ok, false)
   assert.equal(planChange({ ...active, paidAt: null }, 'premium').ok, false)
