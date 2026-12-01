@@ -9,6 +9,7 @@ import { waUrl } from '@/lib/whatsapp'
 import type { OrderStatus, ProductSale } from '@/repositories/productRepository'
 import { payWay, type OnlinePayment } from '@/repositories/onlinePaymentRepository'
 import PayWayBadge from '@/components/dashboard/PayWayBadge'
+import PaymentBreakdown from '@/components/dashboard/PaymentBreakdown'
 
 const brlSum = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
@@ -126,6 +127,7 @@ const OrdersList = ({ orders, payments, shopOnline, canRefund, onStatus, onRefun
                 </li>
               ))}
             </ul>
+            <PaymentBreakdown payment={pay} />
             <div className="mt-2.5 flex flex-wrap items-center gap-2">
               <span className="text-white text-sm font-body font-semibold tabular-nums mr-auto">{brl(o.total)}</span>
               {wa && o.status === 'reservado' && (

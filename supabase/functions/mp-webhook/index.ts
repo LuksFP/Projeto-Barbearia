@@ -6,6 +6,7 @@
 // (online_payments.id) e o valor bater com o registrado. Responde 200 pra tudo que não é erro nosso, senão o
 // MP fica reenviando.
 
+import { mpFeeOf } from '../_shared/inline-pay.ts'
 import { createAdminClient, json } from '../_shared/supabase-admin.ts'
 import { MpError, mpFetch, type MpPayment, paymentMethodLabel, sellerAccount, UUID_RE, webhookSignatureOk } from '../_shared/mp.ts'
 
@@ -53,7 +54,7 @@ Deno.serve(async (req) => {
 
   const { data: op } = await admin
     .from('online_payments')
-    .select('status, amount, barbershop_id, order_id, appointment_id')
+    .select('status, amount, barbershop_id, order_id, appointment_id, mp_payment_id')
     .eq('id', paymentRef)
     .maybeSingle()
   if (!op || op.barbershop_id !== barbershopId) return json({ ignored: 'pagamento de outra barbearia' })
@@ -70,14 +71,23 @@ Deno.serve(async (req) => {
         status: 'pago',
         mp_payment_id: String(payment.id),
         method: paymentMethodLabel(payment),
+        mp_fee: mpFeeOf(payment.fee_details),
         paid_at: payment.date_approved ?? now,
         updated_at: now,
       }).eq('id', paymentRef).in('status', ['pendente', 'recusado'])
+    }
+    // Cartão aprovado na hora já foi gravado pelo create-payment; completa a taxa
+    // se o MP só informou agora
+    const fee = mpFeeOf(payment.fee_details)
+    if (fee !== null) {
+      await admin.from('online_payments').update({ mp_fee: fee }).eq('id', paymentRef).eq('mp_payment_id', String(payment.id)).is('mp_fee', null)
     }
     return json({ ok: 'pago' })
   }
 
   if (payment.status === 'rejected' || payment.status === 'cancelled') {
+    // Aviso de uma cobrança antiga (cancelada pra abrir outra) não mexe na atual
+    if (op.mp_payment_id && op.mp_payment_id !== String(payment.id)) return json({ ignored: 'cobrança antiga' })
     // Cliente pode tentar de novo; pedido continua como reserva normal
     await admin.from('online_payments').update({ status: 'recusado', mp_payment_id: String(payment.id), updated_at: now })
       .eq('id', paymentRef).eq('status', 'pendente')

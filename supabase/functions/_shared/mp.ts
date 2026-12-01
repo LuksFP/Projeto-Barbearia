@@ -201,6 +201,7 @@ export interface MpPayment {
   payment_method_id: string    // pix, visa, master…
   date_approved: string | null
   collector_id?: number
+  fee_details?: Array<{ type: string; amount: number; fee_payer: string }>
 }
 
 /** Rótulo curto do meio de pagamento pro painel. */

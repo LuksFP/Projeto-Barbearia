@@ -1,11 +1,13 @@
 // Como pagar, no site da barbearia, depois de agendar (corte + "Leve junto"
-// num checkout só) ou de reservar pela sacola: Pix, cartão de crédito (os dois
-// pelo Mercado Pago, o único gateway) ou pagar no local. Só aparece se a barbearia conectou o Mercado Pago e
+// numa cobrança só) ou de reservar pela sacola: Pix (QR e copia e cola), cartão
+// (os dois sem sair do site, com o Mercado Pago de único gateway) ou no local. Só aparece se a barbearia conectou o Mercado Pago e
 // deixou ligado; senão não renderiza nada e tudo segue pago na barbearia.
 // O painel mostra a escolha: quem pagou online e quem paga no local.
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Loader2, QrCode, CreditCard, Store, Check } from 'lucide-react'
-import { onlinePaymentRepository } from '@/repositories/onlinePaymentRepository'
+import { onlinePaymentRepository, type PaymentStatus, type PixCharge } from '@/repositories/onlinePaymentRepository'
+import PixPayment from './PixPayment'
+import CardPayment from './CardPayment'
 import { isRealBarbershopId } from '@/lib/placeOrder'
 
 const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -25,13 +27,17 @@ interface Props {
   laterHint: string
 }
 
-const PayOnline = ({ barbershopId, slug, phone, primary, appointmentId, orderId, amount, laterHint }: Props) => {
+const PayOnline = ({ barbershopId, phone, primary, appointmentId, orderId, amount, laterHint }: Props) => {
   const [available, setAvailable] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [local, setLocal] = useState(false)
   // Nada marcado de saída: quem escolhe é o cliente
   const [choice, setChoice] = useState<Choice | null>(null)
+  const [email, setEmail] = useState('')
+  const [pix, setPix] = useState<PixCharge | null>(null)
+  const [cardOpen, setCardOpen] = useState(false)
+  const [result, setResult] = useState<PaymentStatus | null>(null)
 
   useEffect(() => {
     let alive = true
@@ -39,18 +45,31 @@ const PayOnline = ({ barbershopId, slug, phone, primary, appointmentId, orderId,
     return () => { alive = false }
   }, [barbershopId])
 
+  // Estável: o Pix confere o status num intervalo que depende desta função
+  const onStatus = useCallback((status: PaymentStatus) => {
+    setResult(status)
+    setPix(null)
+    setCardOpen(false)
+  }, [])
+
   if (!available || amount <= 0 || (!appointmentId && !orderId)) return null
 
+  const target = { barbershopId, phone, appointmentId, orderId, amount }
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())
+  const ready = choice !== null && (choice !== 'pix' || emailOk)
+
   const proceed = async () => {
-    if (!choice) return
-    if (choice === 'shop') { setError(''); setLocal(true); return }
-    setBusy(true)
+    if (!ready) return
     setError('')
+    setResult(null)
+    if (choice === 'shop') { setLocal(true); return }
+    if (choice === 'card') { setCardOpen(true); return }
+    setBusy(true)
     try {
-      await onlinePaymentRepository.startCheckout({ barbershopId, slug, phone, appointmentId, orderId, amount, method: choice })
-      // sucesso = o navegador já está indo pro Mercado Pago
+      setPix(await onlinePaymentRepository.createPix(target, email.trim()))
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Não deu pra abrir o pagamento agora.')
+      setError(err instanceof Error ? err.message : 'Não deu pra gerar o Pix agora.')
+    } finally {
       setBusy(false)
     }
   }
@@ -70,9 +89,42 @@ const PayOnline = ({ barbershopId, slug, phone, primary, appointmentId, orderId,
     )
   }
 
+  if (result === 'pago') {
+    return (
+      <p role="status" className="mt-5 border-t border-white/10 pt-5 flex items-center justify-center gap-2 text-white text-sm font-body font-semibold">
+        <Check className="w-5 h-5" style={{ color: primary }} />Pagamento confirmado: {brl(amount)}
+      </p>
+    )
+  }
+
+  if (pix || cardOpen) {
+    return (
+      <div className="mt-5 border-t border-white/10 pt-5">
+        <p className="text-white/80 text-sm font-body text-center mb-3">{pix ? 'Pix' : 'Cartão'} · {brl(amount)}</p>
+        {pix ? (
+          <PixPayment charge={pix} primary={primary} demo={demo} onStatus={onStatus} />
+        ) : demo ? (
+          <div className="text-center">
+            <p className="text-white/60 text-xs font-body mb-3">Aqui abre o formulário de cartão do Mercado Pago. Na demonstração nenhum dado de cartão é pedido.</p>
+            <button type="button" onClick={() => { onlinePaymentRepository.demoCard(target); onStatus('pago') }}
+              className="w-full py-3.5 rounded-md font-body font-bold text-sm" style={{ backgroundColor: primary, color: '#0a0a0a' }}>
+              Simular cartão aprovado
+            </button>
+          </div>
+        ) : (
+          <CardPayment target={target} onStatus={onStatus} />
+        )}
+        <button type="button" onClick={() => { setPix(null); setCardOpen(false) }}
+          className="mt-4 w-full text-center text-white/55 text-xs font-body underline underline-offset-4">
+          Escolher outra forma de pagar
+        </button>
+      </div>
+    )
+  }
+
   const options = [
     { id: 'pix', label: 'Pix', Icon: QrCode },
-    { id: 'card', label: 'Cartão de crédito', Icon: CreditCard },
+    { id: 'card', label: 'Cartão', Icon: CreditCard },
     { id: 'shop', label: `Pagar ${laterHint}`, Icon: Store },
   ] as const
 
@@ -95,16 +147,24 @@ const PayOnline = ({ barbershopId, slug, phone, primary, appointmentId, orderId,
           ))}
         </div>
       </fieldset>
-      <button type="button" onClick={() => void proceed()} disabled={!choice || busy}
+      {choice === 'pix' && (
+        <label className="block mt-3">
+          <span className="block text-white/60 text-xs font-body mb-1.5">Seu e-mail (o Mercado Pago exige no Pix)</span>
+          <input type="email" inputMode="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)}
+            className="w-full bg-[#161616] border border-[#262626] rounded-md px-4 py-3 text-white text-base sm:text-sm font-body focus:outline-none focus:border-[#444]" />
+        </label>
+      )}
+      <button type="button" onClick={() => void proceed()} disabled={!ready || busy}
         className="mt-3 w-full py-3.5 rounded-md font-body font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
         style={{ backgroundColor: primary, color: '#0a0a0a' }}>
         {busy && <Loader2 className="w-4 h-4 animate-spin" />}
         Continuar
       </button>
       <p className="text-white/45 text-xs font-body mt-2 text-center">
-        {demo ? 'Demonstração: o pagamento é simulado.' : 'Pix e cartão são pagos na página do Mercado Pago.'}
+        {demo ? 'Demonstração: o pagamento é simulado.' : 'Pix e cartão processados pelo Mercado Pago.'}
       </p>
-      {error && <p role="alert" className="text-red-300 text-sm font-body mt-2 text-center">{error}</p>}
+      {(error || result === 'recusado') && <p role="alert" className="text-red-300 text-sm font-body mt-2 text-center">{error || 'Pagamento recusado ou vencido. Tente de novo ou escolha outra forma.'}</p>}
+      {result === 'pendente' && <p role="status" className="text-amber-300 text-sm font-body mt-2 text-center">Pagamento em análise no Mercado Pago. Não pague de novo.</p>}
     </div>
   )
 }

@@ -29,6 +29,7 @@ import { useAppointmentsLive } from '@/hooks/useAppointmentsLive'
 import { buildBookingConfirmation, waUrl } from '@/lib/whatsapp'
 import { onlinePaymentRepository, payWay, type OnlinePayment } from '@/repositories/onlinePaymentRepository'
 import PayWayBadge from '@/components/dashboard/PayWayBadge'
+import PaymentBreakdown from '@/components/dashboard/PaymentBreakdown'
 import { useShopPaysOnline } from '@/hooks/useShopPaysOnline'
 
 const STATUS_CONFIG = {
@@ -793,6 +794,8 @@ const DashboardAgenda = () => {
                 {apt.transferredTo && (
                   <p className="mt-2 pl-[74px] text-xs font-body text-white/55">Foi pra {apt.transferredTo}</p>
                 )}
+
+                {paid && <div className="pl-[74px] max-sm:pl-0"><PaymentBreakdown payment={pay} /></div>}
 
                 {/* Ações de status */}
                 {hasButtons && !isUpdating && (

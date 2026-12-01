@@ -1,6 +1,6 @@
 // Pagamento online no site da barbearia — corte e/ou produtos (Mercado Pago
 // na conta da barbearia).
-//   site do cliente → paysOnline, startCheckout (EF create-payment), status
+//   site do cliente → paysOnline, createPix, cardConfig, payCard (EF create-payment), status
 //   painel          → connection, connect (EF mp-oauth-start), setEnabled,
 //                     disconnect, listForShop, refund (EF payment-refund)
 import { supabase } from '@/lib/supabase'
@@ -17,6 +17,8 @@ export interface OnlinePayment {
   status: PaymentStatus
   amount: number
   platformFee: number
+  /** Taxa do Mercado Pago; null = ainda não informada */
+  mpFee: number | null
   method: string | null
   paidAt: string | null
   createdAt: string
@@ -36,16 +38,26 @@ export interface MpConnection {
   connectedAt: string | null
 }
 
-export interface CheckoutInput {
+/** O que está sendo pago. O valor cobrado sai do banco. */
+export interface PayTarget {
   barbershopId: string
-  slug: string
   phone: string
   appointmentId?: string
   orderId?: string
-  method: 'pix' | 'card'
-  /** Só a demo usa (no real o valor sai do banco) */
+  /** Só a demo usa */
   amount: number
 }
+
+export interface CardData {
+  token: string
+  paymentMethodId: string
+  installments: number
+  issuerId?: string
+  docType?: string
+  docNumber?: string
+}
+
+export interface PixCharge { paymentId: string; qrCode: string; qrImage: string }
 
 // ── Demo: pagamento simulado no navegador (site /b/atlas e painel demo
 // compartilham o localStorage). Nada sai pro Mercado Pago.
@@ -60,6 +72,26 @@ const demoLoad = (): DemoState => {
 }
 const demoSave = (s: DemoState) => { try { localStorage.setItem(DEMO_KEY, JSON.stringify(s)) } catch { /* ignora */ } }
 const isDemoPayment = (id: string) => id.startsWith('demo-pay-')
+
+function demoCreate(t: PayTarget, method: string, status: PaymentStatus): string {
+  const id = `demo-pay-${crypto.randomUUID()}`
+  const now = new Date().toISOString()
+  const s = demoLoad()
+  s.payments[id] = {
+    id, barbershopId: t.barbershopId, orderId: t.orderId ?? null, appointmentId: t.appointmentId ?? null,
+    status, amount: t.amount, platformFee: Math.round(t.amount * 1.5) / 100,
+    mpFee: Math.round(t.amount * (method === 'pix' ? 0.99 : 4.98)) / 100,
+    method, paidAt: status === 'pago' ? now : null, createdAt: now, updatedAt: now,
+  }
+  demoSave(s)
+  return id
+}
+
+const chargeBody = (t: PayTarget) => ({
+  phone: t.phone.replace(/\D/g, ''),
+  ...(t.appointmentId ? { appointmentId: t.appointmentId } : {}),
+  ...(t.orderId ? { orderId: t.orderId } : {}),
+})
 
 const fnUrl = (name: string) => `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/${name}`
 
@@ -98,31 +130,35 @@ export const onlinePaymentRepository = {
     return data === true
   },
 
-  /** Abre o checkout do Mercado Pago (o navegador sai do site). */
-  async startCheckout(input: CheckoutInput): Promise<void> {
-    if (!isRealBarbershopId(input.barbershopId)) {
-      // Demo: finge o checkout e volta direto aprovado
-      const id = `demo-pay-${crypto.randomUUID()}`
-      const s = demoLoad()
-      s.payments[id] = {
-        id, barbershopId: input.barbershopId,
-        orderId: input.orderId ?? null, appointmentId: input.appointmentId ?? null,
-        status: 'pago', amount: input.amount, platformFee: Math.round(input.amount * 1.5) / 100,
-        method: input.method === 'pix' ? 'pix' : 'credit_card', paidAt: new Date().toISOString(), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
-      }
-      demoSave(s)
-      await new Promise(r => setTimeout(r, 900))
-      window.location.href = `/b/${input.slug}/pagamento/${id}`
-      return
+  /** Gera o Pix: QR (imagem em base64) e copia e cola. */
+  async createPix(target: PayTarget, email: string): Promise<PixCharge> {
+    if (!isRealBarbershopId(target.barbershopId)) {
+      const id = demoCreate(target, 'pix', 'pendente')
+      return { paymentId: id, qrCode: `DEMONSTRACAO-SEM-VALOR-${id}`, qrImage: '' }
     }
-    const { url } = await callFn<{ url?: string }>('create-payment', {
-      phone: input.phone.replace(/\D/g, ''),
-      method: input.method,
-      ...(input.appointmentId ? { appointmentId: input.appointmentId } : {}),
-      ...(input.orderId ? { orderId: input.orderId } : {}),
-    })
-    if (!url) throw new Error('Não deu pra abrir o pagamento agora. Pague na barbearia.')
-    window.location.href = url
+    return callFn<PixCharge>('create-payment', { ...chargeBody(target), step: 'pix', email })
+  },
+
+  /** Chave pública da conta MP da barbearia e o valor, pro formulário de cartão. */
+  async cardConfig(target: PayTarget): Promise<{ publicKey: string; amount: number }> {
+    return callFn('create-payment', { ...chargeBody(target), step: 'config' })
+  },
+
+  async payCard(target: PayTarget, email: string, card: CardData): Promise<{ paymentId: string; status: PaymentStatus }> {
+    return callFn('create-payment', { ...chargeBody(target), step: 'card', email, card })
+  },
+
+  /** Só demo: finge que o dinheiro caiu. */
+  demoApprove(paymentId: string) {
+    const s = demoLoad()
+    const p = s.payments[paymentId]
+    if (!p) return
+    s.payments[paymentId] = { ...p, status: 'pago', paidAt: new Date().toISOString() }
+    demoSave(s)
+  },
+
+  demoCard(target: PayTarget): string {
+    return demoCreate(target, 'credit_card', 'pago')
   },
 
   async status(paymentId: string): Promise<PaymentCheck> {
@@ -172,11 +208,11 @@ export const onlinePaymentRepository = {
 
   async listForShop(barbershopId: string): Promise<OnlinePayment[]> {
     if (!isRealBarbershopId(barbershopId)) {
-      return Object.values(demoLoad().payments).filter(p => p.barbershopId === barbershopId)
+      return Object.values(demoLoad().payments).filter(p => p.barbershopId === barbershopId).map(p => ({ ...p, mpFee: p.mpFee ?? null }))
     }
     const { data, error } = await supabase
       .from('online_payments')
-      .select('id, order_id, appointment_id, status, amount, platform_fee, method, paid_at, created_at, updated_at')
+      .select('id, order_id, appointment_id, status, amount, platform_fee, mp_fee, method, paid_at, created_at, updated_at')
       .eq('barbershop_id', barbershopId)
       .order('created_at', { ascending: false })
       .limit(500)
@@ -190,6 +226,7 @@ export const onlinePaymentRepository = {
         status,
         amount: Number(r.amount),
         platformFee: Number(r.platform_fee),
+        mpFee: r.mp_fee === null ? null : Number(r.mp_fee),
         method: r.method,
         paidAt: r.paid_at,
         createdAt: r.created_at,

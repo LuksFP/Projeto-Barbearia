@@ -1071,6 +1071,7 @@ export type Database = {
           amount: number
           platform_fee: number
           mp_preference_id: string | null
+          mp_fee: number | null
           mp_payment_id: string | null
           method: string | null
           paid_at: string | null

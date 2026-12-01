@@ -1,26 +1,29 @@
 // Edge Function: create-payment (sem JWT — quem chama é o cliente no site da
 // barbearia, logo depois de agendar e/ou reservar produto).
-// Cria o checkout do Mercado Pago na conta da barbearia, com a taxa da
-// plataforma como marketplace_fee, e devolve a URL pra onde o site redireciona.
+// Cobra dentro do próprio site, na conta MP da barbearia, com a taxa da
+// plataforma como application_fee.
 //
-// Body: { phone, appointmentId?, orderId?, method? }  (pelo menos um dos ids)
-//   method        → 'pix' | 'card': o checkout abre só com o que o cliente escolheu
+// Body: { phone, appointmentId?, orderId?, step, email?, card? }
 //   appointmentId → cobra o corte (preço que o banco calculou no agendamento)
 //   orderId       → cobra os produtos reservados (preço de product_sales)
-//   os dois       → um checkout só: corte + "Leve junto no dia"
+//   os dois       → uma cobrança só: corte + "Leve junto no dia"
+//   step 'config' → valor e chave pública da barbearia (pro formulário de cartão)
+//   step 'pix'    → gera QR e copia e cola (pede e-mail)
+//   step 'card'   → cobra o token que o formulário do MP gerou
 // O telefone tem que ser o do agendamento/pedido — o id sozinho não basta.
-// Nenhum preço vem do navegador.
+// Nenhum preço vem do navegador. Número de cartão nunca passa aqui.
 
 import { createAdminClient, corsHeaders, json, err } from '../_shared/supabase-admin.ts'
-import { appUrl, MpError, mpFetch, platformFee, sellerAccount, UUID_RE } from '../_shared/mp.ts'
-import { asPayMethod, excludedTypes, type PayMethod } from '../_shared/pay-methods.ts'
+import { MpError, mpFetch, type MpPayment, paymentMethodLabel, platformFee, sellerAccount, UUID_RE } from '../_shared/mp.ts'
+import { asEmail, buildPayment, type CardData, mpFeeOf, parseCard, previousCharge } from '../_shared/inline-pay.ts'
 
 const ORDER_MAX_AGE_MS = 2 * 60 * 60_000   // pedido avulso de até 2h atrás
-const CHECKOUT_TTL_MS = 30 * 60_000        // link do checkout vale 30 min
+const PIX_TTL_MS = 30 * 60_000             // QR do Pix vale 30 min
 
 interface Line { product_id: string; product_name: string; quantity: number; unit_price: number; total: number; status: string; client_phone: string; client_name: string; created_at: string; barbershop_id: string; appointment_id: string | null }
 interface Appt { id: string; barbershop_id: string; client_phone: string; client_name: string; service_name: string; price: number | null; date: string; time: string; status: string }
-interface MpItem { id: string; title: string; quantity: number; unit_price: number; currency_id: 'BRL' }
+interface MpItem { title: string; quantity: number; unit_price: number }
+type Created = MpPayment & { point_of_interaction?: { transaction_data?: { qr_code?: string; qr_code_base64?: string } } }
 
 const digits = (s: string | null | undefined) => (s ?? '').replace(/\D/g, '')
 
@@ -31,7 +34,9 @@ Deno.serve(async (req) => {
   let orderId: string | null = null
   let appointmentId: string | null = null
   let phone = ''
-  let method: PayMethod | null = null
+  let step = ''
+  let email: string | null = null
+  let card: CardData | null = null
   try {
     const body: unknown = await req.json()
     if (body && typeof body === 'object') {
@@ -39,7 +44,9 @@ Deno.serve(async (req) => {
       orderId = typeof b.orderId === 'string' && b.orderId ? b.orderId : null
       appointmentId = typeof b.appointmentId === 'string' && b.appointmentId ? b.appointmentId : null
       phone = typeof b.phone === 'string' ? digits(b.phone) : ''
-      method = asPayMethod(b.method)
+      step = typeof b.step === 'string' ? b.step : ''
+      email = asEmail(b.email)
+      card = parseCard(b.card)
     }
   } catch { /* cai nos checks */ }
   if (!orderId && !appointmentId) return err('Nada pra pagar')
@@ -47,10 +54,13 @@ Deno.serve(async (req) => {
     return err('Pagamento inválido')
   }
 
+  if (step !== 'config' && step !== 'pix' && step !== 'card') return err('Atualize a página e tente de novo')
+  if (step !== 'config' && !email) return err('Informe um e-mail válido')
+  if (step === 'card' && !card) return err('Confira os dados do cartão')
+
   const admin = createAdminClient()
   const items: MpItem[] = []
   let barbershopId = ''
-  let payerName = ''
 
   // ── Horário ──────────────────────────────────────────────────────────────
   if (appointmentId) {
@@ -68,10 +78,9 @@ Deno.serve(async (req) => {
     }
     const price = Number(a.price ?? 0)
     if (price > 0) {
-      items.push({ id: `corte-${a.id}`, title: a.service_name.slice(0, 250) || 'Atendimento', quantity: 1, unit_price: price, currency_id: 'BRL' })
+      items.push({ title: a.service_name || 'Atendimento', quantity: 1, unit_price: price })
     }
     barbershopId = a.barbershop_id
-    payerName = a.client_name
   }
 
   // ── Produtos ─────────────────────────────────────────────────────────────
@@ -91,10 +100,9 @@ Deno.serve(async (req) => {
       return err('Esse pedido é antigo demais pra pagar online. Pague na retirada.', 409)
     }
     for (const l of lines) {
-      items.push({ id: l.product_id, title: l.product_name.slice(0, 250), quantity: l.quantity, unit_price: Number(l.unit_price), currency_id: 'BRL' })
+      items.push({ title: l.product_name, quantity: l.quantity, unit_price: Number(l.unit_price) })
     }
     barbershopId = lines[0].barbershop_id
-    payerName ||= lines[0].client_name
   }
 
   if (!items.length) return err('Nada pra pagar: o valor desse horário fica pra barbearia combinar', 409)
@@ -102,7 +110,7 @@ Deno.serve(async (req) => {
   // ── Pagamento já existente (tentar de novo reaproveita a linha) ──────────
   const filters = [appointmentId && `appointment_id.eq.${appointmentId}`, orderId && `order_id.eq.${orderId}`].filter(Boolean).join(',')
   const { data: existing, error: exErr } = await admin
-    .from('online_payments').select('id, status, appointment_id, order_id').or(filters)
+    .from('online_payments').select('id, status, appointment_id, order_id, mp_payment_id, updated_at').or(filters)
   if (exErr) { console.error(exErr); return err('Falha ao ler pagamentos', 500) }
   if (existing?.some(p => p.status === 'pago')) return err('Já está pago', 409)
   if (existing?.some(p => p.status === 'estornado')) return err('Esse pagamento foi estornado', 409)
@@ -112,7 +120,7 @@ Deno.serve(async (req) => {
   const paymentId = reuse?.id ?? crypto.randomUUID()
 
   const { data: shop } = await admin
-    .from('barbershops').select('slug, name, active').eq('id', barbershopId).maybeSingle()
+    .from('barbershops').select('name, active').eq('id', barbershopId).maybeSingle()
   if (!shop?.active) return err('Barbearia indisponível', 409)
 
   let seller
@@ -125,47 +133,87 @@ Deno.serve(async (req) => {
   if (!seller?.enabled) return err('Essa barbearia não recebe pagamento online', 409)
 
   const amount = Math.round(items.reduce((a, i) => a + i.unit_price * i.quantity, 0) * 100) / 100
-  const fee = platformFee(amount)
-  const backPage = `${appUrl()}/b/${shop.slug}/pagamento/${paymentId}`
-  const notify = `${Deno.env.get('SUPABASE_URL')}/functions/v1/mp-webhook?bs=${barbershopId}`
 
-  let pref: { id: string; init_point: string }
-  try {
-    pref = await mpFetch<{ id: string; init_point: string }>('/checkout/preferences', seller.token, {
-      method: 'POST',
-      headers: { 'X-Idempotency-Key': `${paymentId}-${Date.now()}` },
-      body: JSON.stringify({
-        items,
-        marketplace_fee: fee,
-        external_reference: paymentId,
-        notification_url: notify,
-        back_urls: { success: backPage, pending: backPage, failure: backPage },
-        auto_return: 'approved',
-        statement_descriptor: String(shop.name).replace(/[^A-Za-z0-9 ]/g, '').slice(0, 22) || undefined,
-        payer: { name: payerName },
-        expires: true,
-        expiration_date_to: new Date(Date.now() + CHECKOUT_TTL_MS).toISOString(),
-        payment_methods: { excluded_payment_types: excludedTypes(method), installments: 3 },
-      }),
-    })
-  } catch (e: unknown) {
-    console.error('preference', e instanceof MpError ? { status: e.status, body: e.body } : e)
-    return err('Não deu pra abrir o pagamento agora. Pague na barbearia.', 502)
+  if (step === 'config') {
+    const { data: acc } = await admin.from('mp_accounts').select('public_key').eq('barbershop_id', barbershopId).maybeSingle()
+    if (!acc?.public_key) return err('Cartão indisponível nessa barbearia. Use Pix ou pague no local.', 409)
+    return json({ publicKey: acc.public_key, amount })
   }
 
-  if (extra.length) await admin.from('online_payments').delete().in('id', extra).neq('status', 'pago')
-  const { error: upErr } = await admin.from('online_payments').upsert({
-    id: paymentId,
-    barbershop_id: barbershopId,
-    appointment_id: appointmentId,
-    order_id: orderId,
-    status: 'pendente',
-    amount,
-    platform_fee: fee,
-    mp_preference_id: pref.id,
-    updated_at: new Date().toISOString(),
-  })
-  if (upErr) { console.error(upErr); return err('Falha ao registrar o pagamento', 500) }
+  const fee = platformFee(amount)
 
-  return json({ url: pref.init_point, paymentId })
+  // ── Trava a linha: dois toques ao mesmo tempo não geram duas cobranças ────
+  // Linha nova: o índice único recusa a segunda. Linha existente: só segue
+  // quem conseguir trocar o updated_at que leu.
+  const busy = () => err('Já tem um pagamento sendo gerado. Espere um instante e tente de novo.', 409)
+  const claim = { status: 'pendente', amount, platform_fee: fee, appointment_id: appointmentId, order_id: orderId, updated_at: new Date().toISOString() }
+  if (reuse) {
+    // Cobrança anterior ainda aberta no MP é cancelada antes de abrir outra
+    for (const old of (existing ?? []).filter(p => p.mp_payment_id)) {
+      try {
+        const prev = await mpFetch<{ status: string }>(`/v1/payments/${old.mp_payment_id}`, seller.token)
+        const todo = previousCharge(prev.status)
+        if (todo === 'paid') return err('Já está pago', 409)
+        if (todo === 'block') return err('Tem um pagamento em análise. Espere a resposta antes de pagar de novo.', 409)
+        if (todo === 'cancel') {
+          await mpFetch(`/v1/payments/${old.mp_payment_id}`, seller.token, { method: 'PUT', body: JSON.stringify({ status: 'cancelled' }) })
+        }
+      } catch (e: unknown) {
+        // Sem certeza sobre a anterior, não abre outra
+        console.error('cobrança anterior', e instanceof MpError ? { status: e.status, body: e.body } : e)
+        return err('Não deu pra conferir o pagamento anterior. Tente de novo em instantes.', 502)
+      }
+    }
+    if (extra.length) await admin.from('online_payments').delete().in('id', extra).neq('status', 'pago')
+    const { data: won, error } = await admin.from('online_payments')
+      .update({ ...claim, mp_payment_id: null })
+      .eq('id', paymentId).eq('updated_at', reuse.updated_at).in('status', ['pendente', 'recusado'])
+      .select('id')
+    if (error) { console.error(error); return err('Falha ao registrar o pagamento', 500) }
+    if (!won?.length) return busy()
+  } else {
+    const { error } = await admin.from('online_payments').insert({ id: paymentId, barbershop_id: barbershopId, ...claim })
+    if (error) {
+      if (error.code === '23505') return busy()
+      console.error(error); return err('Falha ao registrar o pagamento', 500)
+    }
+  }
+
+  let made: Created
+  try {
+    made = await mpFetch<Created>('/v1/payments', seller.token, {
+      method: 'POST',
+      headers: { 'X-Idempotency-Key': crypto.randomUUID() },
+      body: JSON.stringify(buildPayment({
+        amount, fee, paymentId,
+        description: `${shop.name}: ${items.map(i => `${i.quantity}x ${i.title}`).join(', ')}`,
+        notificationUrl: `${Deno.env.get('SUPABASE_URL')}/functions/v1/mp-webhook?bs=${barbershopId}`,
+        email: email!,
+        card: step === 'card' ? card : null,
+        expiresAt: new Date(Date.now() + PIX_TTL_MS).toISOString(),
+      })),
+    })
+  } catch (e: unknown) {
+    console.error('payment', e instanceof MpError ? { status: e.status, body: e.body } : e)
+    return err('O Mercado Pago não aceitou a cobrança. Confira os dados ou pague na barbearia.', 502)
+  }
+
+  const now = new Date().toISOString()
+  const rejected = made.status === 'rejected' || made.status === 'cancelled'
+  const { error: saveErr } = await admin.from('online_payments').update({
+    mp_payment_id: String(made.id),
+    ...(made.status === 'approved' ? { status: 'pago', method: paymentMethodLabel(made), paid_at: now, mp_fee: mpFeeOf(made.fee_details) } : {}),
+    ...(rejected ? { status: 'recusado' } : {}),
+    updated_at: now,
+  }).eq('id', paymentId).in('status', ['pendente', 'recusado'])
+  if (saveErr) console.error('salvar cobrança', saveErr) // o webhook confirma pelo external_reference
+
+  const tx = made.point_of_interaction?.transaction_data
+  if (step === 'pix' && !tx?.qr_code) return err('O Mercado Pago não devolveu o código Pix. Pague na barbearia.', 502)
+
+  return json({
+    paymentId,
+    status: made.status === 'approved' ? 'pago' : rejected ? 'recusado' : 'pendente',
+    ...(step === 'pix' ? { qrCode: tx!.qr_code, qrImage: tx!.qr_code_base64 ?? '' } : {}),
+  })
 })
