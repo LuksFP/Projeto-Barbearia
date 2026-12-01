@@ -1,6 +1,6 @@
-// Gaveta da sacola: itens, quantidade, subtotal e "finalizar" (reserva pra
-// retirar — nome + WhatsApp). Depois de reservar, se a barbearia conectou o
-// Mercado Pago, o cliente escolhe como pagar; senão paga na retirada.
+// Gaveta da sacola: itens, quantidade, subtotal e "finalizar" (nome +
+// WhatsApp). Se a barbearia conectou o Mercado Pago, os textos falam em compra
+// e o cliente escolhe como pagar; senão é reserva e paga na retirada.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Minus, Plus, ShoppingBag, Trash2, Loader2, CheckCircle2, ArrowLeft } from 'lucide-react'
@@ -81,10 +81,10 @@ const BagDrawer = ({ barbershopId, barbershopName, address, slug, primary, onOrd
             </button>
           )}
           <SheetTitle className="text-white font-body text-lg font-semibold">
-            {stage === 'done' ? 'Reserva feita' : stage === 'checkout' ? 'Finalizar reserva' : `Sacola${bag.count ? ` (${bag.count})` : ''}`}
+            {stage === 'done' ? (paysOnline ? 'Pedido feito' : 'Reserva feita') : stage === 'checkout' ? (paysOnline ? 'Finalizar compra' : 'Finalizar reserva') : `Sacola${bag.count ? ` (${bag.count})` : ''}`}
           </SheetTitle>
           <SheetDescription className="text-white/55 text-xs font-body mt-0.5">
-            {stage === 'done' ? `Retire na ${barbershopName}.` : `Retire na ${barbershopName}. Nada é cobrado pra reservar.`}
+            {stage === 'done' ? `Retire na ${barbershopName}.` : paysOnline ? `Retire na ${barbershopName}. Pague com Pix, cartão ou na retirada.` : `Retire na ${barbershopName}. Nada é cobrado pra reservar.`}
           </SheetDescription>
         </div>
 
@@ -176,13 +176,13 @@ const BagDrawer = ({ barbershopId, barbershopName, address, slug, primary, onOrd
             {stage === 'bag' ? (
               <button type="button" onClick={() => setStage('checkout')}
                 className="w-full py-3.5 rounded-md font-body font-bold text-sm" style={{ backgroundColor: primary, color: '#0a0a0a' }}>
-                Reservar pra retirar
+                {paysOnline ? 'Comprar' : 'Reservar pra retirar'}
               </button>
             ) : (
               <button type="button" onClick={() => void submit()} disabled={!canSend}
                 className="w-full py-3.5 rounded-md font-body font-bold text-sm flex items-center justify-center gap-2 disabled:opacity-40"
                 style={{ backgroundColor: primary, color: '#0a0a0a' }}>
-                {sending && <Loader2 className="w-4 h-4 animate-spin" />}Confirmar reserva
+                {sending && <Loader2 className="w-4 h-4 animate-spin" />}{paysOnline ? 'Ir pro pagamento' : 'Confirmar reserva'}
               </button>
             )}
           </div>
