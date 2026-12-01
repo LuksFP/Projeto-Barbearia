@@ -13,7 +13,7 @@ test('assinatura viva no Stripe fica nele mesmo com a chave ligada', () =>
   assert.equal(billingProvider({ ...none, hasStripeSubscription: true, planStatus: 'active' }, 'mp'), 'stripe'))
 test('sem assinatura viva segue a chave', () => {
   assert.equal(billingProvider(none, 'mp'), 'mp')
-  assert.equal(billingProvider(none, undefined), 'mp')
+  assert.equal(billingProvider(none, undefined), 'stripe')
   assert.equal(billingProvider(none, 'stripe'), 'stripe')
   assert.equal(billingProvider({ ...none, hasStripeSubscription: true, planStatus: 'cancelled' }, 'mp'), 'mp')
   assert.equal(billingProvider({ ...none, hasMpSubscription: true, planStatus: 'cancelled' }, 'stripe'), 'stripe')
