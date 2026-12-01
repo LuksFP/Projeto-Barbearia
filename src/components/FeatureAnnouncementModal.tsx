@@ -188,7 +188,7 @@ const ANNOUNCEMENTS: Announcement[] = [
       'Conecte sua conta Mercado Pago e, logo depois de agendar, o cliente paga o corte (e o que separou no “Leve junto”) com Pix ou cartão. O dinheiro cai na sua conta. Taxa do BarberPro: 1,5% por pagamento online, mais a do Mercado Pago. Quem preferir continua pagando na barbearia.',
     steps: [
       'Em Configurações › Vendas no site, toque em “Conectar minha conta Mercado Pago”',
-      'Autorize no Mercado Pago e pronto: o botão “Pagar agora” aparece no seu site',
+      'Autorize no Mercado Pago e pronto: no seu site o cliente passa a escolher Pix, cartão ou pagar no local',
       'Na Agenda e na Loja você vê quem pagou online e quem paga no local, com o total de cada um. Precisa devolver? Toque em “Estornar”',
     ],
     ctaLabel: 'Conectar agora',

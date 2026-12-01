@@ -38,6 +38,11 @@ const sections: LegalSection[] = [
         <ul>
           <li>Nome e WhatsApp; e-mail e observação, se a pessoa quiser informar.</li>
           <li>Agendamentos, serviços, avaliações e produtos reservados.</li>
+          <li>
+            Em pagamento online: o e-mail de quem paga e, no cartão, o CPF do titular. Repassamos ao Mercado Pago
+            e não guardamos. O número do cartão não passa por nós. Guardamos o valor, a forma e a situação do
+            pagamento.
+          </li>
         </ul>
         <p><strong>De quem usa o site</strong></p>
         <ul>
@@ -85,6 +90,7 @@ const sections: LegalSection[] = [
           <li><strong>Supabase</strong>: banco de dados, login e arquivos, em servidores em São Paulo.</li>
           <li><strong>Vercel</strong>: hospedagem do site.</li>
           <li><strong>Stripe</strong>: cobrança da assinatura.</li>
+          <li><strong>Mercado Pago</strong>: pagamento online no site da barbearia.</li>
           <li><strong>Resend</strong>: envio de e-mails do sistema.</li>
           <li><strong>Google</strong>: login com Google, para quem escolher, e as fontes do site.</li>
         </ul>

@@ -4,7 +4,7 @@ import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import '@/styles/legal.css'
 
-export const LEGAL_UPDATED_AT = '9 de novembro de 2026'
+export const LEGAL_UPDATED_AT = '1º de dezembro de 2026'
 export const LEGAL_COMPANY = 'Nexio Softwares e Sistemas'
 export const LEGAL_CONTACT_EMAIL = 'nexiosoftwareesistemas@gmail.com'
 
