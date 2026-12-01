@@ -8,11 +8,11 @@ const ALIVE = ['active', 'past_due', 'cancelling']
 
 /**
  * Qual cobrança as telas usam. Quem já assina continua onde assina; os demais
- * seguem a chave VITE_SUBS_PROVIDER (sem ela, Stripe).
+ * seguem o Mercado Pago (VITE_SUBS_PROVIDER=stripe volta pro Stripe).
  */
 export function billingProvider(account: BillingAccount, flag: string | undefined): BillingProvider {
   const alive = ALIVE.includes(account.planStatus ?? '')
   if (alive && account.hasMpSubscription) return 'mp'
   if (alive && account.hasStripeSubscription) return 'stripe'
-  return flag === 'mp' ? 'mp' : 'stripe'
+  return flag === 'stripe' ? 'stripe' : 'mp'
 }
