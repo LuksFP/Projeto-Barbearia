@@ -1,6 +1,6 @@
 // Gaveta da sacola: itens, quantidade, subtotal e "finalizar" (reserva pra
 // retirar — nome + WhatsApp). Depois de reservar, se a barbearia conectou o
-// Mercado Pago, aparece "Pagar agora"; senão paga na retirada.
+// Mercado Pago, o cliente escolhe como pagar; senão paga na retirada.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Minus, Plus, ShoppingBag, Trash2, Loader2, CheckCircle2, ArrowLeft } from 'lucide-react'
@@ -10,6 +10,7 @@ import { orderErrorMessage } from '@/repositories/publicStoreRepository'
 import { brl, rememberContact, savedContact, useBag } from './bag'
 import ProductImage from './ProductImage'
 import PayOnline from './PayOnline'
+import { useShopPaysOnline } from '@/hooks/useShopPaysOnline'
 
 interface Props {
   barbershopId: string
@@ -24,6 +25,7 @@ type Stage = 'bag' | 'checkout' | 'done'
 
 const BagDrawer = ({ barbershopId, barbershopName, address, slug, primary, onOrdered }: Props) => {
   const bag = useBag()
+  const paysOnline = useShopPaysOnline(barbershopId)
   const [stage, setStage] = useState<Stage>('bag')
   const [name, setName] = useState(() => savedContact().name)
   const [phone, setPhone] = useState(() => savedContact().phone)
@@ -93,7 +95,7 @@ const BagDrawer = ({ barbershopId, barbershopName, address, slug, primary, onOrd
             <p className="text-white/65 text-sm font-body mt-2">{receipt.items}</p>
             <p className="text-white text-lg font-body font-semibold mt-3 tabular-nums">{brl(receipt.total)}</p>
             <p className="text-white/55 text-sm font-body mt-4 leading-relaxed">
-              É só passar na barbearia{address ? <> ({address})</> : null} e pagar na retirada. Se mudar de ideia, avisa pelo WhatsApp.
+              É só passar na barbearia{address ? <> ({address})</> : null} {paysOnline ? 'pra retirar' : 'e pagar na retirada'}. Se mudar de ideia, avisa pelo WhatsApp.
             </p>
             <PayOnline barbershopId={barbershopId} slug={slug} orderId={receipt.orderId} phone={receipt.phone} primary={primary} amount={receipt.total} laterHint="na retirada" />
             <Link to={`/b/${slug}#agendar`} onClick={() => onOpenChange(false)}

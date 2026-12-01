@@ -3,7 +3,8 @@
 // Cria o checkout do Mercado Pago na conta da barbearia, com a taxa da
 // plataforma como marketplace_fee, e devolve a URL pra onde o site redireciona.
 //
-// Body: { phone, appointmentId?, orderId? }  (pelo menos um dos dois)
+// Body: { phone, appointmentId?, orderId?, method? }  (pelo menos um dos ids)
+//   method        → 'pix' | 'card': o checkout abre só com o que o cliente escolheu
 //   appointmentId → cobra o corte (preço que o banco calculou no agendamento)
 //   orderId       → cobra os produtos reservados (preço de product_sales)
 //   os dois       → um checkout só: corte + "Leve junto no dia"
@@ -12,6 +13,7 @@
 
 import { createAdminClient, corsHeaders, json, err } from '../_shared/supabase-admin.ts'
 import { appUrl, MpError, mpFetch, platformFee, sellerAccount, UUID_RE } from '../_shared/mp.ts'
+import { asPayMethod, excludedTypes, type PayMethod } from '../_shared/pay-methods.ts'
 
 const ORDER_MAX_AGE_MS = 2 * 60 * 60_000   // pedido avulso de até 2h atrás
 const CHECKOUT_TTL_MS = 30 * 60_000        // link do checkout vale 30 min
@@ -29,6 +31,7 @@ Deno.serve(async (req) => {
   let orderId: string | null = null
   let appointmentId: string | null = null
   let phone = ''
+  let method: PayMethod | null = null
   try {
     const body: unknown = await req.json()
     if (body && typeof body === 'object') {
@@ -36,6 +39,7 @@ Deno.serve(async (req) => {
       orderId = typeof b.orderId === 'string' && b.orderId ? b.orderId : null
       appointmentId = typeof b.appointmentId === 'string' && b.appointmentId ? b.appointmentId : null
       phone = typeof b.phone === 'string' ? digits(b.phone) : ''
+      method = asPayMethod(b.method)
     }
   } catch { /* cai nos checks */ }
   if (!orderId && !appointmentId) return err('Nada pra pagar')
@@ -141,8 +145,7 @@ Deno.serve(async (req) => {
         payer: { name: payerName },
         expires: true,
         expiration_date_to: new Date(Date.now() + CHECKOUT_TTL_MS).toISOString(),
-        // Boleto leva dias pra compensar: não serve pra horário nem reserva
-        payment_methods: { excluded_payment_types: [{ id: 'ticket' }], installments: 3 },
+        payment_methods: { excluded_payment_types: excludedTypes(method), installments: 3 },
       }),
     })
   } catch (e: unknown) {

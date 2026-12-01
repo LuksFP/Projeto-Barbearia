@@ -42,6 +42,7 @@ export interface CheckoutInput {
   phone: string
   appointmentId?: string
   orderId?: string
+  method: 'pix' | 'card'
   /** Só a demo usa (no real o valor sai do banco) */
   amount: number
 }
@@ -100,14 +101,14 @@ export const onlinePaymentRepository = {
   /** Abre o checkout do Mercado Pago (o navegador sai do site). */
   async startCheckout(input: CheckoutInput): Promise<void> {
     if (!isRealBarbershopId(input.barbershopId)) {
-      // Demo: finge o checkout e volta direto aprovado (Pix)
+      // Demo: finge o checkout e volta direto aprovado
       const id = `demo-pay-${crypto.randomUUID()}`
       const s = demoLoad()
       s.payments[id] = {
         id, barbershopId: input.barbershopId,
         orderId: input.orderId ?? null, appointmentId: input.appointmentId ?? null,
         status: 'pago', amount: input.amount, platformFee: Math.round(input.amount * 1.5) / 100,
-        method: 'pix', paidAt: new Date().toISOString(), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
+        method: input.method === 'pix' ? 'pix' : 'credit_card', paidAt: new Date().toISOString(), createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(),
       }
       demoSave(s)
       await new Promise(r => setTimeout(r, 900))
@@ -116,6 +117,7 @@ export const onlinePaymentRepository = {
     }
     const { url } = await callFn<{ url?: string }>('create-payment', {
       phone: input.phone.replace(/\D/g, ''),
+      method: input.method,
       ...(input.appointmentId ? { appointmentId: input.appointmentId } : {}),
       ...(input.orderId ? { orderId: input.orderId } : {}),
     })
