@@ -82,7 +82,7 @@ test('assinar de novo durante o processamento é recusado', () => assert.equal(c
 
 ### Task 2: Migração
 
-**Files:** Create `supabase/migrations/20261130120000_mp_subscription.sql`
+**Files:** Create `supabase/migrations/20261201220000_mp_subscription.sql`
 
 **Interfaces — Produces:** em `saas_accounts`: `mp_preapproval_id text unique`, `mp_payer_email text`, `mp_pending_plan text` (check basic/pro/premium), `mp_paid_at timestamptz`; tabela `processed_mp_events(event_key text primary key, processed_at timestamptz not null default now())`, RLS ligada, sem policy, `REVOKE ALL ... FROM anon, authenticated`.
 
