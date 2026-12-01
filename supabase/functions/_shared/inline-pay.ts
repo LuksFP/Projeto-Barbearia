@@ -86,3 +86,31 @@ export function mpFeeOf(details: FeeDetail[] | undefined): number | null {
     .reduce((a, d) => a + Number(d.amount), 0)
   return Math.round(sum * 100) / 100
 }
+
+// ── Limite de tentativas ───────────────────────────────────────────────────
+// A create-payment não pede login: sem teto, o formulário de cartão serve pra
+// testar cartão roubado na conta MP da barbearia.
+
+export type PayStep = 'config' | 'pix' | 'card'
+export interface Limit { key: string; max: number; windowSec: number }
+
+const HOUR = 3600
+const PER_IP: Record<PayStep, number> = { config: 60, pix: 20, card: 8 }
+const PER_TARGET = { pix: 10, card: 5 }   // por horário e por pedido
+const PER_SHOP = { pix: 100, card: 30 }   // segura quem troca de IP e cria pedidos
+
+export const ipLimit = (step: PayStep, ip: string): Limit =>
+  ({ key: `pay-${step}-ip:${ip}`, max: PER_IP[step], windowSec: HOUR })
+
+/** Conferidos na ordem, parando no primeiro estourado. Só valem depois que o
+ *  telefone bateu: id inventado não gasta a cota de ninguém. */
+export function chargeLimits(
+  step: 'pix' | 'card',
+  t: { barbershopId: string; appointmentId: string | null; orderId: string | null },
+): Limit[] {
+  const targets = [t.appointmentId, t.orderId].filter((v): v is string => !!v)
+  return [
+    ...targets.map(id => ({ key: `pay-${step}-alvo:${id}`, max: PER_TARGET[step], windowSec: HOUR })),
+    { key: `pay-${step}-loja:${t.barbershopId}`, max: PER_SHOP[step], windowSec: HOUR },
+  ]
+}

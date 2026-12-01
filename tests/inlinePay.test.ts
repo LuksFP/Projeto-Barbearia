@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { asEmail, buildPayment, mpFeeOf, parseCard, previousCharge } from '../supabase/functions/_shared/inline-pay'
+import { asEmail, buildPayment, chargeLimits, ipLimit, mpFeeOf, parseCard, previousCharge } from '../supabase/functions/_shared/inline-pay'
 
 const base = { amount: 40, fee: 0.6, paymentId: 'p1', description: 'Pomada', notificationUrl: 'https://x/wh', email: 'a@b.com' }
 const card = { token: 'tok_12345678', paymentMethodId: 'visa', installments: 2, issuerId: '25', docType: 'CPF', docNumber: '12345678909' }
@@ -50,4 +50,20 @@ test('taxa do MP: soma o que sai da barbearia, sem a comissão da plataforma', (
   ]), 0.4)
   assert.equal(mpFeeOf(undefined), null)
   assert.equal(mpFeeOf([]), null)
+})
+
+test('limite de tentativas: cartão é o mais apertado', () => {
+  const por = (s: 'config' | 'pix' | 'card') => ipLimit(s, '1.2.3.4').max
+  assert.ok(por('card') < por('pix') && por('pix') < por('config'))
+  assert.equal(ipLimit('card', '1.2.3.4').key, 'pay-card-ip:1.2.3.4')
+})
+
+test('limite de tentativas: conta por horário, por pedido e por barbearia', () => {
+  const l = chargeLimits('card', { barbershopId: 'bs', appointmentId: 'a1', orderId: 'o1' })
+  assert.deepEqual(l.map(x => x.key), ['pay-card-alvo:a1', 'pay-card-alvo:o1', 'pay-card-loja:bs'])
+  // a barbearia vem por último: pedido estourado não gasta a cota dela
+  assert.ok(l[0].max < l[2].max)
+  assert.ok(l.every(x => x.windowSec === 3600))
+  assert.deepEqual(chargeLimits('pix', { barbershopId: 'bs', appointmentId: null, orderId: 'o1' }).map(x => x.key),
+    ['pay-pix-alvo:o1', 'pay-pix-loja:bs'])
 })

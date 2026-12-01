@@ -15,7 +15,7 @@
 
 import { createAdminClient, corsHeaders, json, err } from '../_shared/supabase-admin.ts'
 import { MpError, mpFetch, type MpPayment, paymentMethodLabel, platformFee, sellerAccount, UUID_RE } from '../_shared/mp.ts'
-import { asEmail, buildPayment, type CardData, mpFeeOf, parseCard, previousCharge } from '../_shared/inline-pay.ts'
+import { asEmail, buildPayment, type CardData, chargeLimits, ipLimit, type Limit, mpFeeOf, parseCard, previousCharge } from '../_shared/inline-pay.ts'
 
 const ORDER_MAX_AGE_MS = 2 * 60 * 60_000   // pedido avulso de até 2h atrás
 const PIX_TTL_MS = 30 * 60_000             // QR do Pix vale 30 min
@@ -26,6 +26,16 @@ interface MpItem { title: string; quantity: number; unit_price: number }
 type Created = MpPayment & { point_of_interaction?: { transaction_data?: { qr_code?: string; qr_code_base64?: string } } }
 
 const digits = (s: string | null | undefined) => (s ?? '').replace(/\D/g, '')
+
+/** null = pode seguir. Se o contador falhar, recusa: sem limite não se cobra. */
+async function overLimit(admin: ReturnType<typeof createAdminClient>, limits: Limit[]): Promise<Response | null> {
+  for (const l of limits) {
+    const { data, error } = await admin.rpc('hit_rate_limit', { p_key: l.key, p_limit: l.max, p_window_seconds: l.windowSec })
+    if (error) { console.error('rate limit', error); return err('Pagamento online indisponível agora. Pague no local.', 503) }
+    if (data !== true) return err('Muitas tentativas de pagamento. Espere um pouco ou pague no local.', 429)
+  }
+  return null
+}
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders() })
@@ -59,6 +69,12 @@ Deno.serve(async (req) => {
   if (step === 'card' && !card) return err('Confira os dados do cartão')
 
   const admin = createAdminClient()
+  // Por rede, antes de ler qualquer coisa (segura também quem chuta telefone)
+  const ip = (req.headers.get('cf-connecting-ip') ?? req.headers.get('x-forwarded-for') ?? 'unknown')
+    .split(',')[0].trim()
+  const byIp = await overLimit(admin, [ipLimit(step, ip)])
+  if (byIp) return byIp
+
   const items: MpItem[] = []
   let barbershopId = ''
 
@@ -139,6 +155,10 @@ Deno.serve(async (req) => {
     if (!acc?.public_key) return err('Cartão indisponível nessa barbearia. Use Pix ou pague no local.', 409)
     return json({ publicKey: acc.public_key, amount })
   }
+
+  // Antes de falar com o MP: por horário/pedido e por barbearia
+  const byCharge = await overLimit(admin, chargeLimits(step, { barbershopId, appointmentId, orderId }))
+  if (byCharge) return byCharge
 
   const fee = platformFee(amount)
 
