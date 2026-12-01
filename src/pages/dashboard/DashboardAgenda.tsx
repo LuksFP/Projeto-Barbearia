@@ -1,7 +1,7 @@
 import { errorText } from '@/lib/errors'
 import { formatPhoneBR } from '@/lib/phone'
 import { useState, useEffect, useMemo, useRef } from 'react'
-import { Crown, Clock, CheckCircle2, AlertCircle, XCircle, Trash2, Plus, ArrowRightLeft, ChevronDown, Loader2, X, Check, MessageCircle, UserX } from 'lucide-react'
+import { Crown, Clock, CheckCircle2, AlertCircle, XCircle, Trash2, Plus, ArrowRightLeft, ChevronDown, Loader2, X, Check, MessageCircle, UserX, Pencil, Split } from 'lucide-react'
 import { useTenant } from '@/contexts/TenantContext'
 import { appointmentRepository } from '@/repositories/appointmentRepository'
 import { mapAppointment } from '@/contexts/TenantContext'
@@ -33,6 +33,7 @@ import PaymentBreakdown from '@/components/dashboard/PaymentBreakdown'
 import { useShopPaysOnline } from '@/hooks/useShopPaysOnline'
 import { useOwnPix } from '@/hooks/useOwnPix'
 import OwnPixStatus from '@/components/dashboard/OwnPixStatus'
+import { normalizeTime, remainingAfterSplit, servicesFromLabel, summarize, type EditService } from '@/lib/appointmentEdit'
 
 const STATUS_CONFIG = {
   done:      { label: 'Concluído', color: 'text-emerald-400', bg: 'bg-emerald-400/10 border-emerald-400/20', icon: CheckCircle2 },
@@ -188,6 +189,10 @@ const DashboardAgenda = () => {
   const backdropPress = useRef(false)
   const [saving, setSaving] = useState(false)
   const [form, setForm] = useState<NewAptForm>(EMPTY_APT)
+  // Mesmo formulário pra editar um horário ou separar parte dos serviços num
+  // horário novo (pai e filho marcados juntos que vão em horas diferentes)
+  const [editMode, setEditMode] = useState<{ kind: 'edit' | 'split'; apt: BarbershopAppointment } | null>(null)
+  useEffect(() => { if (!modalOpen) setEditMode(null) }, [modalOpen])
   // Depois de salvar: tela de "Agendado" com o botão que abre o WhatsApp do
   // cliente já com a confirmação escrita. Precisa ser um toque do barbeiro —
   // abrir sozinho depois do salvamento o celular bloqueia como pop-up.
@@ -221,7 +226,8 @@ const DashboardAgenda = () => {
 
   const formBarber   = barbers.find(b => b.id === form.barberId)
   // Vários serviços somam preço E tempo (cada serviço tem sua duração)
-  const formServices = services.filter(s => form.serviceNames.includes(s.name))
+  const pickServices = (names: string[]) => names.map(n => services.find(s => s.name === n)).filter((s): s is typeof services[number] => !!s)
+  const formServices = pickServices(form.serviceNames)
   const servicesTotalPrice = formServices.reduce((acc, s) => acc + s.price, 0)
   const servicesTotalDuration = formServices.reduce((acc, s) => acc + (s.durationMin || 0), 0)
   // Duração do bloco = soma dos serviços (editável no campo); sem serviços, tempo de corte do barbeiro
@@ -233,7 +239,7 @@ const DashboardAgenda = () => {
       const names = f.serviceNames.includes(name)
         ? f.serviceNames.filter(n => n !== name)
         : [...f.serviceNames, name]
-      const picked = services.filter(s => names.includes(s.name))
+      const picked = pickServices(names)
       const totalPrice = picked.reduce((acc, s) => acc + s.price, 0)
       const totalDuration = picked.reduce((acc, s) => acc + (s.durationMin || 0), 0)
       const barber = barbers.find(b => b.id === f.barberId)
@@ -263,7 +269,19 @@ const DashboardAgenda = () => {
       .catch(() => { if (active) setFormDayApts([]) })
     return () => { active = false }
   }, [modalOpen, barbershop?.id, form.date, formDateIsOpenDay, formDayNonce]) // eslint-disable-line react-hooks/exhaustive-deps
-  const formApts = formDateIsOpenDay || isDemoMode() ? appointments : formDayApts
+  const rawFormApts = formDateIsOpenDay || isDemoMode() ? appointments : formDayApts
+  // Editando: o próprio horário não conta como ocupado. Separando: o original
+  // só ocupa o tempo do que sobrou nele.
+  const splitRemaining = editMode?.kind === 'split'
+    ? remainingAfterSplit(servicesFromLabel(editMode.apt.serviceName, services), formServices)
+    : null
+  const formApts = rawFormApts && editMode
+    ? rawFormApts.flatMap(a => {
+        if (a.id !== editMode.apt.id) return [a]
+        if (editMode.kind === 'edit') return []
+        return splitRemaining ? [{ ...a, durationMin: summarize(splitRemaining, a.durationMin).duration }] : [a]
+      })
+    : rawFormApts
   const formDayLoading = formApts === null
 
   // Grade do dia do barbeiro (início–fim): passo fino,
@@ -295,6 +313,7 @@ const DashboardAgenda = () => {
 
   const openNewModal = () => {
     void reloadBlocks()
+    setEditMode(null)
     setForm({ ...EMPTY_APT, date: selectedDate })
     setServicesOpen(false)
     setClientPickerOpen(false)
@@ -302,6 +321,161 @@ const DashboardAgenda = () => {
     // Pega também quem agendou pelo site público desde que o painel abriu.
     // Depois da animação: a rebusca re-renderiza o painel todo e engasgava a abertura.
     setTimeout(() => { void refreshClients() }, 400)
+  }
+
+  // Editar: abre o formulário com o horário como está
+  const openEdit = (apt: BarbershopAppointment) => {
+    void reloadBlocks()
+    setForm({
+      clientName: apt.clientName,
+      clientPhone: apt.clientPhone,
+      serviceNames: servicesFromLabel(apt.serviceName, services).map(s => s.name),
+      barberId: apt.barberId,
+      date: apt.date,
+      time: apt.time.slice(0, 5),
+      durationMin: String(apt.durationMin || 30),
+      price: apt.price != null ? String(apt.price) : '',
+      notes: '',
+    })
+    setServicesOpen(true)
+    setEditMode({ kind: 'edit', apt })
+    setModalOpen(true)
+  }
+
+  // Separar: um dos serviços vai pra um horário novo, mesmo cliente
+  const openSplit = (apt: BarbershopAppointment) => {
+    const current = servicesFromLabel(apt.serviceName, services)
+    const moving = current[current.length - 1]
+    if (!moving) return
+    void reloadBlocks()
+    setForm({
+      ...EMPTY_APT,
+      clientName: apt.clientName,
+      clientPhone: apt.clientPhone,
+      serviceNames: [moving.name],
+      barberId: apt.barberId,
+      date: apt.date,
+      durationMin: String(moving.durationMin || 30),
+      price: String(moving.price),
+    })
+    setServicesOpen(true)
+    setEditMode({ kind: 'split', apt })
+    setModalOpen(true)
+  }
+
+  const bookingError = (err: unknown, barberName?: string) => {
+    const msg = errorText(err)
+    const blocked = /bloqueado na agenda/i.test(msg)
+    const overlap = !blocked && (msg.includes('23P01') || msg.includes('appointments_no_overlap_per_barber'))
+    if (blocked || overlap) {
+      setForm(f => ({ ...f, time: '' }))
+      void reloadBlocks()
+      void reloadDay().catch(() => {})
+      setFormDayNonce(n => n + 1)
+    }
+    return {
+      title: blocked ? 'Horário bloqueado' : overlap ? 'Horário já ocupado' : 'Não deu pra salvar',
+      description: blocked ? 'Esse período está fechado em Folgas e bloqueios.' : overlap ? `${barberName ?? 'Esse barbeiro'} já tem um atendimento que bate com esse horário.` : undefined,
+    }
+  }
+
+  const patchFor = (picked: EditService[], fallback: number, overrides: { price?: number; duration?: number } = {}) => {
+    const sum = summarize(picked, fallback)
+    return {
+      service_name: sum.label,
+      service_ids: sum.ids,
+      service_category: sum.category,
+      price: overrides.price ?? sum.price,
+      duration_min: overrides.duration ?? sum.duration,
+    }
+  }
+
+  const handleEditSave = async (apt: BarbershopAppointment) => {
+    const picked = formServices
+    const brb = barbers.find(b => b.id === form.barberId)
+    if (!picked.length || !brb || !form.date || !form.time || !formApts) return
+    const busy = [...busyRanges(formApts, form.barberId, form.date), ...blockRanges(blocks, form.barberId, form.date)]
+    if (!isTimeAvailable(form.time, slotDuration, busy)) {
+      toast({ title: 'Horário ocupado', description: `${brb.name} já tem atendimento nesse horário.`, variant: 'destructive' })
+      return
+    }
+    const patch = {
+      ...patchFor(picked, slotDuration, { price: form.price ? Number(form.price) : undefined, duration: slotDuration }),
+      barber_id: brb.id, barber_name: brb.name, date: form.date, time: form.time,
+    }
+    setSaving(true)
+    try {
+      if (isDemoMode()) {
+        upsertDemoBooking({ ...apt, serviceName: patch.service_name, serviceCategory: patch.service_category ?? undefined, price: patch.price, durationMin: patch.duration_min, barberId: brb.id, barberName: brb.name, date: form.date, time: form.time })
+      } else {
+        await appointmentRepository.updateDetails(apt.id, patch)
+        if (form.date !== selectedDate) setSelectedDate(form.date)
+        else await reloadDay().catch(() => {})
+        setMonthNonce(n => n + 1)
+      }
+      toast({ title: 'Agendamento alterado', description: `${apt.clientName} · ${form.time} · ${patch.service_name}` })
+      setModalOpen(false)
+    } catch (err: unknown) {
+      toast({ ...bookingError(err, brb.name), variant: 'destructive' })
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const handleSplitSave = async (apt: BarbershopAppointment) => {
+    const moving = formServices
+    const brb = barbers.find(b => b.id === form.barberId)
+    const current = servicesFromLabel(apt.serviceName, services)
+    const left = remainingAfterSplit(current, moving)
+    if (!left) {
+      toast({ title: 'Escolha só o que vai pro horário novo', description: 'Pelo menos um serviço precisa ficar no horário de agora.', variant: 'destructive' })
+      return
+    }
+    if (!moving.length || !brb || !form.date || !form.time || !formApts) return
+    const busy = [...busyRanges(formApts, form.barberId, form.date), ...blockRanges(blocks, form.barberId, form.date)]
+    if (!isTimeAvailable(form.time, slotDuration, busy)) {
+      toast({ title: 'Horário ocupado', description: `${brb.name} já tem atendimento nesse horário.`, variant: 'destructive' })
+      return
+    }
+    const original = patchFor(left, apt.durationMin || 30)
+    const fresh = patchFor(moving, slotDuration, { price: form.price ? Number(form.price) : undefined, duration: slotDuration })
+    setSaving(true)
+    try {
+      if (isDemoMode()) {
+        upsertDemoBooking({ ...apt, serviceName: original.service_name, serviceCategory: original.service_category ?? undefined, price: original.price, durationMin: original.duration_min })
+        addDemoBooking({ ...apt, id: `demo-apt-split-${Date.now()}`, serviceName: fresh.service_name, serviceCategory: fresh.service_category ?? undefined, price: fresh.price, durationMin: fresh.duration_min, barberId: brb.id, barberName: brb.name, date: form.date, time: form.time, status: 'confirmed', recurrenceId: undefined, recurrenceEveryDays: undefined, reviewRequestedAt: undefined, remindedAt: undefined })
+      } else {
+        // Encolhe o original antes: assim o horário novo pode ficar logo depois dele
+        const before = patchFor(current, apt.durationMin || 30, { price: apt.price ?? undefined, duration: apt.durationMin || undefined })
+        await appointmentRepository.updateDetails(apt.id, original)
+        try {
+          await appointmentRepository.create({
+            barbershop_id: apt.barbershopId,
+            client_name: apt.clientName,
+            client_phone: apt.clientPhone,
+            ...fresh,
+            barber_id: brb.id,
+            barber_name: brb.name,
+            date: form.date,
+            time: form.time,
+            notes: null,
+            status: 'confirmed',
+          })
+        } catch (err: unknown) {
+          await appointmentRepository.updateDetails(apt.id, before).catch(() => {})
+          throw err
+        }
+        if (form.date !== selectedDate) setSelectedDate(form.date)
+        else await reloadDay().catch(() => {})
+        setMonthNonce(n => n + 1)
+      }
+      toast({ title: 'Separado em dois horários', description: `${apt.time.slice(0, 5)} · ${original.service_name}  |  ${form.time} · ${fresh.service_name}` })
+      setModalOpen(false)
+    } catch (err: unknown) {
+      toast({ ...bookingError(err, brb.name), variant: 'destructive' })
+    } finally {
+      setSaving(false)
+    }
   }
 
   useEffect(() => {
@@ -442,7 +616,7 @@ const DashboardAgenda = () => {
     if (!barbershop || !form.clientName || !form.clientPhone || form.serviceNames.length === 0 || !form.barberId || !form.date || !form.time) return
 
     // Vários serviços viram um atendimento só: nomes juntos, preço somado
-    const picked = services.filter(s => form.serviceNames.includes(s.name))
+    const picked = formServices
     const svc = picked[0]
     const label = picked.map(s => s.name).join(' + ')
     const category = picked.length > 1 ? 'Combo' : svc?.category
@@ -746,7 +920,12 @@ const DashboardAgenda = () => {
             const isUpdating = updatingId === apt.id
             const isOpen = apt.status === 'pending' || apt.status === 'confirmed'
             // Celular: o que não é o próximo passo vai pro "⋯"
+            // Pago (online ou Pix próprio) não muda de valor: só transfere
+            const canEdit = isOpen && !paid && !own
+            const canSplit = canEdit && servicesFromLabel(apt.serviceName, services).length >= 2
             const menu = {
+              onEdit: canEdit ? () => openEdit(apt) : undefined,
+              onSplit: canSplit ? () => openSplit(apt) : undefined,
               onTransfer: isOpen ? () => setTransferApt(apt) : undefined,
               onRepeat: !apt.recurrenceId && (isOpen || apt.status === 'done') ? () => setRepeatApt(apt) : undefined,
               onNoShow: transitions.some(t => t.next === 'no_show') ? () => void handleStatusChange(apt, 'no_show') : undefined,
@@ -842,10 +1021,24 @@ const DashboardAgenda = () => {
 
                 {(apt.status === 'pending' || apt.status === 'confirmed') && !isUpdating && (
                   <div className="mt-1 pl-[74px] max-sm:hidden">
+                    <div className="flex flex-wrap items-center gap-1">
                     <button type="button" onClick={() => setTransferApt(apt)}
                       className="flex items-center gap-1.5 px-2 py-1.5 -ml-2 rounded-lg text-xs font-body font-semibold text-white/70 hover:text-amber-400 hover:bg-white/[0.06] transition-colors">
                       <ArrowRightLeft className="w-3 h-3" />Transferir
                     </button>
+                    {canEdit && (
+                      <button type="button" onClick={() => openEdit(apt)}
+                        className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-body font-semibold text-white/70 hover:text-amber-400 hover:bg-white/[0.06] transition-colors">
+                        <Pencil className="w-3 h-3" />Editar
+                      </button>
+                    )}
+                    {canSplit && (
+                      <button type="button" onClick={() => openSplit(apt)}
+                        className="flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs font-body font-semibold text-white/70 hover:text-amber-400 hover:bg-white/[0.06] transition-colors">
+                        <Split className="w-3 h-3" />Separar
+                      </button>
+                    )}
+                    </div>
                   </div>
                 )}
 
@@ -925,7 +1118,15 @@ const DashboardAgenda = () => {
               <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-4 border-b border-[#1f1f1f]">
                 <div>
                   <p className="text-amber-500/80 text-[11px] font-body font-semibold tracking-[0.18em] uppercase">Agenda</p>
-                  <h2 className="font-heading text-2xl tracking-wide text-white leading-none mt-1">NOVO AGENDAMENTO</h2>
+                  <h2 className="font-heading text-2xl tracking-wide text-white leading-none mt-1">
+                    {editMode?.kind === 'edit' ? 'EDITAR AGENDAMENTO' : editMode?.kind === 'split' ? 'SEPARAR EM OUTRO HORÁRIO' : 'NOVO AGENDAMENTO'}
+                  </h2>
+                  {editMode?.kind === 'split' && (
+                    <p className="text-white/60 text-xs font-body mt-2 max-w-md">
+                      Marque só o que vai pro horário novo. O resto continua às {editMode.apt.time.slice(0, 5)}
+                      {splitRemaining ? ` (${summarize(splitRemaining, 30).label})` : ''}.
+                    </p>
+                  )}
                 </div>
                 <button onClick={() => setModalOpen(false)} aria-label="Fechar" className="text-white/55 hover:text-white transition-colors p-1 -mr-1">
                   <X className="w-5 h-5" />
@@ -1186,7 +1387,7 @@ const DashboardAgenda = () => {
                       </p>
                     ) : daySlots.length === 0 ? (
                       <p className="rounded-xl border border-dashed border-red-400/25 px-4 py-6 text-center text-red-300/70 text-xs font-body">
-                        Sem horários livres nesse dia. Tente outra data.
+                        Sem horários livres no expediente. Use “Outro horário” abaixo ou tente outra data.
                       </p>
                     ) : (
                       <div>
@@ -1233,6 +1434,25 @@ const DashboardAgenda = () => {
                             ? `${formBarber?.name ?? 'Esse barbeiro'} está lotado nesse dia com ${slotDuration} min. Tente outra data ou outro barbeiro.`
                             : `Vermelho = não dá pra marcar. “Não cabe”: o horário está livre, mas ${slotDuration} min invadem o próximo cliente.`}
                         </p>
+                      </div>
+                    )}
+                    {form.barberId && form.date && !formDayLoading && (
+                      <div>
+                        <label htmlFor="apt-custom-time" className="block text-white/65 text-xs font-body mb-1.5">
+                          Outro horário <span className="text-white/55">· qualquer hora, até fora do expediente</span>
+                        </label>
+                        <input
+                          id="apt-custom-time"
+                          type="time"
+                          step={300}
+                          value={form.time}
+                          onChange={e => setForm(f => ({ ...f, time: normalizeTime(e.target.value) ?? '' }))}
+                          className="w-full bg-[#161616] border border-[#272727] rounded-xl px-3.5 py-2.5 text-white text-sm font-body focus:outline-none focus-visible:outline-none focus:border-amber-500/40 transition-colors"
+                          style={{ colorScheme: 'dark' }}
+                        />
+                        {bookingCheck && !bookingCheck.available && (
+                          <p className="text-red-300/80 text-[11px] font-body mt-1.5">Bate com outro atendimento ou bloqueio desse barbeiro.</p>
+                        )}
                       </div>
                     )}
                   </section>
@@ -1283,11 +1503,11 @@ const DashboardAgenda = () => {
                   )}
                 </p>
                 <button
-                  onClick={handleNewAppointment}
+                  onClick={() => editMode?.kind === 'edit' ? void handleEditSave(editMode.apt) : editMode?.kind === 'split' ? void handleSplitSave(editMode.apt) : void handleNewAppointment()}
                   disabled={saving || !form.clientName || !form.clientPhone || form.serviceNames.length === 0 || !form.barberId || !form.date || !form.time || (bookingCheck ? !bookingCheck.available : false)}
                   className="sm:min-w-[220px] py-3 px-6 rounded-xl bg-amber-500 text-[#0a0a0a] text-sm font-bold font-body tracking-wide hover:bg-amber-400 active:scale-[0.99] transition-all disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
-                  {saving ? <><Loader2 className="w-4 h-4 animate-spin" />Salvando…</> : 'Confirmar agendamento'}
+                  {saving ? <><Loader2 className="w-4 h-4 animate-spin" />Salvando…</> : editMode?.kind === 'edit' ? 'Salvar alterações' : editMode?.kind === 'split' ? 'Separar' : 'Confirmar agendamento'}
                 </button>
               </div>
               </>)}

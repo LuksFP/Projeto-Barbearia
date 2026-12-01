@@ -1,11 +1,13 @@
 // Celular: as ações secundárias do horário ficam no "⋯", pra sobrar espaço pro
 // botão principal. No computador cada uma continua como botão no cartão.
 import { useState } from 'react'
-import { ArrowRightLeft, MoreHorizontal, Repeat, UserX, XCircle } from 'lucide-react'
+import { ArrowRightLeft, MoreHorizontal, Pencil, Repeat, Split, UserX, XCircle } from 'lucide-react'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 
 export interface AppointmentMenuProps {
   clientName: string
+  onEdit?: () => void
+  onSplit?: () => void
   onTransfer?: () => void
   onRepeat?: () => void
   onNoShow?: () => void
@@ -16,7 +18,7 @@ export interface AppointmentMenuProps {
 
 const item = 'h-11 gap-2.5 text-sm font-body cursor-pointer focus:bg-white/[0.08] focus:text-white'
 
-const AppointmentMenu = ({ clientName, onTransfer, onRepeat, onNoShow, onCancel, onStopSeries }: AppointmentMenuProps) => {
+const AppointmentMenu = ({ clientName, onEdit, onSplit, onTransfer, onRepeat, onNoShow, onCancel, onStopSeries }: AppointmentMenuProps) => {
   const [armedStop, setArmedStop] = useState(false)
 
   return (
@@ -27,6 +29,8 @@ const AppointmentMenu = ({ clientName, onTransfer, onRepeat, onNoShow, onCancel,
         <MoreHorizontal className="w-5 h-5" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-52 bg-[#1a1a1a] border-[#2f2f2f] text-white/85">
+        {onEdit && <DropdownMenuItem className={item} onSelect={onEdit}><Pencil className="w-4 h-4" />Editar</DropdownMenuItem>}
+        {onSplit && <DropdownMenuItem className={item} onSelect={onSplit}><Split className="w-4 h-4" />Separar em outro horário</DropdownMenuItem>}
         {onTransfer && <DropdownMenuItem className={item} onSelect={onTransfer}><ArrowRightLeft className="w-4 h-4" />Transferir</DropdownMenuItem>}
         {onRepeat && <DropdownMenuItem className={item} onSelect={onRepeat}><Repeat className="w-4 h-4" />Repetir</DropdownMenuItem>}
         {onNoShow && <DropdownMenuItem className={`${item} text-orange-300 focus:text-orange-300`} onSelect={onNoShow}><UserX className="w-4 h-4" />Faltou</DropdownMenuItem>}

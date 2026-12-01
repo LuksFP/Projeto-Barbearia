@@ -169,6 +169,20 @@ export const appointmentRepository = {
     return data
   },
 
+  /** Editar pelo painel: serviços, preço, tempo, barbeiro, dia e hora. */
+  async updateDetails(id: string, patch: Pick<TablesUpdate<'appointments'>,
+    'service_name' | 'service_ids' | 'service_category' | 'price' | 'duration_min' | 'barber_id' | 'barber_name' | 'date' | 'time'>,
+  ): Promise<AppointmentRow> {
+    const { data, error } = await supabase
+      .from('appointments')
+      .update(patch)
+      .eq('id', id)
+      .select()
+      .single()
+    if (error) throw error
+    return data
+  },
+
   /** Muda dia, hora e/ou barbeiro. Cliente fixo: só aquele dia (ver a função no banco). */
   async transfer(id: string, to: { date: string; time: string; barberId: string }): Promise<AppointmentRow> {
     const { data, error } = await supabase.rpc('transfer_appointment', {
