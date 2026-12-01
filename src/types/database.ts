@@ -1061,6 +1061,18 @@ export type Database = {
         }
         Relationships: []
       }
+      shop_pix_keys: {
+        Row: { barbershop_id: string; key_type: string; pix_key: string; holder_name: string; city: string; updated_at: string }
+        Insert: { barbershop_id: string; key_type: string; pix_key: string; holder_name: string; city: string; updated_at?: string }
+        Update: { barbershop_id?: string; key_type?: string; pix_key?: string; holder_name?: string; city?: string; updated_at?: string }
+        Relationships: []
+      }
+      own_pix_charges: {
+        Row: { id: string; barbershop_id: string; order_id: string | null; appointment_id: string | null; amount: number; confirmed_at: string | null; confirmed_by: string | null; created_at: string }
+        Insert: Record<string, never>
+        Update: Record<string, never>
+        Relationships: []
+      }
       online_payments: {
         Row: {
           id: string
@@ -1470,6 +1482,12 @@ export type Database = {
       }
       public_store_mode: { Args: { p_barbershop_id: string }; Returns: string }
       public_store_pays_online: { Args: { p_barbershop_id: string }; Returns: boolean }
+      public_shop_pays_own_pix: { Args: { p_barbershop_id: string }; Returns: boolean }
+      public_own_pix_charge: {
+        Args: { p_phone: string; p_appointment_id?: string | null; p_order_id?: string | null }
+        Returns: { charge_id: string; key_type: string; pix_key: string; holder_name: string; city: string; amount: number }[]
+      }
+      set_own_pix_confirmed: { Args: { p_charge_id: string; p_confirmed: boolean }; Returns: undefined }
       claim_plaque: {
         Args: { p_barbershop_id: string; p_month: string; p_name_on_plaque: string; p_recipient: string; p_phone: string; p_cep: string; p_address: string; p_city: string; p_state: string }
         Returns: Database['public']['Tables']['plaque_claims']['Row']

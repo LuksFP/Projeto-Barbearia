@@ -19,6 +19,7 @@ import OrdersList, { groupOrders } from '@/components/dashboard/products/OrdersL
 import type { Product } from '@/repositories/productRepository'
 import { onlinePaymentRepository, type OnlinePayment } from '@/repositories/onlinePaymentRepository'
 import { useShopPaysOnline } from '@/hooks/useShopPaysOnline'
+import { useOwnPix } from '@/hooks/useOwnPix'
 import { PLAN_NAME } from '@/types/saas'
 
 const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
@@ -38,6 +39,7 @@ const DashboardProdutos = () => {
   // Pagamento online (Mercado Pago) por pedido; demo não tem
   const [payments, setPayments] = useState<Map<string, OnlinePayment>>(new Map())
   const shopOnline = useShopPaysOnline(barbershop?.id)
+  const ownPix = useOwnPix(barbershop?.id, sales)
   const loadPayments = useCallback(async () => {
     if (!barbershop?.id) return
     try {
@@ -252,7 +254,7 @@ const DashboardProdutos = () => {
               : 'Nenhum pedido ainda. Quando um cliente separar o produto ao agendar, o pedido aparece aqui.'}
           </p>
         ) : (
-          <OrdersList orders={orders} payments={payments} shopOnline={shopOnline} canRefund={isAdmin} onStatus={changeStatus} onRefund={refund} />
+          <OrdersList orders={orders} payments={payments} ownPix={ownPix.byOrder} onConfirmPix={(id, ok) => void ownPix.setConfirmed(id, ok)} shopOnline={shopOnline} canRefund={isAdmin} onStatus={changeStatus} onRefund={refund} />
         )}
       </section>
 

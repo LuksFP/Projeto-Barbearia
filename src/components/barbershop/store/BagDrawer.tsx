@@ -1,5 +1,5 @@
 // Gaveta da sacola: itens, quantidade, subtotal e "finalizar" (nome +
-// WhatsApp). Se a barbearia conectou o Mercado Pago, os textos falam em compra
+// WhatsApp). Se a barbearia recebe pelo site (Mercado Pago ou chave Pix), os textos falam em compra
 // e o cliente escolhe como pagar; senão é reserva e paga na retirada.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -10,7 +10,7 @@ import { orderErrorMessage } from '@/repositories/publicStoreRepository'
 import { brl, rememberContact, savedContact, useBag } from './bag'
 import ProductImage from './ProductImage'
 import PayOnline from './PayOnline'
-import { useShopPaysOnline } from '@/hooks/useShopPaysOnline'
+import { useShopPayMode } from '@/hooks/useShopPayMode'
 
 interface Props {
   barbershopId: string
@@ -25,7 +25,8 @@ type Stage = 'bag' | 'checkout' | 'done'
 
 const BagDrawer = ({ barbershopId, barbershopName, address, slug, primary, onOrdered }: Props) => {
   const bag = useBag()
-  const paysOnline = useShopPaysOnline(barbershopId)
+  const mode = useShopPayMode(barbershopId)
+  const paysOnline = mode !== null
   const [stage, setStage] = useState<Stage>('bag')
   const [name, setName] = useState(() => savedContact().name)
   const [phone, setPhone] = useState(() => savedContact().phone)
@@ -84,7 +85,7 @@ const BagDrawer = ({ barbershopId, barbershopName, address, slug, primary, onOrd
             {stage === 'done' ? (paysOnline ? 'Pedido feito' : 'Reserva feita') : stage === 'checkout' ? (paysOnline ? 'Finalizar compra' : 'Finalizar reserva') : `Sacola${bag.count ? ` (${bag.count})` : ''}`}
           </SheetTitle>
           <SheetDescription className="text-white/55 text-xs font-body mt-0.5">
-            {stage === 'done' ? `Retire na ${barbershopName}.` : paysOnline ? `Retire na ${barbershopName}. Pague com Pix, cartão ou na retirada.` : `Retire na ${barbershopName}. Nada é cobrado pra reservar.`}
+            {stage === 'done' ? `Retire na ${barbershopName}.` : paysOnline ? `Retire na ${barbershopName}. Pague com ${mode === 'mp' ? 'Pix, cartão' : 'Pix'} ou na retirada.` : `Retire na ${barbershopName}. Nada é cobrado pra reservar.`}
           </SheetDescription>
         </div>
 

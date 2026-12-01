@@ -32,6 +32,10 @@ const sections: LegalSection[] = [
         <ul>
           <li>Nome, e-mail e senha. A senha é guardada criptografada; ninguém consegue lê-la.</li>
           <li>Dados da barbearia: nome, endereço, telefone, WhatsApp, Instagram, horários, fotos e logo.</li>
+          <li>
+            Chave Pix, nome do dono da conta e cidade, se a barbearia quiser receber na própria chave. São mostrados
+            ao cliente que vai pagar.
+          </li>
           <li>Situação da assinatura e o identificador de cliente da Stripe. O número do cartão não passa por nós.</li>
         </ul>
         <p><strong>Dos clientes da barbearia</strong></p>

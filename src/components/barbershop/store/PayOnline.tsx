@@ -1,12 +1,16 @@
 // Como pagar, no site da barbearia, depois de agendar (corte + "Leve junto"
 // numa cobrança só) ou de reservar pela sacola: Pix (QR e copia e cola), cartão
-// (os dois sem sair do site, com o Mercado Pago de único gateway) ou no local. Só aparece se a barbearia conectou o Mercado Pago e
-// deixou ligado; senão não renderiza nada e tudo segue pago na barbearia.
+// (os dois sem sair do site, pelo Mercado Pago) ou no local. Sem Mercado Pago,
+// a barbearia que cadastrou a própria chave oferece Pix (conferido na mão) ou
+// local. Sem nenhum dos dois não renderiza nada e tudo é pago na barbearia.
 // O painel mostra a escolha: quem pagou online e quem paga no local.
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { Loader2, QrCode, CreditCard, Store, Check } from 'lucide-react'
 import { onlinePaymentRepository, type PaymentStatus, type PixCharge } from '@/repositories/onlinePaymentRepository'
 import PixPayment from './PixPayment'
+import OwnPixPayment from './OwnPixPayment'
+import { ownPixRepository, type OwnPixCode } from '@/repositories/ownPixRepository'
+import { useShopPayMode } from '@/hooks/useShopPayMode'
 import CardPayment from './CardPayment'
 import { isRealBarbershopId } from '@/lib/placeOrder'
 
@@ -28,7 +32,8 @@ interface Props {
 }
 
 const PayOnline = ({ barbershopId, phone, primary, appointmentId, orderId, amount, laterHint }: Props) => {
-  const [available, setAvailable] = useState(false)
+  const mode = useShopPayMode(barbershopId)
+  const [ownPix, setOwnPix] = useState<OwnPixCode | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [local, setLocal] = useState(false)
@@ -39,12 +44,6 @@ const PayOnline = ({ barbershopId, phone, primary, appointmentId, orderId, amoun
   const [cardOpen, setCardOpen] = useState(false)
   const [result, setResult] = useState<PaymentStatus | null>(null)
 
-  useEffect(() => {
-    let alive = true
-    void onlinePaymentRepository.paysOnline(barbershopId).then(ok => { if (alive) setAvailable(ok) })
-    return () => { alive = false }
-  }, [barbershopId])
-
   // Estável: o Pix confere o status num intervalo que depende desta função
   const onStatus = useCallback((status: PaymentStatus) => {
     setResult(status)
@@ -52,11 +51,11 @@ const PayOnline = ({ barbershopId, phone, primary, appointmentId, orderId, amoun
     setCardOpen(false)
   }, [])
 
-  if (!available || amount <= 0 || (!appointmentId && !orderId)) return null
+  if (!mode || amount <= 0 || (!appointmentId && !orderId)) return null
 
   const target = { barbershopId, phone, appointmentId, orderId, amount }
   const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())
-  const ready = choice !== null && (choice !== 'pix' || emailOk)
+  const ready = choice !== null && (mode !== 'mp' || choice !== 'pix' || emailOk)
 
   const proceed = async () => {
     if (!ready) return
@@ -66,7 +65,8 @@ const PayOnline = ({ barbershopId, phone, primary, appointmentId, orderId, amoun
     if (choice === 'card') { setCardOpen(true); return }
     setBusy(true)
     try {
-      setPix(await onlinePaymentRepository.createPix(target, email.trim()))
+      if (mode === 'key') setOwnPix(await ownPixRepository.createCharge(target))
+      else setPix(await onlinePaymentRepository.createPix(target, email.trim()))
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Não deu pra gerar o Pix agora.')
     } finally {
@@ -94,6 +94,19 @@ const PayOnline = ({ barbershopId, phone, primary, appointmentId, orderId, amoun
       <p role="status" className="mt-5 border-t border-white/10 pt-5 flex items-center justify-center gap-2 text-white text-sm font-body font-semibold">
         <Check className="w-5 h-5" style={{ color: primary }} />Pagamento confirmado: {brl(amount)}
       </p>
+    )
+  }
+
+  if (ownPix) {
+    return (
+      <div className="mt-5 border-t border-white/10 pt-5">
+        <p className="text-white/80 text-sm font-body text-center mb-3">Pix · {brl(ownPix.amount)}</p>
+        <OwnPixPayment code={ownPix} primary={primary} demo={demo} />
+        <button type="button" onClick={() => setOwnPix(null)}
+          className="mt-4 w-full text-center text-white/55 text-xs font-body underline underline-offset-4">
+          Escolher outra forma de pagar
+        </button>
+      </div>
     )
   }
 
@@ -126,7 +139,7 @@ const PayOnline = ({ barbershopId, phone, primary, appointmentId, orderId, amoun
     { id: 'pix', label: 'Pix', Icon: QrCode },
     { id: 'card', label: 'Cartão', Icon: CreditCard },
     { id: 'shop', label: `Pagar ${laterHint}`, Icon: Store },
-  ] as const
+  ].filter(o => mode === 'mp' || o.id !== 'card') as { id: Choice; label: string; Icon: typeof QrCode }[]
 
   return (
     <div className="mt-5 text-left border-t border-white/10 pt-5">
@@ -147,7 +160,7 @@ const PayOnline = ({ barbershopId, phone, primary, appointmentId, orderId, amoun
           ))}
         </div>
       </fieldset>
-      {choice === 'pix' && (
+      {mode === 'mp' && choice === 'pix' && (
         <label className="block mt-3">
           <span className="block text-white/60 text-xs font-body mb-1.5">Seu e-mail (o Mercado Pago exige no Pix)</span>
           <input type="email" inputMode="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)}
@@ -161,7 +174,7 @@ const PayOnline = ({ barbershopId, phone, primary, appointmentId, orderId, amoun
         Continuar
       </button>
       <p className="text-white/45 text-xs font-body mt-2 text-center">
-        {demo ? 'Demonstração: o pagamento é simulado.' : 'Pix e cartão processados pelo Mercado Pago.'}
+        {demo ? 'Demonstração: o pagamento é simulado.' : mode === 'mp' ? 'Pix e cartão processados pelo Mercado Pago.' : 'O Pix vai direto pra barbearia.'}
       </p>
       {(error || result === 'recusado') && <p role="alert" className="text-red-300 text-sm font-body mt-2 text-center">{error || 'Pagamento recusado ou vencido. Tente de novo ou escolha outra forma.'}</p>}
       {result === 'pendente' && <p role="status" className="text-amber-300 text-sm font-body mt-2 text-center">Pagamento em análise no Mercado Pago. Não pague de novo.</p>}

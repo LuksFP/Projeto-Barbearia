@@ -31,6 +31,8 @@ import { onlinePaymentRepository, payWay, type OnlinePayment } from '@/repositor
 import PayWayBadge from '@/components/dashboard/PayWayBadge'
 import PaymentBreakdown from '@/components/dashboard/PaymentBreakdown'
 import { useShopPaysOnline } from '@/hooks/useShopPaysOnline'
+import { useOwnPix } from '@/hooks/useOwnPix'
+import OwnPixStatus from '@/components/dashboard/OwnPixStatus'
 
 const STATUS_CONFIG = {
   done:      { label: 'Concluído', color: 'text-emerald-400', bg: 'bg-emerald-400/10 border-emerald-400/20', icon: CheckCircle2 },
@@ -87,6 +89,7 @@ const DashboardAgenda = () => {
   const [payments, setPayments] = useState<Map<string, OnlinePayment>>(new Map())
   const [armedRefund, setArmedRefund] = useState<string | null>(null)
   const shopOnline = useShopPaysOnline(barbershop?.id)
+  const ownPix = useOwnPix(barbershop?.id, appointments)
   // Cliente fixo: horário escolhido pra repetir (abre o diálogo)
   const [repeatApt, setRepeatApt] = useState<BarbershopAppointment | null>(null)
   const [transferApt, setTransferApt] = useState<BarbershopAppointment | null>(null)
@@ -671,16 +674,17 @@ const DashboardAgenda = () => {
       )}
 
       {/* Como o dia vai ser pago: online x no local (só com pagamento online ligado) */}
-      {!loading && (shopOnline || payments.size > 0) && filtered.length > 0 && (() => {
+      {!loading && (shopOnline || payments.size > 0 || ownPix.size > 0) && filtered.length > 0 && (() => {
         const brl = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
         const live = filtered.filter(a => a.status !== 'cancelled')
-        const online = live.filter(a => payWay(payments.get(a.id)) === 'online')
-        const toReceive = live.filter(a => (a.status === 'pending' || a.status === 'confirmed') && payWay(payments.get(a.id)) !== 'online')
-        const receivedLocal = live.filter(a => a.status === 'done' && payWay(payments.get(a.id)) !== 'online')
+        const isPaid = (id: string) => payWay(payments.get(id)) === 'online' || !!ownPix.byAppointment.get(id)?.confirmed
+        const online = live.filter(a => isPaid(a.id))
+        const toReceive = live.filter(a => (a.status === 'pending' || a.status === 'confirmed') && !isPaid(a.id))
+        const receivedLocal = live.filter(a => a.status === 'done' && !isPaid(a.id))
         const sum = (l: BarbershopAppointment[]) => l.reduce((t, a) => t + (a.price ?? 0), 0)
         return (
           <div className="flex flex-wrap gap-x-6 gap-y-2 px-1 py-3 border-y border-white/5 text-sm font-body">
-            <p><span className="text-sky-300 font-semibold tabular-nums">{brl(sum(online))}</span> <span className="text-white/55">pago online · {online.length}</span></p>
+            <p><span className="text-sky-300 font-semibold tabular-nums">{brl(sum(online))}</span> <span className="text-white/55">já pago pelo site · {online.length}</span></p>
             <p><span className="text-white font-semibold tabular-nums">{brl(sum(toReceive))}</span> <span className="text-white/55">a receber no local · {toReceive.length}</span></p>
             {receivedLocal.length > 0 && (
               <p><span className="text-emerald-300 font-semibold tabular-nums">{brl(sum(receivedLocal))}</span> <span className="text-white/55">recebido no local · {receivedLocal.length}</span></p>
@@ -733,6 +737,7 @@ const DashboardAgenda = () => {
             const StatusIcon = status.icon
             const pay = payments.get(apt.id)
             const paid = pay?.status === 'pago'
+            const own = paid ? undefined : ownPix.byAppointment.get(apt.id)
             // Horário pago não cancela: o botão vira "Estornar" (só dono/admin)
             // Pago: "Cancelar" vira "Estornar"; falta com pagamento a barbearia fica com o valor
             const transitions = (STATUS_TRANSITIONS[apt.status] ?? []).filter(t =>
@@ -773,7 +778,7 @@ const DashboardAgenda = () => {
                   {/* No celular as etiquetas descem pra uma linha própria; senão comem o nome */}
                   <div className="flex items-center gap-2 max-sm:w-full max-sm:pl-[74px]">
                     {/* Como paga: online / pagando / no local. Cancelado sem pagamento não precisa */}
-                    {(shopOnline || pay) && (apt.status !== 'cancelled' || pay?.status === 'estornado') && (
+                    {!own && (shopOnline || pay) && (apt.status !== 'cancelled' || pay?.status === 'estornado') && (
                       <PayWayBadge payment={pay} localLabel={apt.status === 'done' ? 'Pagou no local' : 'Paga no local'} size="sm" />
                     )}
                     {apt.membershipType === 'vip' && (
@@ -796,6 +801,9 @@ const DashboardAgenda = () => {
                 )}
 
                 {paid && <div className="pl-[74px] max-sm:pl-0"><PaymentBreakdown payment={pay} /></div>}
+                {own && (apt.status !== 'cancelled' || own.confirmed) && (
+                  <div className="pl-[74px] max-sm:pl-0"><OwnPixStatus charge={own} onConfirm={(id, ok) => void ownPix.setConfirmed(id, ok)} /></div>
+                )}
 
                 {/* Ações de status */}
                 {hasButtons && !isUpdating && (

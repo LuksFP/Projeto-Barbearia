@@ -27,6 +27,20 @@ interface Announcement {
 
 const ANNOUNCEMENTS: Announcement[] = [
   {
+    key: 'pix-proprio-2026-12',
+    badge: 'Novidade no ar',
+    title: 'Receba Pix direto na sua chave',
+    description:
+      'Cadastre sua chave Pix e o cliente paga pelo seu site, com o valor já no QR Code. O dinheiro vai direto pro seu banco, sem taxa. O sistema não sabe quando cai: você confere no banco e confirma no pedido.',
+    steps: [
+      'Em Configurações › Vendas no site, preencha “Pix na sua chave”',
+      'O pedido ou horário aparece na Loja e na Agenda como “Pix a conferir”',
+      'Viu o dinheiro no banco? Toque em “O Pix caiu”. Não confie só no comprovante',
+    ],
+    ctaLabel: 'Cadastrar chave',
+    ctaTo: '/dashboard/configuracoes#vendas',
+  },
+  {
     key: 'produtos-ilimitados-2026-11',
     badge: 'Mudou na Loja',
     title: 'Cadastre quantos produtos quiser',

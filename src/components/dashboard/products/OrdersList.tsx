@@ -10,6 +10,8 @@ import type { OrderStatus, ProductSale } from '@/repositories/productRepository'
 import { payWay, type OnlinePayment } from '@/repositories/onlinePaymentRepository'
 import PayWayBadge from '@/components/dashboard/PayWayBadge'
 import PaymentBreakdown from '@/components/dashboard/PaymentBreakdown'
+import OwnPixStatus from '@/components/dashboard/OwnPixStatus'
+import type { OwnPixCharge } from '@/repositories/ownPixRepository'
 
 const brlSum = (n: number) => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 
@@ -62,6 +64,9 @@ export function groupOrders(sales: ProductSale[]): Order[] {
 interface Props {
   orders: Order[]
   payments: Map<string, OnlinePayment>
+  /** Pix na chave própria, por pedido */
+  ownPix: Map<string, OwnPixCharge>
+  onConfirmPix: (chargeId: string, confirmed: boolean) => void
   /** Barbearia recebe online: mostra em todo pedido como ele paga */
   shopOnline: boolean
   canRefund: boolean
@@ -69,7 +74,7 @@ interface Props {
   onRefund: (orderId: string) => Promise<void>
 }
 
-const OrdersList = ({ orders, payments, shopOnline, canRefund, onStatus, onRefund }: Props) => {
+const OrdersList = ({ orders, payments, ownPix, onConfirmPix, shopOnline, canRefund, onStatus, onRefund }: Props) => {
   const [confirming, setConfirming] = useState<string | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
 
@@ -85,15 +90,16 @@ const OrdersList = ({ orders, payments, shopOnline, canRefund, onStatus, onRefun
 
   // Pedidos ainda pra retirar: quanto já entrou online e quanto falta receber na retirada
   const open = orders.filter(o => o.status === 'reservado')
-  const openOnline = open.filter(o => payWay(payments.get(o.orderId)) === 'online')
-  const openLocal = open.filter(o => payWay(payments.get(o.orderId)) !== 'online')
+  const isPaid = (o: Order) => payWay(payments.get(o.orderId)) === 'online' || !!ownPix.get(o.orderId)?.confirmed
+  const openOnline = open.filter(isPaid)
+  const openLocal = open.filter(o => !isPaid(o))
   const total = (l: Order[]) => l.reduce((t, o) => t + o.total, 0)
 
   return (
     <>
-    {(shopOnline || payments.size > 0) && open.length > 0 && (
+    {(shopOnline || payments.size > 0 || ownPix.size > 0) && open.length > 0 && (
       <div className="flex flex-wrap gap-x-6 gap-y-1 pb-3 text-sm font-body">
-        <p><span className="text-sky-300 font-semibold tabular-nums">{brlSum(total(openOnline))}</span> <span className="text-white/55">já pago online · {openOnline.length}</span></p>
+        <p><span className="text-sky-300 font-semibold tabular-nums">{brlSum(total(openOnline))}</span> <span className="text-white/55">já pago · {openOnline.length}</span></p>
         <p><span className="text-white font-semibold tabular-nums">{brlSum(total(openLocal))}</span> <span className="text-white/55">a receber na retirada · {openLocal.length}</span></p>
       </div>
     )}
@@ -102,13 +108,14 @@ const OrdersList = ({ orders, payments, shopOnline, canRefund, onStatus, onRefun
         const st = STATUS[o.status]
         const pay = payments.get(o.orderId)
         const paid = pay?.status === 'pago'
+        const own = paid ? undefined : ownPix.get(o.orderId)
         const wa = waUrl(o.clientPhone, `Oi ${o.clientName.split(' ')[0]}! Sua reserva de ${o.lines.map(l => l.productName).join(', ')} está separada aqui na barbearia.`)
         return (
           <li key={o.orderId} className={`py-4 ${o.status === 'cancelado' ? 'opacity-60' : ''}`}>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <p className="text-white text-sm font-body font-medium">{o.clientName}</p>
               <span className={`text-[11px] px-1.5 py-0.5 rounded border font-body ${st.cls}`}>{st.label}</span>
-              {(shopOnline || pay) && (o.status !== 'cancelado' || pay?.status === 'estornado') && (
+              {!own && (shopOnline || pay) && (o.status !== 'cancelado' || pay?.status === 'estornado') && (
                 <PayWayBadge payment={pay} localLabel={o.status === 'retirado' ? 'Pagou na retirada' : 'Paga na retirada'} />
               )}
               {paid && pay?.appointmentId && <span className="text-[11px] text-white/45 font-body">junto com o corte</span>}
@@ -128,6 +135,7 @@ const OrdersList = ({ orders, payments, shopOnline, canRefund, onStatus, onRefun
               ))}
             </ul>
             <PaymentBreakdown payment={pay} />
+            {own && (o.status !== 'cancelado' || own.confirmed) && <OwnPixStatus charge={own} onConfirm={onConfirmPix} />}
             <div className="mt-2.5 flex flex-wrap items-center gap-2">
               <span className="text-white text-sm font-body font-semibold tabular-nums mr-auto">{brl(o.total)}</span>
               {wa && o.status === 'reservado' && (

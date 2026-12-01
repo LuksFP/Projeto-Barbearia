@@ -14,6 +14,7 @@ import { bumpLimit, bumpSelection, hasFullStore } from '@/lib/storePlan'
 import { toast } from '@/hooks/use-toast'
 import { PLAN_NAME } from '@/types/saas'
 import OnlinePaymentSettings from './OnlinePaymentSettings'
+import OwnPixSettings from './OwnPixSettings'
 import { ONLINE_PAYMENT_ON } from '@/lib/onlinePayment'
 
 
@@ -157,6 +158,7 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
 
       {/* ── Receber online ─────────────────────────────────────────────── */}
       {ONLINE_PAYMENT_ON && <OnlinePaymentSettings barbershopId={barbershop.id} canEdit={canEdit} demo={demo} />}
+      <OwnPixSettings barbershopId={barbershop.id} canEdit={canEdit} />
     </div>
   )
 }
