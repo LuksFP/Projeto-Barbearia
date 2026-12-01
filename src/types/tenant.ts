@@ -76,6 +76,7 @@ export interface BarbershopBarber {
   workEnd?: string
   avatar?: string
   active: boolean
+  role?: BarbershopRole     // vazio na demo
 }
 
 export interface BarbershopAppointment {

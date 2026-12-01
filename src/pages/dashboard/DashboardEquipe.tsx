@@ -9,7 +9,7 @@ import { teamRepository } from '@/repositories/teamRepository'
 import { isDemoMode } from '@/lib/demo'
 import { uploadBarberAvatar } from '@/lib/storage'
 import { motion, AnimatePresence } from 'framer-motion'
-import type { BarbershopBarber } from '@/types/tenant'
+import type { BarbershopBarber, BarbershopRole } from '@/types/tenant'
 
 const ROLE_OPTIONS = [
   { value: 'barber',        label: 'Barbeiro' },
@@ -112,6 +112,7 @@ const DashboardEquipe = () => {
         commissionPercent: row.commission_percent ?? 50,
         avatar: row.avatar ?? undefined,
         active: row.active,
+        role: row.role as BarbershopRole,
       }])
       setInviteOpen(false)
     } catch (err: unknown) {
@@ -127,7 +128,7 @@ const DashboardEquipe = () => {
       name: barber.name,
       specialty: barber.specialty,
       bio: barber.bio,
-      role: 'barber',
+      role: barber.role ?? 'barber',
       cutDurationMin: String(barber.cutDurationMin),
       commissionPercent: String(barber.commissionPercent),
       workStart: barber.workStart ?? '',
@@ -169,7 +170,8 @@ const DashboardEquipe = () => {
         name: editForm.name,
         specialty: editForm.specialty,
         bio: editForm.bio,
-        role: editForm.role,
+        // O card do dono não troca de função
+        ...(editingBarber.role === 'owner' ? {} : { role: editForm.role }),
         cut_duration_minutes: Number(editForm.cutDurationMin),
         ...(showCommission ? { commission_percent: Number(editForm.commissionPercent) } : {}),
         ...(isAdmin ? { work_start: hoursSet ? editForm.workStart : null, work_end: hoursSet ? editForm.workEnd : null } : {}),
@@ -186,6 +188,7 @@ const DashboardEquipe = () => {
               workStart: row.work_start ?? undefined,
               workEnd: row.work_end ?? undefined,
               active: row.active,
+              role: row.role as BarbershopRole,
             }
           : b
       ))
@@ -503,6 +506,7 @@ const DashboardEquipe = () => {
                     className={inputCls}
                   />
                 </div>
+                {editingBarber?.role !== 'owner' && (
                 <div>
                   <label className="block text-white/65 text-xs font-body mb-1.5">Função</label>
                   <select
@@ -513,6 +517,7 @@ const DashboardEquipe = () => {
                     {ROLE_OPTIONS.map(r => <option key={r.value} value={r.value}>{r.label}</option>)}
                   </select>
                 </div>
+                )}
                 <div>
                   <label className="block text-white/65 text-xs font-body mb-1.5">Tempo de corte (min) *</label>
                   <input

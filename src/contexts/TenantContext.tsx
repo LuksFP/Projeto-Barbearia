@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react'
+import { resolveRole } from '@/lib/roles'
 import type {
   Barbershop, BarbershopRole, BarbershopService, BarbershopBarber,
   BarbershopMembership, BarbershopAppointment, BarbershopClient, TenantUser,
@@ -97,6 +98,7 @@ function mapBarber(row: MemberRow): BarbershopBarber {
     workEnd: row.work_end ?? undefined,
     avatar: row.avatar ?? undefined,
     active: row.active,
+    role: row.role as BarbershopRole,
   }
 }
 
@@ -228,7 +230,11 @@ export const TenantProvider = ({ children }: { children: ReactNode }) => {
         setMemberships(mems.map(mapMembership))
         setAppointments(apts.map(mapAppointment))
         setClients(cls.map(mapClient))
-        setUserRole(memberRow ? (memberRow.role as BarbershopRole) : 'owner')
+        setUserRole(resolveRole({
+          accountId: account?.id,
+          shopAccountId: bs?.saas_account_id,
+          memberRole: memberRow ? (memberRow.role as BarbershopRole) : null,
+        }))
       }).finally(() => setIsLoading(false))
     })
   }, [account?.barbershopId ?? account?.barbershopSlug])
