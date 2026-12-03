@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Loader2, LogOut, RefreshCw } from 'lucide-react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase'
+import NotFound from '@/pages/NotFound'
 
 /**
  * Painel do dono da plataforma: quantas barbearias assinam, quanto entra por mês,
@@ -97,12 +98,20 @@ export default function AdminPainel() {
 
   useEffect(() => {
     document.title = 'Admin · BarberPro'
+    // Fora dos buscadores mesmo que alguém publique o link.
+    const robots = document.createElement('meta')
+    robots.name = 'robots'
+    robots.content = 'noindex, nofollow'
+    document.head.appendChild(robots)
     supabase.auth.getSession().then(({ data }) => {
       setSession(data.session)
       setChecandoSessao(false)
     })
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, s) => setSession(s))
-    return () => subscription.unsubscribe()
+    return () => {
+      subscription.unsubscribe()
+      robots.remove()
+    }
   }, [])
 
   const carregar = useCallback(async () => {
@@ -159,21 +168,8 @@ export default function AdminPainel() {
   if (checandoSessao) return <Tela><Loader2 className="w-5 h-5 animate-spin text-white/50 mx-auto mt-40" /></Tela>
   if (!session) return <Tela><Entrar /></Tela>
 
-  if (semAcesso) {
-    return (
-      <Tela>
-        <div className="max-w-sm mx-auto mt-32 px-6">
-          <h1 className="font-heading text-3xl tracking-wide text-white mb-3">SEM ACESSO</h1>
-          <p className="text-white/70 text-sm font-body mb-6">
-            A conta <span className="text-white">{session.user.email}</span> não está liberada pra ver o painel da plataforma.
-          </p>
-          <button onClick={() => supabase.auth.signOut()} className="text-amber-400 text-sm font-body hover:text-amber-300">
-            Entrar com outra conta
-          </button>
-        </div>
-      </Tela>
-    )
-  }
+  // Conta logada que não é admin: a página finge que não existe (não confirma o endereço).
+  if (semAcesso) return <NotFound />
 
   return (
     <Tela>
