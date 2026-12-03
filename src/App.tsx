@@ -55,6 +55,7 @@ const EsqueciSenha = lazy(() => import("./pages/saas/EsqueciSenha"));
 const NovaSenha = lazy(() => import("./pages/saas/NovaSenha"));
 const AuthCallback = lazy(() => import("./pages/saas/AuthCallback"));
 const CompletarRegistro = lazy(() => import("./pages/saas/CompletarRegistro"));
+const AdminPainel = lazy(() => import("./pages/admin/AdminPainel"));
 
 // Landing do SaaS
 const Index = lazy(() => import("./pages/Index"));
@@ -64,7 +65,7 @@ const Privacidade = lazy(() => import("./pages/legal/Privacidade"));
 
 // Páginas do modelo antigo que já foram indexadas: mandam pro início em vez de 404
 const OLD_PATHS = [
-  "/sobre", "/cortes", "/tipos-cabelo", "/tipos-cabelo/*", "/loja", "/perfil", "/admin",
+  "/sobre", "/cortes", "/tipos-cabelo", "/tipos-cabelo/*", "/loja", "/perfil",
   "/checkout", "/confirmacao", "/rastreamento", "/agendamento", "/agendamento-visitante",
   "/consulta-agendamento", "/depoimentos", "/fidelidade", "/assinatura",
 ];
@@ -156,6 +157,7 @@ const App = () => (
                         <Route path="/registrar/completar" element={<CompletarRegistro />} />
                         <Route path="/demo/:plan" element={<Demo />} />
                         <Route path="/aceitar-convite" element={<AceitarConvite />} />
+                        <Route path="/admin" element={<AdminPainel />} />
 
                         {/* ── Site público da barbearia ── branding da casa */}
                         <Route path="/b/:slug" element={<PublicSiteLayout />}>

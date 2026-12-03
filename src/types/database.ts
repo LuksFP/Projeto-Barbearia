@@ -1508,6 +1508,10 @@ export type Database = {
         Args: { p_id: string; p_date: string; p_time: string; p_barber_id: string | null }
         Returns: Database['public']['Tables']['appointments']['Row']
       }
+      platform_admin_overview: {
+        Args: Record<string, never>
+        Returns: Json
+      }
       ensure_fixed_appointments: {
         Args: { p_barbershop_id: string; p_days?: number }
         Returns: number
