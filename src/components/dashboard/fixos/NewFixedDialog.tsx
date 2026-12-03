@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Loader2, Repeat } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { useTenant } from '@/contexts/TenantContext'
-import { RECURRENCE_OPTIONS, seriesDates } from '@/lib/recurrence'
+import { fixedAheadCount, seriesDates } from '@/lib/recurrence'
 import { shortDate, weekdayOf } from '@/lib/fixedClients'
 import { barberHours, buildDaySlots, busyRanges } from '@/lib/scheduling'
 import { blockRanges } from '@/lib/blocks'
@@ -51,15 +51,15 @@ const NewFixedDialog = ({ open, onClose, loadDay, onCreate }: Props) => {
   const [serviceIds, setServiceIds] = useState<string[]>([])
   const [first, setFirst] = useState(iso(new Date()))
   const [time, setTime] = useState('')
-  const [every, setEvery] = useState(7)
-  const [count, setCount] = useState(8)
+  // Fixo é sempre toda semana, mesmo dia e hora, até "Parar"
+  const every = 7
   const [dayApts, setDayApts] = useState<BarbershopAppointment[] | null>(null)
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
     if (!open) return
     void reloadBlocks()
-    setName(''); setPhone(''); setServiceIds([]); setTime(''); setEvery(7); setCount(8)
+    setName(''); setPhone(''); setServiceIds([]); setTime('')
     setFirst(iso(new Date()))
     setBarberId(activeBarbers.length === 1 ? activeBarbers[0].id : '')
   }, [open]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -89,7 +89,7 @@ const NewFixedDialog = ({ open, onClose, loadDay, onCreate }: Props) => {
   // Trocou barbeiro/serviço/dia e a hora escolhida não está mais livre: limpa
   useEffect(() => { if (time && dayApts && !slots.some(s => s.time === time)) setTime('') }, [slots]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const dates = useMemo(() => (first ? [first, ...seriesDates(first, every, count - 1)] : []), [first, every, count])
+  const dates = useMemo(() => (first ? [first, ...seriesDates(first, every, fixedAheadCount(every) - 1)] : []), [first, every])
 
   const suggestions = useMemo(() => {
     const plain = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -196,28 +196,14 @@ const NewFixedDialog = ({ open, onClose, loadDay, onCreate }: Props) => {
             )}
           </div>
 
-          <div>
-            <span className={label}>De quanto em quanto tempo</span>
-            <div className="flex flex-wrap gap-1.5">
-              {RECURRENCE_OPTIONS.map(o => (
-                <button key={o.days} type="button" className={chip(every === o.days)} onClick={() => setEvery(o.days)}>{o.label}</button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <label htmlFor="fx-count" className={label}>Quantos horários já deixar marcados</label>
-            <div className="flex items-center gap-3">
-              <input id="fx-count" type="range" min={2} max={12} value={count} onChange={e => setCount(Number(e.target.value))} className="flex-1 accent-amber-500" />
-              <span className="text-white font-body tabular-nums w-6 text-right">{count}</span>
-            </div>
-            <p className="text-white/45 text-xs font-body mt-1">Quando estiver acabando, a tela avisa e você estende com um toque.</p>
-          </div>
+          <p className="rounded-md border border-amber-500/25 bg-amber-500/5 px-3 py-2 text-amber-200/85 text-xs font-body leading-relaxed">
+            Toda semana, no mesmo dia e hora, sem data pra acabar: o horário continua reservado até você tocar em <b>Parar</b>. As próximas datas entram na Agenda sozinhas.
+          </p>
 
           {time && (
             <div className="rounded-md border border-[#2a2a2a] bg-[#0f0f0f] p-3">
-              <p className="text-white/55 text-xs font-body mb-1">Vai marcar às {time}</p>
-              <p className="text-white/85 text-sm font-body leading-relaxed">{dates.map(shortDate).join(' · ')}</p>
+              <p className="text-white/55 text-xs font-body mb-1">Já entram na Agenda às {time}</p>
+              <p className="text-white/85 text-sm font-body leading-relaxed">{dates.map(shortDate).join(' · ')} <span className="text-white/45">e assim por diante</span></p>
               <p className="text-white/40 text-xs font-body mt-1.5">Data que bater com outro horário é pulada e aparece no aviso.</p>
             </div>
           )}
@@ -227,7 +213,7 @@ const NewFixedDialog = ({ open, onClose, loadDay, onCreate }: Props) => {
           <button type="button" onClick={onClose} disabled={saving} className="px-3 py-2 rounded-md text-sm font-body text-white/60 hover:text-white">Cancelar</button>
           <button type="button" onClick={() => void submit()} disabled={saving || !ready}
             className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold font-body bg-amber-500 text-black hover:bg-amber-400 disabled:opacity-40">
-            {saving && <Loader2 className="w-4 h-4 animate-spin" />}Marcar {count} horários
+            {saving && <Loader2 className="w-4 h-4 animate-spin" />}Deixar fixo
           </button>
         </div>
       </DialogContent>

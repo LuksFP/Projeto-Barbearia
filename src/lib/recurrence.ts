@@ -29,3 +29,11 @@ export function seriesDates(baseDate: string, everyDays: number, count: number, 
   }
   return out
 }
+
+/**
+ * Cliente fixo não tem fim: a reserva vale até "Parar". Na criação, só marca na
+ * Agenda as datas das próximas ~5 semanas (o mesmo que ensure_fixed_appointments
+ * repõe sozinho depois); pelo menos 2 contando a primeira.
+ */
+export const FIXED_AHEAD_DAYS = 35
+export const fixedAheadCount = (everyDays: number) => Math.max(2, Math.floor(FIXED_AHEAD_DAYS / everyDays) + 1)

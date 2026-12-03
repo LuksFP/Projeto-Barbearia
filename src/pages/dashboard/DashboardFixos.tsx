@@ -206,30 +206,30 @@ const DashboardFixos = () => {
     const wa = waUrl(s.clientPhone)
     return (
       <div key={s.id} className={`flex flex-wrap items-center gap-x-4 gap-y-2 p-4 rounded-xl bg-[#161616] border border-[#262626]`}>
-        <span className="font-heading text-2xl text-white/85 tabular-nums w-16 shrink-0">{s.time}</span>
+        <span className="font-heading text-2xl text-white tabular-nums w-16 shrink-0">{s.time}</span>
         <div className="min-w-0 flex-1 basis-48">
           <p className="text-white font-body font-semibold truncate">{s.clientName}</p>
-          <p className="text-white/50 text-xs font-body truncate">{s.serviceName} · {s.barberName} · {recurrenceLabel(s.everyDays)}</p>
-          <p className="text-xs font-body mt-1">
+          <p className="text-white/75 text-sm font-body truncate">{s.serviceName} · {s.barberName} · {recurrenceLabel(s.everyDays)}</p>
+          <p className="text-[13px] font-body mt-1 leading-relaxed">
             {s.reserved ? (
               <>
-                <span className="inline-flex items-center gap-1 text-emerald-300/90"><Lock className="w-3 h-3" />Reservado</span>
-                <span className="text-white/40"> · o site não deixa outro cliente marcar esse horário</span>
+                <span className="inline-flex items-center gap-1 text-emerald-300"><Lock className="w-3 h-3" />Reservado</span>
+                <span className="text-white/65"> · o site não deixa outro cliente marcar esse horário</span>
                 <span className="block mt-0.5">
                   {next
-                    ? <><span className="text-white/70">Próximo: {shortDate(next.date)}</span><span className="text-white/40"> · {left === 1 ? 'os seguintes' : `na Agenda até ${ddmm(s.upcoming[left - 1].date)}, os seguintes`} entram sozinhos</span></>
-                    : <span className="text-white/50">Os próximos entram na Agenda sozinhos</span>}
+                    ? <><span className="text-white/90">Próximo: {shortDate(next.date)}</span><span className="text-white/65"> · {left === 1 ? 'os seguintes' : `na Agenda até ${ddmm(s.upcoming[left - 1].date)}, os seguintes`} entram sozinhos</span></>
+                    : <span className="text-white/75">Os próximos entram na Agenda sozinhos</span>}
                 </span>
               </>
             ) : (
-              <span className="text-white/40">Parado · último em {ddmm(s.lastDate)}</span>
+              <span className="text-white/65">Parado · último em {ddmm(s.lastDate)}</span>
             )}
-            {s.noShowCount > 0 && <span className="text-orange-300/80"> · faltou {s.noShowCount}x</span>}
+            {s.noShowCount > 0 && <span className="text-orange-300"> · faltou {s.noShowCount}x</span>}
           </p>
         </div>
         <div className="flex flex-wrap gap-1.5">
           {wa && (
-            <a href={wa} target="_blank" rel="noopener noreferrer" className={`${btn} border-[#2a2a2a] text-white/60 hover:text-emerald-300`} aria-label={`WhatsApp de ${s.clientName}`}>
+            <a href={wa} target="_blank" rel="noopener noreferrer" className={`${btn} border-[#2a2a2a] text-white/75 hover:text-emerald-300`} aria-label={`WhatsApp de ${s.clientName}`}>
               <MessageCircle className="w-3.5 h-3.5" />
             </a>
           )}
@@ -241,7 +241,7 @@ const DashboardFixos = () => {
           )}
           {s.reserved && (
             <button type="button" disabled={busyId === s.id} onClick={() => void handleStop(s)} onBlur={() => setArmedStop(null)}
-              className={`${btn} ${armedStop === s.id ? 'border-red-500/50 bg-red-500/10 text-red-300' : 'border-[#2a2a2a] text-white/45 hover:text-red-300'}`}>
+              className={`${btn} ${armedStop === s.id ? 'border-red-500/50 bg-red-500/10 text-red-300' : 'border-[#2a2a2a] text-white/70 hover:text-red-300'}`}>
               {armedStop === s.id ? 'Toque de novo: libera o horário' : 'Parar'}
             </button>
           )}
@@ -288,7 +288,7 @@ const DashboardFixos = () => {
         <div className="space-y-6">
           {byDay.map(({ day, list }) => (
             <section key={day}>
-              <h2 className="text-white/45 text-xs font-body uppercase tracking-[0.18em] mb-2">
+              <h2 className="text-white/75 text-xs font-body uppercase tracking-[0.18em] mb-2">
                 {day} <span className="text-white/25">· {list.length}</span>
               </h2>
               <div className="space-y-2">{list.map(row)}</div>
@@ -300,7 +300,7 @@ const DashboardFixos = () => {
       {ended.length > 0 && (
         <section>
           <button type="button" onClick={() => setShowEnded(v => !v)} aria-expanded={showEnded}
-            className="flex items-center gap-1.5 text-white/45 hover:text-white text-xs font-body uppercase tracking-[0.18em]">
+            className="flex items-center gap-1.5 text-white/70 hover:text-white text-xs font-body uppercase tracking-[0.18em]">
             <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showEnded ? 'rotate-180' : ''}`} />
             Parados · {ended.length}
           </button>

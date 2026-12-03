@@ -1,9 +1,9 @@
-// "Repetir" (cliente fixo): escolhe de quanto em quanto tempo e quantas vezes,
-// mostra as datas antes de criar.
+// "Repetir" (cliente fixo): toda semana no mesmo dia e hora, mostra as
+// primeiras datas. Fica fixo até "Parar" na tela de Clientes fixos.
 import { useMemo, useState } from 'react'
 import { Loader2, Repeat } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
-import { RECURRENCE_OPTIONS, seriesDates } from '@/lib/recurrence'
+import { fixedAheadCount, seriesDates } from '@/lib/recurrence'
 import type { BarbershopAppointment } from '@/types/tenant'
 
 interface Props {
@@ -15,11 +15,11 @@ interface Props {
 const fmt = (d: string) => new Date(`${d}T12:00`).toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' }).replace('.', '')
 
 const RepeatDialog = ({ apt, onClose, onConfirm }: Props) => {
-  const [every, setEvery] = useState(15)
-  const [count, setCount] = useState(4)
+  // Fixo é sempre toda semana, até "Parar"
+  const every = 7
   const [saving, setSaving] = useState(false)
   // A partir de amanhã: hoje o horário pode já ter passado
-  const dates = useMemo(() => (apt ? seriesDates(apt.date, every, count, new Date(Date.now() + 86_400_000).toLocaleDateString('sv-SE')) : []), [apt, every, count])
+  const dates = useMemo(() => (apt ? seriesDates(apt.date, every, fixedAheadCount(every), new Date(Date.now() + 86_400_000).toLocaleDateString('sv-SE')) : []), [apt, every])
 
   const confirm = async () => {
     if (!apt) return
@@ -36,27 +36,12 @@ const RepeatDialog = ({ apt, onClose, onConfirm }: Props) => {
         </DialogDescription>
 
         <div className="space-y-4 mt-2">
+          <p className="rounded-md border border-amber-500/25 bg-amber-500/5 px-3 py-2 text-amber-200/85 text-xs font-body leading-relaxed">
+            Toda semana, no mesmo dia e hora, sem data pra acabar, até você tocar em <b>Parar</b> em Clientes fixos. As próximas datas entram na Agenda sozinhas.
+          </p>
           <div>
-            <p className="text-white/55 text-xs font-body mb-2">De quanto em quanto tempo</p>
-            <div className="flex flex-wrap gap-1.5">
-              {RECURRENCE_OPTIONS.map(o => (
-                <button key={o.days} type="button" onClick={() => setEvery(o.days)}
-                  className={`px-2.5 py-1.5 rounded-md text-xs font-body border ${every === o.days ? 'bg-amber-500/15 border-amber-500/50 text-amber-300' : 'border-[#2a2a2a] text-white/65 hover:text-white'}`}>
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div>
-            <label htmlFor="rep-count" className="text-white/55 text-xs font-body">Quantas vezes pra frente</label>
-            <div className="flex items-center gap-3 mt-2">
-              <input id="rep-count" type="range" min={2} max={12} value={count} onChange={e => setCount(Number(e.target.value))} className="flex-1 accent-amber-500" />
-              <span className="text-white font-body tabular-nums w-6 text-right">{count}</span>
-            </div>
-          </div>
-          <div>
-            <p className="text-white/55 text-xs font-body mb-1.5">Vai marcar</p>
-            <p className="text-white/80 text-sm font-body leading-relaxed">{dates.map(fmt).join(' · ')}</p>
+            <p className="text-white/55 text-xs font-body mb-1.5">Já entram na Agenda</p>
+            <p className="text-white/80 text-sm font-body leading-relaxed">{dates.map(fmt).join(' · ')} <span className="text-white/45">e assim por diante</span></p>
             <p className="text-white/45 text-xs font-body mt-2">Data que bater com outro horário ou cair fora do expediente é pulada.</p>
           </div>
         </div>
@@ -65,7 +50,7 @@ const RepeatDialog = ({ apt, onClose, onConfirm }: Props) => {
           <button type="button" onClick={onClose} disabled={saving} className="px-3 py-2 rounded-md text-sm font-body text-white/60 hover:text-white">Cancelar</button>
           <button type="button" onClick={() => void confirm()} disabled={saving || !apt}
             className="flex items-center gap-2 px-4 py-2 rounded-md text-sm font-semibold font-body bg-amber-500 text-black hover:bg-amber-400 disabled:opacity-50">
-            {saving && <Loader2 className="w-4 h-4 animate-spin" />}Marcar {count} horários
+            {saving && <Loader2 className="w-4 h-4 animate-spin" />}Deixar fixo
           </button>
         </div>
       </DialogContent>
