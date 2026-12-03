@@ -73,7 +73,7 @@ export const PERGUNTAS: Pergunta[] = [
       'Tem, e não passa por loja de app. Você assina por aqui, entra no painel e instala o BarberPro na tela inicial do celular, em dois toques. O aviso de novo agendamento no celular é dos planos Pro e Premium.',
   },
   {
-    pergunta: 'O cliente paga pelo site?',
+    pergunta: 'O cliente paga pelo link?',
     resposta:
       'Não. O agendamento é uma reserva gratuita e o pagamento acontece na barbearia, como sempre. A única cobrança do BarberPro é a sua assinatura.',
   },
@@ -85,7 +85,7 @@ export const PERGUNTAS: Pergunta[] = [
   {
     pergunta: 'Preciso contratar um site por fora?',
     resposta:
-      'Não. Desde o Básico a página da barbearia já vem junto, com serviços, equipe e agendamento no mesmo endereço. No Básico e no Pro dá pra oferecer produtos no fim do agendamento; a loja completa vem no Premium.',
+      'Não. Desde o Básico o link da barbearia já vem junto, com serviços, equipe e agendamento no mesmo endereço. No Básico e no Pro dá pra oferecer produtos no fim do agendamento; a loja completa vem no Premium.',
   },
   {
     pergunta: 'Tem fidelidade?',

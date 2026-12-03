@@ -143,7 +143,7 @@ const DashboardConfiguracoes = () => {
 
       {/* Vendas no site: "Leve junto" no agendamento e loja completa (Premium) */}
       <div id="vendas">
-        <Section title="Vendas no Site" icon={ShoppingBag}>
+        <Section title="Vendas no link" icon={ShoppingBag}>
           <StoreSettings canEdit={canEdit} />
         </Section>
       </div>

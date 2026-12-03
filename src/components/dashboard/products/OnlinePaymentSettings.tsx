@@ -80,7 +80,7 @@ const OnlinePaymentSettings = ({ barbershopId, canEdit, demo }: Props) => {
     try {
       await onlinePaymentRepository.disconnect(barbershopId)
       setConn({ connected: false, enabled: false, connectedAt: null })
-      toast({ title: 'Mercado Pago desconectado', description: 'O site volta a só reservar, com pagamento na retirada.' })
+      toast({ title: 'Mercado Pago desconectado', description: 'O link volta a só reservar, com pagamento na retirada.' })
     } catch {
       toast({ title: 'Não deu pra desconectar. Tente de novo.', variant: 'destructive' })
     } finally {
@@ -106,7 +106,7 @@ const OnlinePaymentSettings = ({ barbershopId, canEdit, demo }: Props) => {
             checked={conn.enabled}
             disabled={!canEdit || busy !== null}
             onCheckedChange={v => void toggle(v)}
-            aria-label="Aceitar pagamento online no site"
+            aria-label="Aceitar pagamento online no link"
           />
         )}
       </div>

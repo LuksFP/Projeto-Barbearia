@@ -18,7 +18,7 @@ const AREA_LABELS: Record<SuggestionArea, string> = {
   agenda: 'Agenda',
   clientes: 'Clientes',
   financeiro: 'Financeiro',
-  site: 'Site da barbearia',
+  site: 'Link do cliente',
   equipe: 'Equipe',
   outro: 'Outra coisa',
 }
@@ -33,7 +33,7 @@ const STATUS: Record<SuggestionStatus, { label: string; className: string }> = {
 
 // Ideias de partida: tocar preenche o campo, pra quem não sabe por onde começar.
 const STARTERS = [
-  'Queria que o cliente pudesse remarcar sozinho pelo site',
+  'Queria que o cliente pudesse remarcar sozinho pelo link',
   'Falta um relatório de quanto cada barbeiro vendeu de produto',
   'Seria bom bloquear um dia inteiro de folga na agenda',
 ]

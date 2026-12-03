@@ -19,7 +19,7 @@ const EQUIPES: { id: Equipe; rotulo: string }[] = [
 
 const SITES: { id: Site; rotulo: string }[] = [
   { id: 'agenda', rotulo: 'Agendar online' },
-  { id: 'pagina', rotulo: 'Loja completa no site' },
+  { id: 'pagina', rotulo: 'Loja completa no link' },
 ]
 
 // Segue os limites da própria lista de planos: Básico vai até 2 barbeiros, com site de
@@ -70,7 +70,7 @@ const PriceBoard = () => {
               ))}
             </fieldset>
             <fieldset>
-              <legend>E o site, vai fazer o quê?</legend>
+              <legend>E o link, vai fazer o quê?</legend>
               {SITES.map((item) => (
                 <button key={item.id} type="button" aria-pressed={site === item.id} onClick={() => setSite(item.id)}>
                   {item.rotulo}

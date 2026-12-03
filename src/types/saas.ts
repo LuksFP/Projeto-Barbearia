@@ -80,7 +80,7 @@ export const SAAS_PLANS: SaasPlanConfig[] = [
     description: 'O essencial: agenda e agendamento online funcionando hoje, sem complicação.',
     features: [
       'Agenda completa, ao vivo em todos os celulares da equipe',
-      'Site da barbearia com agendamento online 24h',
+      'Link de agendamento online 24h pros seus clientes',
       'Cadastro de produtos sem limite, 1 oferecido no fim do agendamento',
       'Até 2 barbeiros',
       'Ficha de cliente com histórico e observações',
@@ -113,10 +113,10 @@ export const SAAS_PLANS: SaasPlanConfig[] = [
     name: 'Premium',
     price: 79.90,
     period: 'mês',
-    description: 'Tudo do Pro + loja completa no site.',
+    description: 'Tudo do Pro + loja completa no link.',
     features: [
       'Tudo do Pro',
-      'Loja completa no site: sacola, reserva sem horário e produtos sem limite no agendamento',
+      'Loja completa no link: sacola, reserva sem horário e produtos sem limite no agendamento',
       'Implantação acompanhada: configuramos a barbearia junto com você',
     ],
     cta: 'Quero o Premium',

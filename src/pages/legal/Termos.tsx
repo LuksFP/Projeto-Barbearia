@@ -117,7 +117,7 @@ const sections: LegalSection[] = [
         <li>Usar o sistema para mandar mensagens em massa que a pessoa não pediu.</li>
         <li>Cadastrar dados de pessoas sem ter motivo legítimo para isso.</li>
         <li>Tentar acessar dados de outra barbearia ou burlar travas de segurança e de plano.</li>
-        <li>Usar o site da barbearia para vender algo ilegal ou enganar clientes.</li>
+        <li>Usar o link da barbearia para vender algo ilegal ou enganar clientes.</li>
       </ul>
     ),
   },

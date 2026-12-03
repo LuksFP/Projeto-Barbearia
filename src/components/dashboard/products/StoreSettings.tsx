@@ -152,7 +152,7 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
           checked={premium && flags.storeEnabled}
           disabled={!premium || !canEdit || busy === 'storeEnabled'}
           onCheckedChange={v => void setFlag('storeEnabled', v)}
-          aria-label="Mostrar a loja no site"
+          aria-label="Mostrar a loja no link"
         />
       </div>
 

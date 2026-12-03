@@ -1,5 +1,5 @@
 // Clientes fixos: quem vem sempre no mesmo dia e hora. Lista por dia da semana,
-// avisa quando a série está acabando, estende, para e cadastra direto
+// reserva o horário toda semana até "Parar", retoma série parada e cadastra direto
 // (antes só dava pelo "Repetir" dentro de um horário da Agenda).
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -281,7 +281,7 @@ const DashboardFixos = () => {
           <Repeat className="w-6 h-6 text-white/50 mx-auto mb-3" />
           <p className="text-white/80 font-body">Nenhum cliente fixo {filterBarber !== 'all' ? 'desse barbeiro ' : ''}ainda</p>
           <p className="text-white/65 text-sm font-body mt-1 max-w-sm mx-auto">
-            Cadastre aqui quem vem toda semana ou a cada 15 dias. Também dá pelo “Repetir” de um horário na <Link to="/dashboard/agenda" className="underline underline-offset-2 hover:text-amber-300">Agenda</Link>.
+            Cadastre aqui quem vem toda semana, no mesmo dia e hora. Também dá pelo “Repetir” de um horário na <Link to="/dashboard/agenda" className="underline underline-offset-2 hover:text-amber-300">Agenda</Link>.
           </p>
         </div>
       ) : (

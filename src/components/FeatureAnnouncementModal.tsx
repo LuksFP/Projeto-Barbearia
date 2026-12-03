@@ -31,9 +31,9 @@ const ANNOUNCEMENTS: Announcement[] = [
     badge: 'Novidade no ar',
     title: 'Receba Pix direto na sua chave',
     description:
-      'Cadastre sua chave Pix e o cliente paga pelo seu site, com o valor já no QR Code. O dinheiro vai direto pro seu banco, sem taxa. O sistema não sabe quando cai: você confere no banco e confirma no pedido.',
+      'Cadastre sua chave Pix e o cliente paga pelo seu link, com o valor já no QR Code. O dinheiro vai direto pro seu banco, sem taxa. O sistema não sabe quando cai: você confere no banco e confirma no pedido.',
     steps: [
-      'Em Configurações › Vendas no site, preencha “Pix na sua chave”',
+      'Em Configurações › Vendas no link, preencha “Pix na sua chave”',
       'O pedido ou horário aparece na Loja e na Agenda como “Pix a conferir”',
       'Viu o dinheiro no banco? Toque em “O Pix caiu”. Não confie só no comprovante',
     ],
@@ -48,7 +48,7 @@ const ANNOUNCEMENTS: Announcement[] = [
       'O cadastro de produtos ficou livre em todos os planos. O plano define quantos aparecem no “Leve junto no dia”: 1 no Básico, 3 no Pro e sem limite no Premium.',
     steps: [
       'Em “Loja”, toque em “Cadastrar produto”',
-      'Em Configurações › Vendas no site, marque os que aparecem no agendamento',
+      'Em Configurações › Vendas no link, marque os que aparecem no agendamento',
       'Pra trocar, desmarque um e marque outro',
     ],
     ctaLabel: 'Abrir a Loja',
@@ -129,7 +129,7 @@ const ANNOUNCEMENTS: Announcement[] = [
     badge: 'Novidade no ar',
     title: 'Clientes fixos ganharam uma tela própria',
     description:
-      'Quem vem sempre no mesmo dia e hora agora fica num lugar só, separado por dia da semana. E o horário dele fica reservado: pelo site, nenhum outro cliente consegue marcar em cima.',
+      'Quem vem sempre no mesmo dia e hora agora fica num lugar só, separado por dia da semana. E o horário dele fica reservado: pelo link, nenhum outro cliente consegue marcar em cima.',
     steps: [
       'No menu, abra “Clientes fixos” e toque em “Novo cliente fixo”',
       'Escolha cliente, barbeiro, serviço, o primeiro dia e a hora. Os horários entram confirmados na Agenda',
@@ -147,7 +147,7 @@ const ANNOUNCEMENTS: Announcement[] = [
     steps: [
       'Cadastre o link de avaliação em Configurações › Avaliações no Google. Corte concluído? Toque em “Pedir avaliação”',
       'Cliente que vem sempre no mesmo esquema: toque em “Repetir” no horário dele e escolha de quanto em quanto tempo',
-      'Dia lotado: o cliente entra na lista de espera pelo site. Desmarcou alguém? A lista aparece na Agenda com o botão “Avisar”',
+      'Dia lotado: o cliente entra na lista de espera pelo link. Desmarcou alguém? A lista aparece na Agenda com o botão “Avisar”',
     ],
     ctaLabel: 'Cadastrar link do Google',
     ctaTo: '/dashboard/configuracoes#avaliacoes',
@@ -197,12 +197,12 @@ const ANNOUNCEMENTS: Announcement[] = [
   {
     key: 'pagamento-online-loja-2026-11',
     badge: 'Novidade no ar',
-    title: 'Cliente já paga o corte e os produtos pelo site',
+    title: 'Cliente já paga o corte e os produtos pelo link',
     description:
       'Conecte sua conta Mercado Pago e, logo depois de agendar, o cliente paga o corte (e o que separou no “Leve junto”) com Pix ou cartão. O dinheiro cai na sua conta. Taxa do BarberPro: 1,5% por pagamento online, mais a do Mercado Pago. Quem preferir continua pagando na barbearia.',
     steps: [
-      'Em Configurações › Vendas no site, toque em “Conectar minha conta Mercado Pago”',
-      'Autorize no Mercado Pago e pronto: no seu site o cliente passa a escolher Pix, cartão ou pagar no local',
+      'Em Configurações › Vendas no link, toque em “Conectar minha conta Mercado Pago”',
+      'Autorize no Mercado Pago e pronto: no seu link o cliente passa a escolher Pix, cartão ou pagar no local',
       'Na Agenda e na Loja você vê quem pagou online e quem paga no local, com o total de cada um. Precisa devolver? Toque em “Estornar”',
     ],
     ctaLabel: 'Conectar agora',
@@ -216,7 +216,7 @@ const ANNOUNCEMENTS: Announcement[] = [
       'No fim do agendamento o cliente vê o “Leve junto no dia” e separa uma pomada, um óleo… pra pagar aí junto com o corte. Básico oferece 1 produto, Pro até 3. No Premium abre a loja completa no seu site.',
     steps: [
       'Cadastre o produto em “Loja”, com foto, preço e estoque',
-      'Em Configurações › Vendas no site, ligue o “Leve junto” e marque os produtos',
+      'Em Configurações › Vendas no link, ligue o “Leve junto” e marque os produtos',
       'Quando o cliente separar, chega notificação. Ele retirou? Toque em “Retirou”',
     ],
     ctaLabel: 'Abrir Configurações',
@@ -255,7 +255,7 @@ const ANNOUNCEMENTS: Announcement[] = [
     badge: 'Novidade no ar',
     title: 'Plim! BarberPro virou app e avisa cada agendamento',
     description:
-      'Cliente marcou pelo site: com o painel aberto toca som de moeda; com ele fechado chega notificação no celular, igual app de venda.',
+      'Cliente marcou pelo link: com o painel aberto toca som de moeda; com ele fechado chega notificação no celular, igual app de venda.',
     steps: [
       'Abra o menu e toque em “Instalar app no celular” (no iPhone: Compartilhar → Adicionar à Tela de Início)',
       'Toque no sino e permita as notificações — ele toca o som de teste',
@@ -269,10 +269,10 @@ const ANNOUNCEMENTS: Announcement[] = [
     badge: 'Novidade no ar',
     title: 'Agenda ao vivo em todos os celulares',
     description:
-      'Quando o cliente marca pelo site da barbearia, o horário aparece na hora no painel de toda a equipe — sem recarregar a página.',
+      'Quando o cliente marca pelo link da barbearia, o horário aparece na hora no painel de toda a equipe — sem recarregar a página.',
     steps: [
       'Deixe a Agenda aberta no celular',
-      'Quando entrar um agendamento pelo site, aparece o aviso “Novo agendamento”',
+      'Quando entrar um agendamento pelo link, aparece o aviso “Novo agendamento”',
       'O “lembrado” dos Lembretes e o “contatado” da Reativação agora valem pra equipe toda',
     ],
     ctaLabel: 'Abrir a Agenda',

@@ -1,6 +1,6 @@
 // "Novo cliente fixo": cadastra direto, sem precisar de um horário na Agenda.
 // Escolhe cliente, barbeiro, serviço, o primeiro dia, a hora (só as livres
-// daquele dia), de quanto em quanto tempo e quantas vezes. Mostra as datas antes.
+// daquele dia), toda semana até "Parar". Mostra as primeiras datas antes.
 import { useEffect, useMemo, useState } from 'react'
 import { Loader2, Repeat } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'

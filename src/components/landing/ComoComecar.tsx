@@ -24,7 +24,7 @@ const PASSOS: Passo[] = [
   {
     titulo: 'Entre e ligue o sino',
     texto:
-      'Abra o app, faça o login e ligue o sininho. Cada horário marcado pelo site vira aviso no celular. O aviso é dos planos Pro e Premium, e no iPhone precisa do iOS 16.4 ou mais novo.',
+      'Abra o app, faça o login e ligue o sininho. Cada horário marcado pelo link vira aviso no celular. O aviso é dos planos Pro e Premium, e no iPhone precisa do iOS 16.4 ou mais novo.',
   },
   {
     titulo: 'Monte a casa',

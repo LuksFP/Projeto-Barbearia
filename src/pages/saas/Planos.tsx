@@ -18,7 +18,7 @@ const fadeUp = {
 
 // Features exclusivas do Premium — destacadas visualmente
 const PREMIUM_FEATURES = [
-  'Loja completa no site: sacola, reserva sem horário e produtos sem limite no agendamento',
+  'Loja completa no link: sacola, reserva sem horário e produtos sem limite no agendamento',
 ]
 
 const Planos = () => {

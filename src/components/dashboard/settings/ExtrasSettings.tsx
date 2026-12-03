@@ -53,7 +53,7 @@ const ExtrasSettings = ({ canEdit }: { canEdit: boolean }) => {
     <div className="space-y-5">
       <div className="space-y-3">
         <Switch disabled={!canEdit} on={draft.selfCancelHours !== null} onChange={v => set('selfCancelHours', v ? 2 : null)}
-          label="Cliente cancela e remarca pelo link" hint="Sem isso, ele precisa chamar vocês. Horário fixo ou pago pelo site sempre fica no WhatsApp." />
+          label="Cliente cancela e remarca pelo link" hint="Sem isso, ele precisa chamar vocês. Horário fixo ou pago pelo link sempre fica no WhatsApp." />
         {draft.selfCancelHours !== null && (
           <label className="block text-white/60 text-xs font-body">Pode mexer até
             <select disabled={!canEdit} value={draft.selfCancelHours} onChange={e => set('selfCancelHours', Number(e.target.value))} className={field}>
@@ -66,7 +66,7 @@ const ExtrasSettings = ({ canEdit }: { canEdit: boolean }) => {
 
       <p className="pt-4 border-t border-white/5 text-white/65 text-xs font-body uppercase tracking-[0.18em]">Pra o cliente voltar · ligue o que quiser usar</p>
       <Switch disabled={!canEdit} on={draft.reviewsEnabled} onChange={v => set('reviewsEnabled', v)}
-        label="Avaliação pelo cliente" hint="Depois do atendimento ele dá nota pelo link do horário, e ela aparece no site." />
+        label="Avaliação pelo cliente" hint="Depois do atendimento ele dá nota pelo link do horário, e ela aparece no link." />
       <div className="space-y-3">
         <Switch disabled={!canEdit} on={draft.loyaltyEnabled} onChange={v => set('loyaltyEnabled', v)}
           label="Cartão fidelidade" hint="Conta os atendimentos concluídos a partir do dia em que você ligar." />

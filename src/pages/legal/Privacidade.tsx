@@ -55,7 +55,7 @@ const sections: LegalSection[] = [
             pagamento.
           </li>
         </ul>
-        <p><strong>De quem usa o site</strong></p>
+        <p><strong>De quem marca pelo link da barbearia</strong></p>
         <ul>
           <li>Endereço IP, usado só para frear abuso (como muitos agendamentos seguidos do mesmo lugar).</li>
           <li>
@@ -73,7 +73,7 @@ const sections: LegalSection[] = [
     title: 'Para que usamos',
     body: (
       <ul>
-        <li>Fazer o sistema funcionar: agenda, site de agendamento, lembretes, financeiro e loja.</li>
+        <li>Fazer o sistema funcionar: agenda, link de agendamento, lembretes, financeiro e loja.</li>
         <li>Cobrar a assinatura e avisar sobre teste grátis, pagamento e mudanças.</li>
         <li>Manter a segurança e impedir abuso.</li>
         <li>Responder quando você fala com a gente.</li>

@@ -57,7 +57,7 @@ const BemVindoTeste = () => {
           </h1>
           <p className="text-white/60 font-body text-base leading-relaxed max-w-md mb-8">
             {pushLiberado
-              ? 'Cliente marcou horário pelo seu site? O aviso chega no seu celular na hora, mesmo com o app fechado. Pra isso funcionar, o app precisa estar instalado.'
+              ? 'Cliente marcou horário pelo seu link? O aviso chega no seu celular na hora, mesmo com o app fechado. Pra isso funcionar, o app precisa estar instalado.'
               : 'O app deixa a agenda de ' + (account?.barbershopName ?? 'sua barbearia') + ' a um toque na tela do celular. O aviso de novo horário no celular é dos planos Pro e Premium; no Básico, o aviso aparece dentro do painel.'}
           </p>
 
@@ -109,7 +109,7 @@ const BemVindoTeste = () => {
             {[
               'Instalar o app e ligar o sininho de avisos.',
               'Cadastrar a equipe e os serviços com preço e duração.',
-              'Mandar o link do seu site pros clientes marcarem.',
+              'Mandar o seu link pros clientes marcarem.',
               'Ver o primeiro horário cair na agenda.',
             ].map((t, i) => (
               <li key={t} className="flex gap-4 items-baseline">
@@ -136,7 +136,7 @@ const BemVindoAssinante = () => {
     'Configure o perfil da sua barbearia',
     'Adicione sua equipe de barbeiros',
     'Personalize seus serviços e preços',
-    'Compartilhe o link do seu site público',
+    'Compartilhe o seu link com os clientes',
   ]
 
   return (

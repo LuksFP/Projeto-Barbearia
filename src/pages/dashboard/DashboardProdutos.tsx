@@ -120,7 +120,7 @@ const DashboardProdutos = () => {
           <h1 className="font-heading text-3xl tracking-wide text-white">LOJA</h1>
           <p className="text-white/65 text-sm font-body mt-1">
             {fullStore
-              ? 'O cliente reserva pelo site da barbearia, sozinho ou junto com o horário, e paga aqui. O estoque desce na hora.'
+              ? 'O cliente reserva pelo link da barbearia, sozinho ou junto com o horário, e paga aqui. O estoque desce na hora.'
               : `Cadastre quantos produtos quiser. No ${planName}, ${limit === 1 ? '1 deles aparece' : `até ${limit} deles aparecem`} no fim do agendamento, no “Leve junto no dia”, e o cliente paga aqui junto com o corte.`}
           </p>
         </div>
@@ -134,7 +134,7 @@ const DashboardProdutos = () => {
       {!fullStore && (
         <ProUpsell
           icon={false}
-          linkLabel="Loja completa no Premium: página da loja no site, sacola e reserva sem horário"
+          linkLabel="Loja completa no Premium: página da loja no link, sacola e reserva sem horário"
           message={<Link to="/dashboard/configuracoes#vendas" className="text-amber-300 hover:text-amber-200 underline underline-offset-2">Escolher o que aparece no agendamento</Link>}
         />
       )}
@@ -197,7 +197,7 @@ const DashboardProdutos = () => {
             {!isAdmin
               ? 'O dono da barbearia cadastra os produtos; os pedidos aparecem aqui.'
               : fullStore
-                ? 'Cadastre pomada, óleo, shampoo… com preço e estoque. Eles aparecem na loja do site e no agendamento.'
+                ? 'Cadastre pomada, óleo, shampoo… com preço e estoque. Eles aparecem na loja do link e no agendamento.'
                 : 'Cadastre pomada, óleo, shampoo… com preço e estoque. Depois escolha o que aparece no fim do agendamento.'}
           </p>
           {isAdmin && (
@@ -250,7 +250,7 @@ const DashboardProdutos = () => {
         {orders.length === 0 ? (
           <p className="text-white/70 text-sm font-body py-4">
             {fullStore
-              ? 'Nenhum pedido ainda. Os produtos marcados “mostrar no site” aparecem na loja do site e no agendamento.'
+              ? 'Nenhum pedido ainda. Os produtos marcados “mostrar no link” aparecem na loja do link e no agendamento.'
               : 'Nenhum pedido ainda. Quando um cliente separar o produto ao agendar, o pedido aparece aqui.'}
           </p>
         ) : (
