@@ -40,6 +40,12 @@ const MpSubscription = ({ plan, returned = false }: Props) => {
   const waiting = account.hasMpSubscription && !!account.mpPendingPlan && !account.mpPaidAt && status !== 'active'
   const chosen = SAAS_PLANS.find(p => p.id === plan) ?? SAAS_PLANS[1]
   const startsLater = status === 'cancelling' && account.cancelAt ? account.cancelAt : null
+  // No teste grátis a primeira cobrança fica pro fim dele (o servidor manda essa
+  // data pro Mercado Pago quando falta pelo menos 1 hora).
+  const trialStarts = status === 'trial' && account.trialEndsAt
+    && Date.parse(account.trialEndsAt) - Date.now() >= 3_600_000 ? account.trialEndsAt : null
+  const authorizedInTrial = status === 'trial' && account.hasMpSubscription
+    && !!account.mpAuthorizedAt && !!account.mpPendingPlan && !account.mpPaidAt
   const scheduled = status === 'active' && account.mpPendingPlan ? account.mpPendingPlan : null
 
   const run = async (key: string, task: () => Promise<void>) => {
@@ -72,9 +78,11 @@ const MpSubscription = ({ plan, returned = false }: Props) => {
 
   return (
     <div className="space-y-3 text-left">
-      {waiting && (
+      {waiting && !authorizedInTrial && (
         <p role="status" className="p-3 rounded-xl bg-amber-500/[0.06] border border-amber-500/20 text-amber-200 text-sm font-body">
-          {returned
+          {returned && trialStarts
+            ? `Recebemos sua assinatura. Quando o Mercado Pago confirmar, a primeira cobrança fica marcada para ${day(trialStarts)}, quando acaba o teste grátis.`
+            : returned
             ? 'Estamos processando sua assinatura. Pode levar cerca de 1 hora.'
             : 'Há uma assinatura aguardando pagamento. Se você já pagou, pode levar cerca de 1 hora. Se não terminou, assine de novo.'}
         </p>
@@ -110,6 +118,19 @@ const MpSubscription = ({ plan, returned = false }: Props) => {
           </button>
           <p className="text-white/70 text-xs font-body text-center">Trocar cartão abre a página do Mercado Pago.</p>
         </>
+      ) : authorizedInTrial ? (
+        <div className="p-4 rounded-xl bg-emerald-500/[0.07] border border-emerald-500/20 space-y-2">
+          <p role="status" className="text-emerald-200 text-sm font-body">
+            Assinatura do {PLAN_NAME[account.mpPendingPlan!]} feita.
+            {account.trialEndsAt
+              ? ` Seu teste grátis segue até ${day(account.trialEndsAt)} e a primeira cobrança é nesse dia. Até lá nada é cobrado.`
+              : ' A primeira cobrança vem quando o teste grátis acabar.'}
+          </p>
+          <button type="button" className="text-white/70 text-xs font-body underline underline-offset-4 disabled:opacity-50"
+            disabled={busy !== null} onClick={() => manage('cancel', {})}>
+            {busy === 'cancel' ? 'Cancelando…' : 'Desistir da assinatura'}
+          </button>
+        </div>
       ) : (
         <form className="space-y-3" onSubmit={e => { e.preventDefault(); void subscribe() }}>
           <label className="block space-y-1.5">
@@ -128,6 +149,8 @@ const MpSubscription = ({ plan, returned = false }: Props) => {
           <p className="text-white/70 text-xs font-body text-center">
             {startsLater
               ? `A primeira cobrança fica para ${day(startsLater)}, quando termina o período que você já pagou.`
+              : trialStarts
+              ? `A primeira cobrança fica para ${day(trialStarts)}, quando acaba o teste grátis. Até lá nada é cobrado.`
               : 'A cobrança é feita na hora. O plano libera quando o Mercado Pago confirmar.'}
           </p>
           {waiting && (

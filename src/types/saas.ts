@@ -26,6 +26,8 @@ export interface SaasAccount {
   /** Plano que espera uma cobrança aprovada no Mercado Pago. */
   mpPendingPlan: SaasPlan | null
   mpPaidAt: string | null
+  /** Autorizou a assinatura no Mercado Pago e espera a 1ª cobrança (no teste, ela vem no fim). */
+  mpAuthorizedAt: string | null
   mpPayerEmail: string | null
   createdAt: string
 }

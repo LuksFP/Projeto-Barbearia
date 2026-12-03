@@ -265,9 +265,11 @@ const DashboardAssinatura = () => {
           <div className="flex items-center gap-3 p-3 rounded-xl bg-amber-500/[0.06] border border-amber-500/20">
             <Clock className="w-4 h-4 text-amber-400 shrink-0" />
             <p className="text-amber-300/90 text-sm font-body">
-              {daysLeft === 0
-                ? 'Seu período de trial encerra hoje. Assine para não perder o acesso.'
-                : `Seu trial encerra em ${daysLeft} ${daysLeft === 1 ? 'dia' : 'dias'}.`}
+              {account.mpAuthorizedAt && account.mpPendingPlan
+                ? `Assinatura feita. Seu teste grátis vai até ${formatDate(account.trialEndsAt)} e a primeira cobrança é nesse dia.`
+                : daysLeft === 0
+                  ? 'Seu teste grátis acaba hoje. Assine para não perder o acesso.'
+                  : `Seu teste grátis acaba em ${daysLeft} ${daysLeft === 1 ? 'dia' : 'dias'}. Se assinar agora, a primeira cobrança só vem quando ele acabar.`}
             </p>
           </div>
         )}

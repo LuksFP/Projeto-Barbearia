@@ -20,6 +20,10 @@ export interface Account {
   cancelAt: string | null
   pastDueSince: string | null
   stripeSubscriptionId: string | null
+  /** Fim do teste grátis. Quem assina no teste só paga quando ele acaba. */
+  trialEndsAt: string | null
+  /** Quando o dono autorizou no Mercado Pago a assinatura atual (antes da 1ª cobrança). */
+  authorizedAt: string | null
 }
 
 const COLUMNS: Record<keyof Account, string> = {
@@ -31,6 +35,8 @@ const COLUMNS: Record<keyof Account, string> = {
   cancelAt: 'cancel_at',
   pastDueSince: 'past_due_since',
   stripeSubscriptionId: 'stripe_subscription_id',
+  trialEndsAt: 'trial_ends_at',
+  authorizedAt: 'mp_authorized_at',
 }
 
 export function toAccount(row: Record<string, unknown>): Account {
@@ -65,7 +71,7 @@ function addMonth(iso: string): Date {
 }
 
 export function cancelPatch(a: Account, nextPaymentDate: string | null, now: Date): Partial<Account> {
-  if (neverPaid(a)) return { pendingPlan: null, preapprovalId: null }
+  if (neverPaid(a)) return { pendingPlan: null, preapprovalId: null, authorizedAt: null }
   const closed: Partial<Account> = { status: 'cancelled', cancelAt: null, pendingPlan: null }
   if (a.status !== 'active') return closed
 
@@ -115,11 +121,23 @@ export function decide(a: Account, e: MpEvent, now: Date): Decision {
     return ignore(e.kind === 'charge' && e.result === 'approved' ? 'cobrança de assinatura antiga' : 'assinatura antiga')
   }
   if (e.kind === 'charge') return decideCharge(a, e)
+  // Autorizou no Mercado Pago. Quem está no teste só é cobrado quando ele acaba;
+  // guardar a data deixa o acesso seguir até essa primeira cobrança chegar.
+  if (e.status === 'authorized') {
+    if (a.authorizedAt || !neverPaid(a)) return ignore('assinatura authorized')
+    return { action: 'update', patch: { authorizedAt: now.toISOString() } }
+  }
   if (e.status !== 'cancelled') return ignore(`assinatura ${e.status}`)
 
   if (neverPaid(a)) return { action: 'update', patch: cancelPatch(a, null, now) }
   if (a.status !== 'active' && a.status !== 'past_due') return ignore('cancelamento já registrado')
   return { action: 'update', patch: cancelPatch(a, e.nextPaymentDate, now), email: 'cancellation' }
+}
+
+/** Fim do teste, se ainda falta pelo menos 1 hora (o Mercado Pago pede data no futuro). */
+export function trialStart(a: Account, now: Date): string | null {
+  if (a.status !== 'trial' || !a.trialEndsAt) return null
+  return Date.parse(a.trialEndsAt) - now.getTime() >= 3_600_000 ? a.trialEndsAt : null
 }
 
 const ALIVE_STRIPE: ReadonlyArray<Status | null> = ['active', 'past_due', 'cancelling']
@@ -134,10 +152,17 @@ export function canSubscribe(a: Account, remoteStatus: string | null, now: Date 
     return { ok: false, reason: 'Você já tem uma assinatura. Troque de plano pela página Assinatura.' }
   }
   const finishedByOwner = a.status === 'cancelling' && !a.pendingPlan
+  const trialLeft = trialStart(a, now)
   if (remoteStatus === 'authorized' && !finishedByOwner) {
-    return { ok: false, reason: 'Seu pagamento está em processamento. Pode levar cerca de 1 hora.' }
+    return {
+      ok: false,
+      reason: trialLeft
+        ? 'Sua assinatura já está feita. A primeira cobrança vem quando o teste grátis acabar.'
+        : 'Seu pagamento está em processamento. Pode levar cerca de 1 hora.',
+    }
   }
-  const startDate = a.status === 'cancelling' && a.cancelAt && Date.parse(a.cancelAt) > now.getTime() ? a.cancelAt : null
+  const afterAccess = a.status === 'cancelling' && a.cancelAt && Date.parse(a.cancelAt) > now.getTime() ? a.cancelAt : null
+  const startDate = afterAccess ?? trialLeft
   return { ok: true, cancelPrevious: remoteStatus === 'pending' || remoteStatus === 'paused', startDate }
 }
 

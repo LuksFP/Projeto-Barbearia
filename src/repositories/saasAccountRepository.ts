@@ -135,6 +135,7 @@ function mapAccount(row: SaasAccountRow, email: string): SaasAccount {
     hasMpSubscription: !!row.mp_preapproval_id,
     mpPendingPlan: (row.mp_pending_plan ?? null) as SaasAccount['mpPendingPlan'],
     mpPaidAt: row.mp_paid_at ?? null,
+    mpAuthorizedAt: row.mp_authorized_at ?? null,
     mpPayerEmail: row.mp_payer_email ?? null,
     createdAt: row.created_at,
   }

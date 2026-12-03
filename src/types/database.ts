@@ -1306,6 +1306,7 @@ export type Database = {
           id: string
           last_login_at: string | null
           mp_paid_at: string | null
+          mp_authorized_at: string | null
           mp_payer_email: string | null
           mp_pending_plan: string | null
           mp_preapproval_id: string | null
@@ -1323,6 +1324,7 @@ export type Database = {
         }
         Insert: {
           mp_paid_at?: string | null
+          mp_authorized_at?: string | null
           mp_payer_email?: string | null
           mp_pending_plan?: string | null
           mp_preapproval_id?: string | null
@@ -1347,6 +1349,7 @@ export type Database = {
         }
         Update: {
           mp_paid_at?: string | null
+          mp_authorized_at?: string | null
           mp_payer_email?: string | null
           mp_pending_plan?: string | null
           mp_preapproval_id?: string | null

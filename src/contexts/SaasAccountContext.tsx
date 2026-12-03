@@ -46,6 +46,7 @@ function mapRowToAccount(row: NonNullable<Awaited<ReturnType<typeof saasAccountR
     hasMpSubscription: !!row.mp_preapproval_id,
     mpPendingPlan: (row.mp_pending_plan ?? null) as SaasAccount['mpPendingPlan'],
     mpPaidAt: row.mp_paid_at ?? null,
+    mpAuthorizedAt: row.mp_authorized_at ?? null,
     mpPayerEmail: row.mp_payer_email ?? null,
     createdAt: row.created_at,
   }
@@ -143,6 +144,11 @@ export const SaasAccountProvider = ({ children }: { children: ReactNode }) => {
     || (account?.planStatus === 'trial'
         && !!account?.trialEndsAt
         && new Date(account.trialEndsAt) > new Date())
+    // Assinou no teste: a 1ª cobrança vem no fim dele. Até 3 dias esperando o
+    // Mercado Pago confirmar, igual à rotina expire-trials do banco.
+    || (account?.planStatus === 'trial'
+        && !!account?.mpAuthorizedAt && !!account?.mpPendingPlan && !!account?.trialEndsAt
+        && new Date(account.trialEndsAt).getTime() + 3 * 86_400_000 > Date.now())
     || (account?.planStatus === 'cancelling'
         && !!account?.cancelAt
         && new Date(account.cancelAt) > new Date())

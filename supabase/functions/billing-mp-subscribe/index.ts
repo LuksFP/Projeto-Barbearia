@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
     let saved = false
     try {
       saved = await updateIfSame(admin, row.id, account.preapprovalId, {
-        ...toRow({ preapprovalId: created.id, pendingPlan: plan, paidAt: null }),
+        ...toRow({ preapprovalId: created.id, pendingPlan: plan, paidAt: null, authorizedAt: null }),
         mp_payer_email: payerEmail,
       })
     } catch (e: unknown) {

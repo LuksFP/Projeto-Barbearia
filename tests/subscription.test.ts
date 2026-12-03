@@ -10,6 +10,7 @@ const now = new Date('2026-12-10T12:00:00Z')
 const active: Account = {
   plan: 'pro', status: 'active', preapprovalId: 'A', pendingPlan: null,
   paidAt: '2026-12-01T00:00:00Z', cancelAt: null, pastDueSince: null, stripeSubscriptionId: null,
+  trialEndsAt: null, authorizedAt: null,
 }
 const trial: Account = { ...active, plan: null, status: 'trial', preapprovalId: null, paidAt: null }
 const attempt: Account = { ...trial, preapprovalId: 'A', pendingPlan: 'pro' }
@@ -78,11 +79,11 @@ test('outros avisos de assinatura antiga são ignorados', () => {
   ignored(active, pre('cancelled', { preapprovalId: 'VELHA' }))
   assert.deepEqual(decide(active, charge({ preapprovalId: 'VELHA' }), now), { action: 'ignore', reason: 'cobrança de assinatura antiga' })
 })
-test('autorizada, pendente e pausada da atual não mudam nada', () => {
-  for (const s of ['authorized', 'pending', 'paused'] as const) ignored(attempt, pre(s))
+test('pendente e pausada da atual não mudam nada', () => {
+  for (const s of ['pending', 'paused'] as const) ignored(attempt, pre(s))
 })
 test('tentativa nunca paga cancelada só solta o vínculo', () =>
-  assert.deepEqual(updated(attempt, pre('cancelled')).patch, { pendingPlan: null, preapprovalId: null }))
+  assert.deepEqual(updated(attempt, pre('cancelled')).patch, { pendingPlan: null, preapprovalId: null, authorizedAt: null }))
 test('MP cancela conta atrasada', () => {
   const d = updated({ ...active, status: 'past_due' }, pre('cancelled'))
   assert.deepEqual(d.patch, { status: 'cancelled', cancelAt: null, pendingPlan: null })
@@ -104,7 +105,7 @@ test('cancelPatch com período já vencido encerra', () =>
   assert.deepEqual(cancelPatch({ ...active, paidAt: '2026-10-01T00:00:00Z' }, '2026-11-01T00:00:00Z', now), { status: 'cancelled', cancelAt: null, pendingPlan: null }))
 test('cancelPatch de reassinatura pendente mantém o fim do acesso', () =>
   assert.deepEqual(cancelPatch({ ...active, status: 'cancelling', cancelAt: '2027-01-05T00:00:00Z', preapprovalId: 'B', pendingPlan: 'pro', paidAt: null }, null, now),
-    { pendingPlan: null, preapprovalId: null }))
+    { pendingPlan: null, preapprovalId: null, authorizedAt: null }))
 
 test('teste grátis pode assinar', () =>
   assert.deepEqual(canSubscribe(trial, null), { ok: true, cancelPrevious: false, startDate: null }))
@@ -168,3 +169,33 @@ test('linha do banco vira conta e o patch volta só com o que mudou', () => {
   assert.deepEqual(toRow({ preapprovalId: 'A' }), { mp_preapproval_id: 'A' })
   assert.deepEqual(toRow({ status: 'cancelled', cancelAt: null }), { plan_status: 'cancelled', cancel_at: null })
 })
+
+// Teste grátis: quem assina no meio do teste só paga quando ele acaba.
+const inTrial: Account = { ...trial, trialEndsAt: '2026-12-14T12:00:00Z' }
+test('assinar no teste agenda a primeira cobrança pro fim do teste', () =>
+  assert.deepEqual(canSubscribe(inTrial, null, now), { ok: true, cancelPrevious: false, startDate: '2026-12-14T12:00:00Z' }))
+test('teste acabando em menos de 1 hora cobra na hora', () =>
+  assert.deepEqual(canSubscribe({ ...inTrial, trialEndsAt: '2026-12-10T12:30:00Z' }, null, now), { ok: true, cancelPrevious: false, startDate: null }))
+test('teste já vencido cobra na hora', () =>
+  assert.equal(canSubscribe({ ...inTrial, trialEndsAt: '2026-12-09T00:00:00Z' }, null, now).ok && canSubscribe({ ...inTrial, trialEndsAt: '2026-12-09T00:00:00Z' }, null, now).startDate, null))
+test('autorizada no teste não deixa assinar de novo e explica', () => {
+  const r = canSubscribe({ ...inTrial, preapprovalId: 'A', pendingPlan: 'pro' }, 'authorized', now)
+  assert.equal(r.ok, false)
+  assert.match((r as { reason: string }).reason, /teste grátis acabar/)
+})
+test('autorização da primeira assinatura guarda a data', () =>
+  assert.deepEqual(updated({ ...attempt, trialEndsAt: inTrial.trialEndsAt }, pre('authorized')).patch, { authorizedAt: now.toISOString() }))
+test('autorização repetida ou de quem já pagou não muda nada', () => {
+  ignored({ ...attempt, authorizedAt: '2026-12-09T00:00:00Z' }, pre('authorized'))
+  ignored(active, pre('authorized'))
+})
+test('cobrança aprovada no fim do teste libera o plano', () => {
+  const d = updated({ ...attempt, trialEndsAt: inTrial.trialEndsAt, authorizedAt: '2026-12-09T00:00:00Z' }, charge({ date: '2026-12-14T13:00:00Z' }))
+  assert.equal(d.patch.status, 'active'); assert.equal(d.patch.plan, 'pro'); assert.equal(d.email, 'welcome')
+})
+test('cobrança aprovada depois do teste já vencido (conta cancelada pela rotina) libera', () => {
+  const d = updated({ ...attempt, status: 'cancelled', authorizedAt: '2026-12-09T00:00:00Z' }, charge({ date: '2026-12-16T00:00:00Z' }))
+  assert.equal(d.patch.status, 'active')
+})
+test('desistir antes da primeira cobrança apaga a autorização', () =>
+  assert.deepEqual(cancelPatch({ ...attempt, authorizedAt: '2026-12-09T00:00:00Z' }, null, now), { pendingPlan: null, preapprovalId: null, authorizedAt: null }))

@@ -44,6 +44,7 @@ Deno.serve(async (req) => {
     .select('id, user_id, owner_name, trial_ends_at')
     .eq('plan_status', 'trial')
     .is('trial_reminder_sent_at', null)
+    .is('mp_authorized_at', null)  // já assinou: a cobrança vem no fim do teste
     .not('trial_ends_at', 'is', null)
     .gt('trial_ends_at', nowIso)   // ainda não venceu
     .lte('trial_ends_at', cutoff)  // vence dentro da janela

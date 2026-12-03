@@ -242,6 +242,8 @@ const DashboardLayout = () => {
   // `urgent` deixa o banner vermelho na reta final (< 6h).
   const trial = (() => {
     if (account?.planStatus !== 'trial' || !account.trialEndsAt) return null
+    // Já assinou no teste: a cobrança está marcada pro fim dele, nada pra cobrar aqui.
+    if (account.mpAuthorizedAt && account.mpPendingPlan) return null
     const diffMs = new Date(account.trialEndsAt).getTime() - Date.now()
     if (diffMs <= 0) return null
     const hours = diffMs / (1000 * 60 * 60)
