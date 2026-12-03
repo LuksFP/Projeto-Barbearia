@@ -554,7 +554,7 @@ const DashboardEquipe = () => {
                     />
                   </div>
                   <p className="mt-1.5 text-white/70 text-[11px] font-body">
-                    Só você (admin) define. Fora desse horário o barbeiro não recebe agendamento, nem no site nem na agenda.
+                    Só você (admin) define. Fora desse horário o barbeiro não recebe agendamento, nem no link nem na agenda.
                     {(editForm.workStart || editForm.workEnd) && (
                       <button
                         type="button"

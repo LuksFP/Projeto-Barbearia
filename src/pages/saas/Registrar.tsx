@@ -163,7 +163,7 @@ const Registrar = () => {
             <div className="border-l-2 border-amber-500 pl-4 mb-8">
               <p className="text-white text-sm font-semibold font-body mb-1">Depois de criar a conta, baixe o app</p>
               <p className="text-white/50 text-sm font-body leading-relaxed">
-                É pelo app no celular que chega o aviso de cada horário marcado pelo seu site. A gente mostra como
+                É pelo app no celular que chega o aviso de cada horário marcado pelo seu link. A gente mostra como
                 instalar assim que a conta estiver pronta, leva dois toques.
               </p>
               <Link

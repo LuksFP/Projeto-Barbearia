@@ -152,7 +152,7 @@ const DashboardPersonalizar = () => {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-white/70 text-sm font-body mb-1">Site público</p>
+          <p className="text-white/70 text-sm font-body mb-1">Link público</p>
           <h1 className="font-heading text-3xl tracking-wide text-white">PERSONALIZAR</h1>
         </div>
         <div className="flex items-center gap-3 flex-wrap">
@@ -164,7 +164,7 @@ const DashboardPersonalizar = () => {
             className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#2a2a2a] text-white/65 hover:text-white hover:border-[#333] text-xs font-body transition-all"
           >
             <ExternalLink className="w-3.5 h-3.5" />
-            Ver site
+            Abrir link
           </a>
           <div className="flex flex-col items-end gap-1">
             <button
@@ -205,7 +205,7 @@ const DashboardPersonalizar = () => {
           <span className="flex items-center gap-1.5"><Phone className="w-3.5 h-3.5" />Contato</span>
         </Tab>
         <Tab active={section === 'site'} onClick={() => setSection('site')}>
-          <span className="flex items-center gap-1.5"><Globe className="w-3.5 h-3.5" />Site</span>
+          <span className="flex items-center gap-1.5"><Globe className="w-3.5 h-3.5" />Link</span>
         </Tab>
       </div>
 
@@ -398,7 +398,7 @@ const DashboardPersonalizar = () => {
             transition={{ duration: 0.2 }}
             className="p-6 rounded-xl bg-[#141414] border border-[#252525] space-y-5"
           >
-            <h2 className="text-white font-semibold font-body">Textos do site</h2>
+            <h2 className="text-white font-semibold font-body">Textos do link</h2>
             <Field label="Nome da barbearia" name="name" value={draft.name} onChange={handleField} placeholder="Barbearia Corvo" />
             <Field label="Tagline" name="tagline" value={draft.tagline} onChange={handleField} placeholder="Precisão que fala por si." hint="frase curta do hero" />
             <Field label="Descrição" name="description" value={draft.description} onChange={handleField} placeholder="Conte a história da sua barbearia..." multiline hint="exibida abaixo da tagline" />
@@ -437,7 +437,7 @@ const DashboardPersonalizar = () => {
           >
             <div className="p-6 rounded-xl bg-[#141414] border border-[#252525] space-y-4">
               <div>
-                <h2 className="text-white font-semibold font-body mb-1">Endereço do seu site</h2>
+                <h2 className="text-white font-semibold font-body mb-1">Endereço do seu link</h2>
                 <p className="text-white/65 text-xs font-body">
                   É aqui que seus clientes veem os serviços e marcam horário. Mande no WhatsApp ou coloque na bio do Instagram.
                 </p>

@@ -29,7 +29,7 @@ const PASSOS: Passo[] = [
   {
     titulo: 'Monte a casa',
     texto:
-      'Cadastre barbeiros e serviços. O admin define o expediente de cada barbeiro, por exemplo quem só começa às 10h. Depois é mandar o link do seu site pros clientes.',
+      'Cadastre barbeiros e serviços. O admin define o expediente de cada barbeiro, por exemplo quem só começa às 10h. Depois é mandar o seu link pros clientes.',
   },
 ]
 

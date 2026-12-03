@@ -115,11 +115,11 @@ const Planos = () => {
                 </div>
                 <div>
                   <p className="text-white font-semibold font-body">Básico</p>
-                  <p className="text-white/35 text-xs font-body">Agenda + site de agendamento</p>
+                  <p className="text-white/35 text-xs font-body">Agenda + link de agendamento</p>
                 </div>
               </div>
               <p className="text-white/45 text-sm font-body leading-relaxed">
-                Agenda da equipe e site da barbearia onde o cliente marca horário 24h. Até 2 barbeiros e 1 produto oferecido no agendamento.
+                Agenda da equipe e link da barbearia onde o cliente marca horário 24h. Até 2 pessoas na equipe e 1 produto oferecido no agendamento.
               </p>
             </div>
 
@@ -151,11 +151,11 @@ const Planos = () => {
                 </div>
                 <div>
                   <p className="text-white font-semibold font-body">Premium</p>
-                  <p className="text-amber-400 text-xs font-body font-semibold tracking-wide">Loja completa no site</p>
+                  <p className="text-amber-400 text-xs font-body font-semibold tracking-wide">Loja completa no link</p>
                 </div>
               </div>
               <p className="text-white/45 text-sm font-body leading-relaxed">
-                Tudo do Pro + loja no site, com sacola e reserva sem horário. E a gente configura a barbearia junto com você.
+                Tudo do Pro + loja no link, com sacola e reserva sem horário. E a gente configura a barbearia junto com você.
               </p>
             </div>
           </div>
@@ -263,9 +263,9 @@ const Planos = () => {
         >
           <div>
             <p className="text-white/60 text-sm font-body leading-relaxed">
-              <span className="text-white font-semibold">Básico</span> tem agenda, site com agendamento online e 1 produto no agendamento.{' '}
+              <span className="text-white font-semibold">Básico</span> tem agenda, link com agendamento online e 1 produto no agendamento.{' '}
               <span className="text-white font-semibold">Pro</span> libera equipe sem limite e até 3 produtos no agendamento.{' '}
-              <span className="text-white font-semibold">Premium</span> abre a loja completa no site. Cadastrar produto é livre em todos os planos.
+              <span className="text-white font-semibold">Premium</span> abre a loja completa no link. Cadastrar produto é livre em todos os planos.
             </p>
           </div>
           <p className="text-white/25 text-xs font-body shrink-0">Cancele quando quiser. Sem multa.</p>

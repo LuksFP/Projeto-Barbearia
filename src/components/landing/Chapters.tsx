@@ -64,7 +64,7 @@ const Chapters = () => (
             Duas cadeiras, dois celulares, <em>uma agenda só.</em>
           </h2>
           <p className="lp-corpo">
-            A agenda atualiza na hora em todos os aparelhos da equipe. Entrou horário pelo site, aparece o aviso de novo
+            A agenda atualiza na hora em todos os aparelhos da equipe. Entrou horário pelo link, aparece o aviso de novo
             agendamento, sem ninguém recarregar nada.
           </p>
           <Pontos

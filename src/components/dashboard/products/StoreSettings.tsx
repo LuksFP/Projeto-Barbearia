@@ -115,7 +115,7 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
                       <label htmlFor={`bump-${p.id}`} className="flex-1 min-w-0 text-sm font-body text-white/85 truncate">
                         {p.name}
                         <span className="text-white/65"> · R$ {p.price.toFixed(2).replace('.', ',')}</span>
-                        {!p.visibleOnSite && <span className="text-white/65"> · fora do site</span>}
+                        {!p.visibleOnSite && <span className="text-white/65"> · fora do link</span>}
                         {p.stock === 0 && <span className="text-red-300/80"> · sem estoque</span>}
                       </label>
                     </li>
@@ -134,7 +134,7 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
       <div className="flex items-start gap-4 border-t border-white/5 pt-5">
         <div className="flex-1">
           <p className="flex items-center gap-2 text-white text-sm font-semibold font-body">
-            Loja no site
+            Loja no link
             {!premium && <Lock className="w-3.5 h-3.5 text-white/65" aria-hidden />}
           </p>
           {premium ? (

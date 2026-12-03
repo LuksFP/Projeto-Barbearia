@@ -858,7 +858,7 @@ const DashboardAgenda = () => {
         const sum = (l: BarbershopAppointment[]) => l.reduce((t, a) => t + (a.price ?? 0), 0)
         return (
           <div className="flex flex-wrap gap-x-6 gap-y-2 px-1 py-3 border-y border-white/5 text-sm font-body">
-            <p><span className="text-sky-300 font-semibold tabular-nums">{brl(sum(online))}</span> <span className="text-white/70">já pago pelo site · {online.length}</span></p>
+            <p><span className="text-sky-300 font-semibold tabular-nums">{brl(sum(online))}</span> <span className="text-white/70">já pago pelo link · {online.length}</span></p>
             <p><span className="text-white font-semibold tabular-nums">{brl(sum(toReceive))}</span> <span className="text-white/70">a receber no local · {toReceive.length}</span></p>
             {receivedLocal.length > 0 && (
               <p><span className="text-emerald-300 font-semibold tabular-nums">{brl(sum(receivedLocal))}</span> <span className="text-white/70">recebido no local · {receivedLocal.length}</span></p>

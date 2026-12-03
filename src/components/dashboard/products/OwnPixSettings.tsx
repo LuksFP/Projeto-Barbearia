@@ -77,7 +77,7 @@ const OwnPixSettings = ({ barbershopId, canEdit }: { barbershopId: string; canEd
         <p className="text-white/60 text-xs font-body mt-0.5 leading-relaxed">
           Pra receber Pix sem Mercado Pago e sem taxa: o cliente vê o QR Code com o valor e o dinheiro vai direto pro seu
           banco. O sistema não sabe quando cai, então confira no banco e toque em “O Pix caiu” no pedido. Não confie só no
-          comprovante. Se o Mercado Pago estiver conectado e ligado, o site usa o Mercado Pago.
+          comprovante. Se o Mercado Pago estiver conectado e ligado, o link usa o Mercado Pago.
         </p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">

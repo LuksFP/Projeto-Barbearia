@@ -82,7 +82,7 @@ export const SAAS_PLANS: SaasPlanConfig[] = [
       'Agenda completa, ao vivo em todos os celulares da equipe',
       'Link de agendamento online 24h pros seus clientes',
       'Cadastro de produtos sem limite, 1 oferecido no fim do agendamento',
-      'Até 2 barbeiros',
+      'Até 2 pessoas na equipe, contando você',
       'Ficha de cliente com histórico e observações',
       'Confirmação e lembrete prontos no WhatsApp',
       'Reativação de clientes sumidos',

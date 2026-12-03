@@ -225,7 +225,7 @@ const DashboardProdutos = () => {
                     <span className={`tabular-nums whitespace-nowrap ${st === 'esgotado' ? 'text-red-400' : st === 'acabando' ? 'text-amber-400' : 'text-white/65'}`}>
                       {st === 'esgotado' ? 'esgotado' : `${p.stock} em estoque`}
                     </span>
-                    <span className="text-white/70"> · {p.category}{!p.visibleOnSite && ' · fora do site'}</span>
+                    <span className="text-white/70"> · {p.category}{!p.visibleOnSite && ' · fora do link'}</span>
                   </p>
                 </div>
                 <p className="text-white text-sm font-body tabular-nums shrink-0">{brl(p.price)}</p>
@@ -243,7 +243,7 @@ const DashboardProdutos = () => {
       )}
 
       <section id="pedidos" className="scroll-mt-20">
-        <h2 className="text-white text-sm font-semibold font-body">Pedidos do site</h2>
+        <h2 className="text-white text-sm font-semibold font-body">Pedidos do link</h2>
         <p className="text-white/70 text-xs font-body mt-0.5 mb-3">
           Os deste mês e qualquer reserva que ainda não foi retirada. Agendamento cancelado cancela os produtos dele sozinho, menos os já pagos online.
         </p>

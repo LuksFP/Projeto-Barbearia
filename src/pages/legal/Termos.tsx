@@ -8,7 +8,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          O BarberPro é um sistema para barbearias: agenda, site de agendamento online, cadastro de clientes,
+          O BarberPro é um sistema para barbearias: agenda, link de agendamento online, cadastro de clientes,
           equipe, serviços, lembretes, financeiro e, dependendo do plano, clube de assinatura e loja de produtos.
           Ele é fornecido pela {LEGAL_COMPANY}.
         </p>
@@ -94,7 +94,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          O BarberPro não cobra nada do cliente da barbearia. O agendamento pelo site é uma reserva gratuita, e
+          O BarberPro não cobra nada do cliente da barbearia. O agendamento pelo link é uma reserva gratuita, e
           serviços e produtos reservados podem ser pagos direto na barbearia.
         </p>
         <p>

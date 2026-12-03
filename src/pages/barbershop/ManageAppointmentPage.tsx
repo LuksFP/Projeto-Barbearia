@@ -202,7 +202,7 @@ const ManageAppointmentPage = () => {
           </div>
           <textarea value={review} maxLength={500} rows={3} onChange={e => setReview(e.target.value)} placeholder="Quer contar algo? (opcional)" aria-label="Comentário"
             className="mt-3 w-full bg-[#161616] border border-[#252525] rounded-xl px-4 py-3 text-white text-base font-body" />
-          <p className="text-white/40 text-xs font-body mt-1">Aparece no site com seu primeiro nome e a inicial do sobrenome.</p>
+          <p className="text-white/40 text-xs font-body mt-1">Aparece na página da barbearia com seu primeiro nome e a inicial do sobrenome.</p>
           <button type="button" disabled={!rating || saving} onClick={() => void run(() => manageRepository.review(barbershop.id, token, rating, review), 'Avaliação enviada. Valeu!')}
             className="mt-3 w-full h-12 rounded-xl text-sm font-bold font-body disabled:opacity-40" style={{ backgroundColor: primary, color: '#0a0a0a' }}>Enviar avaliação</button>
         </div>

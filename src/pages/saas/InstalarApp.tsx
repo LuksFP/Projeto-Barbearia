@@ -94,7 +94,7 @@ const InstalarApp = () => {
           </h1>
           <p className="text-white/55 text-base font-body leading-relaxed mb-10">
             O painel da barbearia vira um ícone na tela do celular. Abre direto na agenda, e o
-            cliente que marcou pelo site aparece ali na hora.
+            cliente que marcou pelo link aparece ali na hora.
           </p>
 
           {jaInstalado ? (

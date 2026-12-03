@@ -93,7 +93,7 @@ const AppointmentExtras = ({ apt, shop, reviewUrl, onReminded, onReviewRequested
 
       {waOwn && (
         <a href={waOwn} target="_blank" rel="noopener noreferrer" className={`${btn} border-white/10 text-white/70 hover:text-amber-300`}>
-          <Star className="w-3 h-3" />Pedir nota no site
+          <Star className="w-3 h-3" />Pedir nota pelo link
         </a>
       )}
 

@@ -444,7 +444,7 @@ const DashboardOverview = () => {
         </div>
         <div className="flex-1 min-w-[12rem]">
           <p className="text-white/70 text-sm font-body break-words">
-            Seu site — <span className="text-white/70 font-mono text-xs break-all">{publicSiteLabel(barbershop?.slug ?? '')}</span>
+            Seu link — <span className="text-white/70 font-mono text-xs break-all">{publicSiteLabel(barbershop?.slug ?? '')}</span>
           </p>
         </div>
         {hasSite && (
@@ -464,7 +464,7 @@ const DashboardOverview = () => {
           className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#2a2a2a] text-white/65 hover:text-white hover:border-[#333] text-xs font-body transition-all shrink-0"
         >
           <ExternalLink className="w-3 h-3" />
-          Ver site
+          Abrir link
         </a>
         <Link to="/dashboard/personalizar?tab=site" className="text-amber-400/70 hover:text-amber-400 text-xs font-body transition-colors shrink-0">
           Configurar →

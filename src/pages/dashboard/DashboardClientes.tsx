@@ -376,7 +376,7 @@ const ClientDrawer = ({
       {/* Insights derivados do histórico */}
       {!loading && history.length > 0 && (
         <div className="px-6 py-4 border-b border-[#1a1a1a] space-y-2.5">
-          <p className="text-white/70 text-xs font-semibold uppercase tracking-widest font-body mb-1">Insights</p>
+          <p className="text-white/70 text-xs font-semibold uppercase tracking-widest font-body mb-1">Resumo</p>
           {insights.favoriteService && (
             <div className="flex items-center justify-between text-sm font-body">
               <span className="flex items-center gap-2 text-white/65"><Scissors className="w-3.5 h-3.5 text-white/70" /> Serviço favorito</span>

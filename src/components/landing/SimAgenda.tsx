@@ -54,7 +54,7 @@ const SimAgenda = ({ className = '' }: { className?: string }) => {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           >
-            <BellRing aria-hidden /> Novo agendamento pelo site
+            <BellRing aria-hidden /> Novo agendamento pelo link
           </motion.p>
         )}
       </AnimatePresence>

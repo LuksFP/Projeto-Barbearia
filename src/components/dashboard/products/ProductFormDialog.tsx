@@ -216,8 +216,8 @@ const ProductFormDialog = ({ open, onOpenChange, product, barbershopId, categori
           <label className="flex items-start gap-3 cursor-pointer select-none">
             <input type="checkbox" checked={draft.visibleOnSite} onChange={e => set('visibleOnSite', e.target.checked)} className="mt-0.5 w-4 h-4 accent-amber-500" />
             <span className="text-sm font-body text-white/70">
-              Mostrar no site da barbearia
-              <span className="block text-[11px] text-white/60">A vitrine do site entra numa próxima etapa; já deixa marcado o que vai aparecer.</span>
+              Mostrar no link da barbearia
+              <span className="block text-[11px] text-white/60">Aparece no “Leve junto no dia” do agendamento e, no Premium, na loja do link.</span>
             </span>
           </label>
 

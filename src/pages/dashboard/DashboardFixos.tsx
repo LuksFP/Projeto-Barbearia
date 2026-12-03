@@ -191,7 +191,7 @@ const DashboardFixos = () => {
         n = await appointmentRepository.stopSeries(s.id, today)
       }
       const keepsToday = s.upcoming.some(a => a.date === today)
-      toast({ title: `${s.clientName} não é mais fixo`, description: `O horário voltou a ficar livre no site. ${n} ${n === 1 ? 'horário cancelado' : 'horários cancelados'}${keepsToday ? ', o de hoje continua marcado.' : '.'}` })
+      toast({ title: `${s.clientName} não é mais fixo`, description: `O horário voltou a ficar livre no link. ${n} ${n === 1 ? 'horário cancelado' : 'horários cancelados'}${keepsToday ? ', o de hoje continua marcado.' : '.'}` })
       await load()
     } catch {
       toast({ title: 'Não deu pra parar', description: 'Algum horário pra frente pode estar pago online: cancele esse pela Agenda ("Estornar").', variant: 'destructive' })
@@ -214,7 +214,7 @@ const DashboardFixos = () => {
             {s.reserved ? (
               <>
                 <span className="inline-flex items-center gap-1 text-emerald-300"><Lock className="w-3 h-3" />Reservado</span>
-                <span className="text-white/65"> · o site não deixa outro cliente marcar esse horário</span>
+                <span className="text-white/65"> · o link não deixa outro cliente marcar esse horário</span>
                 <span className="block mt-0.5">
                   {next
                     ? <><span className="text-white/90">Próximo: {shortDate(next.date)}</span><span className="text-white/65"> · {left === 1 ? 'os seguintes' : `na Agenda até ${ddmm(s.upcoming[left - 1].date)}, os seguintes`} entram sozinhos</span></>

@@ -157,7 +157,7 @@ const ANNOUNCEMENTS: Announcement[] = [
     badge: 'Novidade no ar',
     title: 'Meta do mês e comissão da semana',
     description:
-      'No Financeiro agora dá pra definir quanto você quer faturar no mês e acompanhar numa barra, com a projeção no ritmo atual. E fechar a comissão da semana de cada barbeiro, marcando quem já recebeu.',
+      'No Financeiro agora dá pra definir quanto você quer faturar no mês e acompanhar numa barra, com a projeção no ritmo atual. E fechar a comissão da semana de cada barbeiro, marcando quem já recebeu (comissão por barbeiro vem nos planos Pro e Premium).',
     steps: [
       'Abra o Financeiro e toque em “Definir meta”',
       'Em “Comissão da semana”, confira quanto cada barbeiro tem pra receber',
@@ -213,7 +213,7 @@ const ANNOUNCEMENTS: Announcement[] = [
     badge: 'Novidade no ar',
     title: 'Venda produtos junto com o agendamento',
     description:
-      'No fim do agendamento o cliente vê o “Leve junto no dia” e separa uma pomada, um óleo… pra pagar aí junto com o corte. Básico oferece 1 produto, Pro até 3. No Premium abre a loja completa no seu site.',
+      'No fim do agendamento o cliente vê o “Leve junto no dia” e separa uma pomada, um óleo… pra pagar aí junto com o corte. Básico oferece 1 produto, Pro até 3. No Premium abre a loja completa no seu link.',
     steps: [
       'Cadastre o produto em “Loja”, com foto, preço e estoque',
       'Em Configurações › Vendas no link, ligue o “Leve junto” e marque os produtos',
@@ -255,7 +255,7 @@ const ANNOUNCEMENTS: Announcement[] = [
     badge: 'Novidade no ar',
     title: 'Plim! BarberPro virou app e avisa cada agendamento',
     description:
-      'Cliente marcou pelo link: com o painel aberto toca som de moeda; com ele fechado chega notificação no celular, igual app de venda.',
+      'Cliente marcou pelo link: com o painel aberto toca som de moeda; com ele fechado chega notificação no celular, igual app de venda. Vem nos planos Pro e Premium.',
     steps: [
       'Abra o menu e toque em “Instalar app no celular” (no iPhone: Compartilhar → Adicionar à Tela de Início)',
       'Toque no sino e permita as notificações — ele toca o som de teste',

@@ -16,7 +16,7 @@ const sections: LegalSection[] = [
             (controladores).
           </li>
           <li>
-            <strong>Dados dos clientes da barbearia</strong> (quem agenda pelo site ou é cadastrado no painel): a
+            <strong>Dados dos clientes da barbearia</strong> (quem agenda pelo link ou é cadastrado no painel): a
             barbearia é a responsável, e o BarberPro guarda e processa esses dados em nome dela (operador).
           </li>
         </ul>
@@ -120,7 +120,7 @@ const sections: LegalSection[] = [
     title: 'O que fica no seu navegador',
     body: (
       <p>
-        Guardamos no navegador o login do painel (se você marcar “salvar login”), algumas preferências e, no site
+        Guardamos no navegador o login do painel (se você marcar “salvar login”), algumas preferências e, no link
         da barbearia, o nome e o telefone do cliente para ele não digitar de novo no próximo agendamento. Isso fica
         só naquele aparelho e some se você limpar os dados do navegador.
       </p>

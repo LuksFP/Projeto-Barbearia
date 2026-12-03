@@ -74,7 +74,7 @@ const PaymentReturnPage = () => {
               Marcar um horário
             </Link>
           )}
-          <Link to={`/b/${barbershop.slug}`} className="text-white/45 text-xs font-body hover:text-white/70">Voltar pro site</Link>
+          <Link to={`/b/${barbershop.slug}`} className="text-white/45 text-xs font-body hover:text-white/70">Voltar pra barbearia</Link>
         </div>
       </div>
     </section>

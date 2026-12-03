@@ -53,7 +53,7 @@ const StorePage = () => {
       <div className="flex flex-wrap items-end gap-x-6 gap-y-2 mb-8">
         <h1 className="font-heading text-5xl md:text-6xl tracking-wider text-white leading-none">LOJA</h1>
         <p className="text-white/55 text-sm font-body max-w-md pb-1">
-          Os produtos que a gente usa na cadeira. Reserve pelo site e retire na barbearia, pagando lá.
+          Os produtos que a gente usa na cadeira. Reserve por aqui e retire na barbearia, pagando lá.
         </p>
       </div>
 
