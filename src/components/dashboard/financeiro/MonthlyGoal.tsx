@@ -47,8 +47,8 @@ const MonthlyGoal = ({ goal, revenue, avgTicket, canEdit, onSave }: Props) => {
         className="flex items-center gap-1 px-3 py-2 rounded-md text-sm font-semibold font-body bg-amber-500 text-black hover:bg-amber-400 disabled:opacity-40">
         <Check className="w-4 h-4" />Salvar
       </button>
-      {goal && <button type="button" onClick={() => void save(null)} disabled={saving} className="text-xs text-white/45 hover:text-red-300 font-body">tirar meta</button>}
-      <button type="button" aria-label="Cancelar" onClick={() => setEditing(false)} className="p-2 text-white/45 hover:text-white"><X className="w-4 h-4" /></button>
+      {goal && <button type="button" onClick={() => void save(null)} disabled={saving} className="text-xs text-white/65 hover:text-red-300 font-body">tirar meta</button>}
+      <button type="button" aria-label="Cancelar" onClick={() => setEditing(false)} className="p-2 text-white/65 hover:text-white"><X className="w-4 h-4" /></button>
     </div>
   )
 
@@ -58,7 +58,7 @@ const MonthlyGoal = ({ goal, revenue, avgTicket, canEdit, onSave }: Props) => {
         <Target className="w-5 h-5 text-amber-400" />
         <div className="flex-1 min-w-[200px]">
           <p className="text-white text-sm font-semibold font-body">Meta de {month}</p>
-          <p className="text-white/55 text-xs font-body">Defina quanto quer faturar no mês e acompanhe a barra aqui.</p>
+          <p className="text-white/70 text-xs font-body">Defina quanto quer faturar no mês e acompanhe a barra aqui.</p>
         </div>
         {editing ? editor : (
           <button type="button" onClick={() => setEditing(true)} className="px-4 py-2 rounded-md text-sm font-semibold font-body bg-amber-500 text-black hover:bg-amber-400">Definir meta</button>
@@ -81,7 +81,7 @@ const MonthlyGoal = ({ goal, revenue, avgTicket, canEdit, onSave }: Props) => {
         <Target className="w-4 h-4 text-amber-400" />
         <p className="text-white/65 text-xs font-semibold uppercase tracking-widest font-body mr-auto">Meta de {month}</p>
         {canEdit && !editing && (
-          <button type="button" onClick={() => { setValue(String(goal)); setEditing(true) }} className="flex items-center gap-1 text-xs text-white/50 hover:text-white font-body">
+          <button type="button" onClick={() => { setValue(String(goal)); setEditing(true) }} className="flex items-center gap-1 text-xs text-white/70 hover:text-white font-body">
             <Pencil className="w-3.5 h-3.5" />Mudar meta
           </button>
         )}
@@ -90,14 +90,14 @@ const MonthlyGoal = ({ goal, revenue, avgTicket, canEdit, onSave }: Props) => {
         <>
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <p className="text-white text-2xl font-semibold font-body tabular-nums">{brl0(revenue)}</p>
-            <p className="text-white/55 text-sm font-body">de {brl0(goal)} · {pct}%</p>
+            <p className="text-white/70 text-sm font-body">de {brl0(goal)} · {pct}%</p>
           </div>
           <div className="relative mt-3 h-3 rounded-full bg-white/[0.06] overflow-hidden" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`Meta de ${month}`}>
             <div className="h-full rounded-full bg-amber-500 transition-all" style={{ width: `${pct}%` }} />
             {/* marca de onde o mês "deveria" estar hoje */}
             <div className="absolute top-0 bottom-0 w-0.5 bg-white/50" style={{ left: `${pace}%` }} title={`Dia ${day} de ${days}`} />
           </div>
-          <p className="text-white/45 text-[11px] font-body mt-1.5">Traço branco: dia {day} de {days} do mês</p>
+          <p className="text-white/65 text-[11px] font-body mt-1.5">Traço branco: dia {day} de {days} do mês</p>
           <p className={`text-sm font-body mt-3 ${revenue >= goal ? 'text-emerald-300' : onTrack ? 'text-white/75' : 'text-amber-200'}`}>
             {revenue >= goal
               ? `Meta batida! ${brl0(revenue - goal)} acima.`

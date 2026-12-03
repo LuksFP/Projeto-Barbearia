@@ -768,7 +768,7 @@ const DashboardAgenda = () => {
     <div className="space-y-6 max-w-[1440px] mx-auto">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-white/55 text-sm font-body mb-1 first-letter:uppercase">{selectedLabel}</p>
+          <p className="text-white/70 text-sm font-body mb-1 first-letter:uppercase">{selectedLabel}</p>
           <h1 className="font-heading text-3xl tracking-wide text-white">AGENDA</h1>
         </div>
         <button
@@ -822,7 +822,7 @@ const DashboardAgenda = () => {
       )}
 
       {!loading && filtered.length === 0 && (
-        <p className="text-white/55 text-sm font-body text-center py-12 rounded-2xl border border-dashed border-[#2a2a2a]">
+        <p className="text-white/70 text-sm font-body text-center py-12 rounded-2xl border border-dashed border-[#2a2a2a]">
           Nenhum agendamento em {selectedLabel}.
         </p>
       )}
@@ -858,10 +858,10 @@ const DashboardAgenda = () => {
         const sum = (l: BarbershopAppointment[]) => l.reduce((t, a) => t + (a.price ?? 0), 0)
         return (
           <div className="flex flex-wrap gap-x-6 gap-y-2 px-1 py-3 border-y border-white/5 text-sm font-body">
-            <p><span className="text-sky-300 font-semibold tabular-nums">{brl(sum(online))}</span> <span className="text-white/55">já pago pelo site · {online.length}</span></p>
-            <p><span className="text-white font-semibold tabular-nums">{brl(sum(toReceive))}</span> <span className="text-white/55">a receber no local · {toReceive.length}</span></p>
+            <p><span className="text-sky-300 font-semibold tabular-nums">{brl(sum(online))}</span> <span className="text-white/70">já pago pelo site · {online.length}</span></p>
+            <p><span className="text-white font-semibold tabular-nums">{brl(sum(toReceive))}</span> <span className="text-white/70">a receber no local · {toReceive.length}</span></p>
             {receivedLocal.length > 0 && (
-              <p><span className="text-emerald-300 font-semibold tabular-nums">{brl(sum(receivedLocal))}</span> <span className="text-white/55">recebido no local · {receivedLocal.length}</span></p>
+              <p><span className="text-emerald-300 font-semibold tabular-nums">{brl(sum(receivedLocal))}</span> <span className="text-white/70">recebido no local · {receivedLocal.length}</span></p>
             )}
           </div>
         )
@@ -950,7 +950,7 @@ const DashboardAgenda = () => {
                     <p className="text-white/65 text-sm">
                       {apt.serviceName}
                       {apt.price != null && (
-                        <span className="text-white/55"> · R$ {apt.price.toLocaleString('pt-BR', { minimumFractionDigits: 0 })}</span>
+                        <span className="text-white/70"> · R$ {apt.price.toLocaleString('pt-BR', { minimumFractionDigits: 0 })}</span>
                       )}
                     </p>
                   </div>
@@ -976,7 +976,7 @@ const DashboardAgenda = () => {
                 </div>
 
                 {apt.transferredTo && (
-                  <p className="mt-2 pl-[74px] text-xs font-body text-white/55">Foi pra {apt.transferredTo}</p>
+                  <p className="mt-2 pl-[74px] text-xs font-body text-white/70">Foi pra {apt.transferredTo}</p>
                 )}
 
                 {paid && <div className="pl-[74px] max-sm:pl-0"><PaymentBreakdown payment={pay} /></div>}
@@ -993,9 +993,9 @@ const DashboardAgenda = () => {
                         onClick={() => handleStatusChange(apt, next)}
                         className={`py-1.5 rounded-lg text-xs font-body font-semibold transition-colors ${
                           next === 'cancelled'
-                            ? 'max-sm:hidden px-2 text-white/45 hover:text-red-400 hover:bg-red-400/10'
+                            ? 'max-sm:hidden px-2 text-white/65 hover:text-red-400 hover:bg-red-400/10'
                             : next === 'no_show'
-                              ? 'max-sm:hidden px-2 text-white/45 hover:text-orange-300 hover:bg-orange-400/10'
+                              ? 'max-sm:hidden px-2 text-white/65 hover:text-orange-300 hover:bg-orange-400/10'
                               : 'max-sm:h-11 max-sm:flex-1 max-sm:text-sm px-4 bg-amber-500/[0.12] border border-amber-500/30 text-amber-400 hover:bg-amber-500/20'
                         }`}
                       >
@@ -1128,7 +1128,7 @@ const DashboardAgenda = () => {
                     </p>
                   )}
                 </div>
-                <button onClick={() => setModalOpen(false)} aria-label="Fechar" className="text-white/55 hover:text-white transition-colors p-1 -mr-1">
+                <button onClick={() => setModalOpen(false)} aria-label="Fechar" className="text-white/70 hover:text-white transition-colors p-1 -mr-1">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -1151,7 +1151,7 @@ const DashboardAgenda = () => {
                     <MessageCircle className="w-4 h-4" />
                     Confirmar no WhatsApp
                   </a>
-                  <p className="text-[11px] font-body text-white/55 mt-2 max-w-sm">
+                  <p className="text-[11px] font-body text-white/70 mt-2 max-w-sm">
                     Abre a conversa com dia, horário, serviço e valor já escritos — é só tocar em enviar.
                   </p>
                   <button
@@ -1350,10 +1350,10 @@ const DashboardAgenda = () => {
                     </select>
 <ChevronDown className="w-4 h-4 text-white/65 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
 </div>
-                    <p className="text-white/55 text-[11px] font-body mt-1.5">Garante que ninguém marque em cima do horário de outro.</p>
+                    <p className="text-white/70 text-[11px] font-body mt-1.5">Garante que ninguém marque em cima do horário de outro.</p>
                   </div>
                     <div>
-                      <label className="block text-white/65 text-xs font-body mb-1.5">Observação <span className="text-white/55">(vai para o cadastro do cliente)</span></label>
+                      <label className="block text-white/65 text-xs font-body mb-1.5">Observação <span className="text-white/70">(vai para o cadastro do cliente)</span></label>
                       <textarea
                         value={form.notes}
                         onChange={e => setForm(f => ({ ...f, notes: e.target.value }))}
@@ -1392,7 +1392,7 @@ const DashboardAgenda = () => {
                     ) : (
                       <div>
                         <p className="text-white/65 text-xs font-body mb-2">
-                          Horários <span className="text-white/55">· bloco de {slotDuration} min · {freeSlotCount} {freeSlotCount === 1 ? 'livre' : 'livres'}</span>
+                          Horários <span className="text-white/70">· bloco de {slotDuration} min · {freeSlotCount} {freeSlotCount === 1 ? 'livre' : 'livres'}</span>
                         </p>
                         <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                           {daySlots.map(sl => {
@@ -1429,7 +1429,7 @@ const DashboardAgenda = () => {
                             )
                           })}
                         </div>
-                        <p className="text-white/55 text-[11px] font-body mt-2">
+                        <p className="text-white/70 text-[11px] font-body mt-2">
                           {freeSlotCount === 0
                             ? `${formBarber?.name ?? 'Esse barbeiro'} está lotado nesse dia com ${slotDuration} min. Tente outra data ou outro barbeiro.`
                             : `Vermelho = não dá pra marcar. “Não cabe”: o horário está livre, mas ${slotDuration} min invadem o próximo cliente.`}
@@ -1439,7 +1439,7 @@ const DashboardAgenda = () => {
                     {form.barberId && form.date && !formDayLoading && (
                       <div>
                         <label htmlFor="apt-custom-time" className="block text-white/65 text-xs font-body mb-1.5">
-                          Outro horário <span className="text-white/55">· qualquer hora, até fora do expediente</span>
+                          Outro horário <span className="text-white/70">· qualquer hora, até fora do expediente</span>
                         </label>
                         <input
                           id="apt-custom-time"
@@ -1461,7 +1461,7 @@ const DashboardAgenda = () => {
                     <div>
                       <label className="block text-white/65 text-xs font-body mb-1.5">
                         Duração (min)
-                        {servicesTotalDuration > 0 && <span className="text-white/55"> · soma dos serviços</span>}
+                        {servicesTotalDuration > 0 && <span className="text-white/70"> · soma dos serviços</span>}
                       </label>
                       <input
                         type="number"

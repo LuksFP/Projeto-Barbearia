@@ -254,7 +254,7 @@ const DashboardFixos = () => {
     <div className="space-y-6 max-w-4xl">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-white/55 text-sm font-body mb-1">Quem vem sempre no mesmo dia e hora</p>
+          <p className="text-white/70 text-sm font-body mb-1">Quem vem sempre no mesmo dia e hora</p>
           <h1 className="font-heading text-3xl tracking-wide text-white">CLIENTES FIXOS</h1>
         </div>
         <button type="button" onClick={() => setNewOpen(true)}
@@ -275,12 +275,12 @@ const DashboardFixos = () => {
       )}
 
       {apts === null ? (
-        <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-white/40" /></div>
+        <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-white/65" /></div>
       ) : active.length === 0 ? (
         <div className="py-14 px-6 rounded-xl border border-dashed border-[#2a2a2a] text-center">
-          <Repeat className="w-6 h-6 text-white/30 mx-auto mb-3" />
+          <Repeat className="w-6 h-6 text-white/50 mx-auto mb-3" />
           <p className="text-white/80 font-body">Nenhum cliente fixo {filterBarber !== 'all' ? 'desse barbeiro ' : ''}ainda</p>
-          <p className="text-white/45 text-sm font-body mt-1 max-w-sm mx-auto">
+          <p className="text-white/65 text-sm font-body mt-1 max-w-sm mx-auto">
             Cadastre aqui quem vem toda semana ou a cada 15 dias. Também dá pelo “Repetir” de um horário na <Link to="/dashboard/agenda" className="underline underline-offset-2 hover:text-amber-300">Agenda</Link>.
           </p>
         </div>
@@ -289,7 +289,7 @@ const DashboardFixos = () => {
           {byDay.map(({ day, list }) => (
             <section key={day}>
               <h2 className="text-white/75 text-xs font-body uppercase tracking-[0.18em] mb-2">
-                {day} <span className="text-white/25">· {list.length}</span>
+                {day} <span className="text-white/45">· {list.length}</span>
               </h2>
               <div className="space-y-2">{list.map(row)}</div>
             </section>

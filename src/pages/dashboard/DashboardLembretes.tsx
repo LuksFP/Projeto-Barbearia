@@ -93,7 +93,7 @@ const ReminderRow = ({ apt, barbershop, reminded, onRemind, onConfirm, onNoShow,
           onClick={onNoShow}
           title={hasStarted(apt.date, apt.time) ? 'Marcar falta' : 'Cancelar horário'}
           aria-label={hasStarted(apt.date, apt.time) ? 'Marcar falta' : 'Cancelar horário'}
-          className="p-1.5 rounded-lg text-white/55 hover:text-red-400 transition-colors"
+          className="p-1.5 rounded-lg text-white/70 hover:text-red-400 transition-colors"
         >
           <X className="w-3.5 h-3.5" />
         </button>
@@ -119,7 +119,7 @@ const Section = ({ title, icon: Icon, list, ...rest }: {
     <div>
       <div className="flex items-center gap-2 mb-3 px-1">
         <Icon className="w-3.5 h-3.5 text-amber-400/50" />
-        <p className="text-white/55 text-xs font-semibold tracking-widest uppercase font-body">{title} · {list.length}</p>
+        <p className="text-white/70 text-xs font-semibold tracking-widest uppercase font-body">{title} · {list.length}</p>
       </div>
       <div className="space-y-2">
         {list.map(apt => (
@@ -172,7 +172,7 @@ const DashboardLembretes = () => {
     <div className="space-y-6 max-w-4xl">
       {/* Header */}
       <div>
-        <p className="text-white/55 text-sm font-body mb-1">Reduza faltas confirmando por WhatsApp</p>
+        <p className="text-white/70 text-sm font-body mb-1">Reduza faltas confirmando por WhatsApp</p>
         <h1 className="font-heading text-3xl tracking-wide text-white">LEMBRETES</h1>
       </div>
 
@@ -199,9 +199,9 @@ const DashboardLembretes = () => {
 
       {/* Listas */}
       {!ready ? (
-        <div className="flex items-center justify-center py-16 text-white/55"><Loader2 className="w-5 h-5 animate-spin" /></div>
+        <div className="flex items-center justify-center py-16 text-white/70"><Loader2 className="w-5 h-5 animate-spin" /></div>
       ) : upcoming.length === 0 ? (
-        <div className="text-center py-16 text-white/55 font-body text-sm">
+        <div className="text-center py-16 text-white/70 font-body text-sm">
           <CheckCircle2 className="w-8 h-8 mx-auto mb-3 text-emerald-400/40" />
           Nenhum horário pra hoje ou amanhã. Tudo tranquilo por aqui.
         </div>

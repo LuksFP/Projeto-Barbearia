@@ -71,7 +71,7 @@ const DormantRow = ({ item, barbershop, contacted, onContact }: RowProps) => {
         <p className={`font-heading text-base leading-none ${days >= 60 ? 'text-red-400' : 'text-white/70'}`}>
           {humanizeDays(days)}
         </p>
-        <p className="text-white/55 text-xs font-body mt-1">sem vir</p>
+        <p className="text-white/70 text-xs font-body mt-1">sem vir</p>
       </div>
 
       {/* Ação */}
@@ -142,7 +142,7 @@ const DashboardReativar = () => {
     <div className="space-y-6 max-w-4xl">
       {/* Header */}
       <div>
-        <p className="text-white/55 text-sm font-body mb-1">Traga de volta quem parou de vir</p>
+        <p className="text-white/70 text-sm font-body mb-1">Traga de volta quem parou de vir</p>
         <h1 className="font-heading text-3xl tracking-wide text-white">REATIVAÇÃO</h1>
       </div>
 
@@ -185,7 +185,7 @@ const DashboardReativar = () => {
 
       {/* Lista */}
       {dormant.length === 0 ? (
-        <div className="text-center py-16 text-white/55 font-body text-sm">
+        <div className="text-center py-16 text-white/70 font-body text-sm">
           <CheckCircle2 className="w-8 h-8 mx-auto mb-3 text-emerald-400/40" />
           Ninguém sumido nesse período. Sua base está ativa!
         </div>

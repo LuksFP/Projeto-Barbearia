@@ -98,7 +98,7 @@ const TransferForm = ({ apt, shop, barbers, onClose, onConfirm }: Props & { apt:
             className="mt-6 w-full py-3.5 rounded-xl bg-[#25D366] text-[#0a0a0a] text-sm font-bold font-body flex items-center justify-center gap-2">
             <MessageCircle className="w-4 h-4" />Avisar no WhatsApp
           </a>
-        ) : <p className="text-white/55 text-xs font-body mt-4">Sem telefone válido pra avisar pelo WhatsApp.</p>}
+        ) : <p className="text-white/70 text-xs font-body mt-4">Sem telefone válido pra avisar pelo WhatsApp.</p>}
         <button type="button" onClick={onClose} className="mt-3 h-11 px-4 text-sm font-body text-white/65 hover:text-white">Fechar</button>
       </div>
     )
@@ -113,11 +113,11 @@ const TransferForm = ({ apt, shop, barbers, onClose, onConfirm }: Props & { apt:
 
       <div className="space-y-4">
         <div className="grid gap-3 sm:grid-cols-2">
-          <label className="block text-white/55 text-xs font-body">Dia
+          <label className="block text-white/70 text-xs font-body">Dia
             <input type="date" value={date} min={today} onChange={e => { setDate(e.target.value); setError('') }} className={`${field} mt-1.5 [color-scheme:dark]`} />
           </label>
           {choices.length > 0 && (
-            <label className="block text-white/55 text-xs font-body">Barbeiro
+            <label className="block text-white/70 text-xs font-body">Barbeiro
               <select value={barberId} onChange={e => { setBarberId(e.target.value); setError('') }} className={`${field} mt-1.5`}>
                 {!apt.barberId && <option value="">A definir</option>}
                 {choices.map(b => <option key={b.id} value={b.id}>{b.name}</option>)}
@@ -127,11 +127,11 @@ const TransferForm = ({ apt, shop, barbers, onClose, onConfirm }: Props & { apt:
         </div>
 
         <div>
-          <p className="text-white/55 text-xs font-body mb-1.5">Horário</p>
+          <p className="text-white/70 text-xs font-body mb-1.5">Horário</p>
           {loadError ? (
             <button type="button" onClick={() => setReload(n => n + 1)} className="text-sm font-body text-red-300 underline">Não carregou os horários. Tentar de novo</button>
           ) : !dayApts ? (
-            <Loader2 className="w-5 h-5 animate-spin text-white/50" />
+            <Loader2 className="w-5 h-5 animate-spin text-white/70" />
           ) : !slots.some(s => s.available) ? (
             <p className="text-white/65 text-sm font-body">Nenhum horário livre nesse dia pra esse barbeiro.</p>
           ) : (

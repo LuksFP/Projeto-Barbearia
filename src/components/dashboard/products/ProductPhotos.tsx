@@ -32,7 +32,7 @@ const ProductPhotos = ({ photos, onChange, onPick }: Props) => {
     <div>
       <div className="flex items-baseline justify-between mb-1.5">
         <span className="text-white/65 text-xs font-body">Fotos</span>
-        <span className="text-white/55 text-[11px] font-body">{photos.length}/{MAX_PHOTOS} · a primeira é a capa</span>
+        <span className="text-white/70 text-[11px] font-body">{photos.length}/{MAX_PHOTOS} · a primeira é a capa</span>
       </div>
       <div className="flex gap-2 overflow-x-auto pb-1">
         {photos.map((ph, i) => (

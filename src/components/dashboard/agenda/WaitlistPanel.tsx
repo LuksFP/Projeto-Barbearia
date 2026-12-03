@@ -68,7 +68,7 @@ const WaitlistPanel = ({ barbershopId, shopName, date, openedTimes, barberName, 
             <li key={e.id} className="py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
               <div className="min-w-0 flex-1">
                 <p className="text-white/90 text-sm font-body">{e.clientName}</p>
-                <p className="text-white/50 text-xs font-body">
+                <p className="text-white/70 text-xs font-body">
                   {PERIOD_LABEL[e.period]}{pref ? ` · com ${pref}` : ''} · {formatPhoneBR(e.clientPhone)}
                   {e.status === 'avisado' && <span className="text-emerald-300/80"> · avisado</span>}
                 </p>
@@ -80,7 +80,7 @@ const WaitlistPanel = ({ barbershopId, shopName, date, openedTimes, barberName, 
               <button type="button" onClick={() => void set(e, 'agendou')}
                 className="px-2.5 py-1.5 rounded-md text-xs font-body border border-[#2a2a2a] text-white/65 hover:text-white">Agendou</button>
               <button type="button" onClick={() => void set(e, 'removido')}
-                className="px-2.5 py-1.5 rounded-md text-xs font-body border border-[#2a2a2a] text-white/45 hover:text-red-300">Tirar</button>
+                className="px-2.5 py-1.5 rounded-md text-xs font-body border border-[#2a2a2a] text-white/65 hover:text-red-300">Tirar</button>
             </li>
           )
         })}

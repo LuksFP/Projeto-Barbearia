@@ -14,10 +14,10 @@ import { toast } from '@/hooks/use-toast'
 
 const Field = ({ label, value, hint }: { label: string; value: string; hint?: string }) => (
   <div className="space-y-1.5">
-    <label className="text-xs font-semibold text-white/55 font-body tracking-wide uppercase">{label}</label>
+    <label className="text-xs font-semibold text-white/70 font-body tracking-wide uppercase">{label}</label>
     <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/[0.02] border border-white/5">
       <span className="text-white/70 text-sm font-body flex-1">{value}</span>
-      {hint && <span className="text-white/45 text-xs font-body">{hint}</span>}
+      {hint && <span className="text-white/65 text-xs font-body">{hint}</span>}
     </div>
   </div>
 )
@@ -94,7 +94,7 @@ const DashboardConfiguracoes = () => {
   return (
     <div className="space-y-6 max-w-2xl">
       <div>
-        <p className="text-white/55 text-sm font-body mb-1">Dados da barbearia</p>
+        <p className="text-white/70 text-sm font-body mb-1">Dados da barbearia</p>
         <h1 className="font-heading text-3xl tracking-wide text-white">CONFIGURAÇÕES</h1>
       </div>
 
@@ -133,7 +133,7 @@ const DashboardConfiguracoes = () => {
               <div className="w-8 h-8 rounded-lg border border-white/10" style={{ backgroundColor: color }} />
               <div>
                 <p className="text-white/70 text-xs font-body">{label}</p>
-                <p className="text-white/55 text-xs font-body font-mono">{color}</p>
+                <p className="text-white/70 text-xs font-body font-mono">{color}</p>
               </div>
             </div>
           ))}
@@ -190,7 +190,7 @@ const DashboardConfiguracoes = () => {
                 />
               </div>
             </div>
-            <p className="text-white/55 text-xs font-body">Dica: para fechar à meia-noite, use 00:00 no fechamento.</p>
+            <p className="text-white/70 text-xs font-body">Dica: para fechar à meia-noite, use 00:00 no fechamento.</p>
             <div className="flex items-center justify-end gap-3">
               {hoursSaved && (
                 <span className="flex items-center gap-1.5 text-emerald-400 text-sm font-body">
@@ -217,7 +217,7 @@ const DashboardConfiguracoes = () => {
 
       {canEdit && (
         <div className="flex items-center gap-2 p-4 rounded-xl border border-[#1f1f1f] bg-white/[0.01]">
-          <span className="text-white/55 text-xs font-body">
+          <span className="text-white/70 text-xs font-body">
             Para editar nome, contato e identidade visual, acesse{' '}
             <Link to="/dashboard/personalizar" className="text-amber-400/70 hover:text-amber-400 transition-colors underline underline-offset-2">
               Personalizar →

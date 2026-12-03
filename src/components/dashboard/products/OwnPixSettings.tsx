@@ -101,7 +101,7 @@ const OwnPixSettings = ({ barbershopId, canEdit }: { barbershopId: string; canEd
           <input id="pix-city" value={form.city} onChange={e => set('city', e.target.value.slice(0, 40))} className={input} />
         </div>
       </div>
-      <p className="text-white/45 text-xs font-body">A chave aparece pro cliente que vai pagar. Se não quiser mostrar CPF ou celular, use a chave aleatória.</p>
+      <p className="text-white/65 text-xs font-body">A chave aparece pro cliente que vai pagar. Se não quiser mostrar CPF ou celular, use a chave aleatória.</p>
       {error && <p role="alert" className="text-red-300 text-sm font-body">{error}</p>}
       <div className="flex flex-wrap items-center gap-3">
         <button type="submit" disabled={busy || !form.pixKey.trim()}
@@ -110,7 +110,7 @@ const OwnPixSettings = ({ barbershopId, canEdit }: { barbershopId: string; canEd
         </button>
         {saved && (
           <button type="button" onClick={() => void remove()} onBlur={() => setConfirmRemove(false)} disabled={busy}
-            className={`px-3 py-2 rounded-md text-xs font-body border ${confirmRemove ? 'border-red-500/50 bg-red-500/10 text-red-300' : 'border-[#2a2a2a] text-white/50 hover:text-red-300'}`}>
+            className={`px-3 py-2 rounded-md text-xs font-body border ${confirmRemove ? 'border-red-500/50 bg-red-500/10 text-red-300' : 'border-[#2a2a2a] text-white/70 hover:text-red-300'}`}>
             {confirmRemove ? 'Toque de novo pra remover' : 'Remover chave'}
           </button>
         )}

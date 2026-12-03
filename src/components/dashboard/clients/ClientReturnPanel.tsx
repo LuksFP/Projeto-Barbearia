@@ -11,7 +11,7 @@ import { toast } from '@/hooks/use-toast'
 import type { BarbershopClient } from '@/types/tenant'
 
 const field = 'bg-[#161616] border border-[#2a2a2a] rounded-lg px-3 h-10 text-white text-base font-body focus:outline-none focus:border-amber-500/50'
-const title = 'flex items-center gap-2 text-white/55 text-xs font-semibold uppercase tracking-widest font-body mb-2'
+const title = 'flex items-center gap-2 text-white/70 text-xs font-semibold uppercase tracking-widest font-body mb-2'
 const primaryBtn = 'h-10 px-4 rounded-lg bg-amber-500 text-black text-sm font-semibold font-body disabled:opacity-40'
 
 const ClientReturnPanel = ({ client }: { client: BarbershopClient }) => {
@@ -102,7 +102,7 @@ const ClientReturnPanel = ({ client }: { client: BarbershopClient }) => {
           <p className={title}><Cake className="w-3.5 h-3.5 text-amber-400/70" />Aniversário</p>
           <div className="flex items-center gap-2">
             <input inputMode="numeric" aria-label="Dia do aniversário" placeholder="Dia" maxLength={2} value={day} onChange={e => setDay(e.target.value.replace(/\D/g, ''))} className={`${field} w-16`} />
-            <span className="text-white/40">/</span>
+            <span className="text-white/65">/</span>
             <input inputMode="numeric" aria-label="Mês do aniversário" placeholder="Mês" maxLength={2} value={month} onChange={e => setMonth(e.target.value.replace(/\D/g, ''))} className={`${field} w-16`} />
             {`${day}/${month}` !== savedBirthday && <button type="button" disabled={busy || !valid} onClick={() => void saveBirthday()} className={primaryBtn}>Salvar</button>}
           </div>
@@ -134,17 +134,17 @@ const ClientReturnPanel = ({ client }: { client: BarbershopClient }) => {
       {features.packagesEnabled && (
         <div>
           <p className={title}><Ticket className="w-3.5 h-3.5 text-amber-400/70" />Pacotes</p>
-          {open.length === 0 && !selling && <p className="text-sm font-body text-white/50 mb-2">Nenhum pacote em aberto.</p>}
+          {open.length === 0 && !selling && <p className="text-sm font-body text-white/70 mb-2">Nenhum pacote em aberto.</p>}
           {open.map(p => (
             <div key={p.id} className="mb-3">
-              <p className="text-sm font-body text-white/80">{p.name} · <b>restam {p.totalUses - p.used}</b> de {p.totalUses} <span className="text-white/40">({brl(p.price)})</span></p>
+              <p className="text-sm font-body text-white/80">{p.name} · <b>restam {p.totalUses - p.used}</b> de {p.totalUses} <span className="text-white/65">({brl(p.price)})</span></p>
               <div className="flex items-center gap-3 mt-1.5">
                 {p.used < p.totalUses && <button type="button" disabled={busy} onClick={() => void useOne(p)} className="h-9 px-3 rounded-lg border border-amber-500/40 text-amber-300 text-xs font-semibold font-body disabled:opacity-40">Usar 1</button>}
-                {p.used > 0 && <button type="button" disabled={busy} onClick={() => void undoOne(p)} className="h-9 text-xs font-body text-white/45 underline underline-offset-2 hover:text-white">Desfazer último</button>}
+                {p.used > 0 && <button type="button" disabled={busy} onClick={() => void undoOne(p)} className="h-9 text-xs font-body text-white/65 underline underline-offset-2 hover:text-white">Desfazer último</button>}
               </div>
             </div>
           ))}
-          {open.some(p => p.used < p.totalUses) && <p className="text-xs font-body text-white/40 mb-2">Conclua o horário na Agenda e depois toque em “Usar 1”.</p>}
+          {open.some(p => p.used < p.totalUses) && <p className="text-xs font-body text-white/65 mb-2">Conclua o horário na Agenda e depois toque em “Usar 1”.</p>}
           {!selling ? (
             <button type="button" onClick={() => setSelling(true)} className="h-9 text-sm font-semibold font-body text-amber-400">+ Vender pacote</button>
           ) : (
@@ -156,7 +156,7 @@ const ClientReturnPanel = ({ client }: { client: BarbershopClient }) => {
               </div>
               <div className="flex gap-2">
                 <button type="button" disabled={busy || !canSell} onClick={() => void sell()} className={`${primaryBtn} flex items-center gap-2`}>{busy && <Loader2 className="w-4 h-4 animate-spin" />}Registrar venda</button>
-                <button type="button" onClick={() => setSelling(false)} className="h-10 px-3 text-sm font-body text-white/55">Voltar</button>
+                <button type="button" onClick={() => setSelling(false)} className="h-10 px-3 text-sm font-body text-white/70">Voltar</button>
               </div>
             </div>
           )}

@@ -10,7 +10,7 @@ const OwnPixStatus = ({ charge, onConfirm }: { charge: OwnPixCharge; onConfirm: 
     {charge.confirmed ? (
       <>
         <span className="flex items-center gap-1 text-sky-300"><Check className="w-3.5 h-3.5" />Pago no Pix · {brl(charge.amount)}</span>
-        <button type="button" onClick={() => onConfirm(charge.id, false)} className="text-white/45 underline underline-offset-4 hover:text-white/70">
+        <button type="button" onClick={() => onConfirm(charge.id, false)} className="text-white/65 underline underline-offset-4 hover:text-white/70">
           Desfazer
         </button>
       </>

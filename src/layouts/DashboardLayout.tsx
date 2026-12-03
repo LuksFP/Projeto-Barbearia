@@ -96,7 +96,7 @@ const SidebarContent = ({ barbershop, tenantUser, userRole, onNavigate, onSignOu
           </p>
           <p className="text-xs text-white/65 font-body truncate">{barbershop.city}, {barbershop.state}</p>
         </div>
-        <ChevronDown className="w-4 h-4 text-white/55 ml-auto shrink-0" />
+        <ChevronDown className="w-4 h-4 text-white/70 ml-auto shrink-0" />
       </div>
     </div>
 

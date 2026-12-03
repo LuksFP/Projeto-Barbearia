@@ -40,9 +40,9 @@ const RepeatDialog = ({ apt, onClose, onConfirm }: Props) => {
             Toda semana, no mesmo dia e hora, sem data pra acabar, até você tocar em <b>Parar</b> em Clientes fixos. As próximas datas entram na Agenda sozinhas.
           </p>
           <div>
-            <p className="text-white/55 text-xs font-body mb-1.5">Já entram na Agenda</p>
-            <p className="text-white/80 text-sm font-body leading-relaxed">{dates.map(fmt).join(' · ')} <span className="text-white/45">e assim por diante</span></p>
-            <p className="text-white/45 text-xs font-body mt-2">Data que bater com outro horário ou cair fora do expediente é pulada.</p>
+            <p className="text-white/70 text-xs font-body mb-1.5">Já entram na Agenda</p>
+            <p className="text-white/80 text-sm font-body leading-relaxed">{dates.map(fmt).join(' · ')} <span className="text-white/65">e assim por diante</span></p>
+            <p className="text-white/65 text-xs font-body mt-2">Data que bater com outro horário ou cair fora do expediente é pulada.</p>
           </div>
         </div>
 

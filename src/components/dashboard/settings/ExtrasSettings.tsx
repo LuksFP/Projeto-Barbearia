@@ -14,7 +14,7 @@ const Switch = ({ on, label, hint, disabled, onChange }: { on: boolean; label: s
     className="w-full flex items-start justify-between gap-4 text-left disabled:opacity-60">
     <span>
       <span className="block text-white/85 text-sm font-body font-semibold">{label}</span>
-      <span className="block text-white/55 text-xs font-body mt-0.5">{hint}</span>
+      <span className="block text-white/70 text-xs font-body mt-0.5">{hint}</span>
     </span>
     <span className={`mt-0.5 w-11 h-6 rounded-full border relative shrink-0 transition-colors ${on ? 'bg-amber-500 border-amber-500' : 'border-white/20'}`}>
       <span className={`absolute top-0.5 w-[18px] h-[18px] rounded-full bg-white transition-all ${on ? 'left-[22px]' : 'left-0.5'}`} />
@@ -31,7 +31,7 @@ const ExtrasSettings = ({ canEdit }: { canEdit: boolean }) => {
   useEffect(() => { setDraft(features) }, [features])
 
   if (failed) return <p className="text-sm font-body text-red-300">Não carregou essas opções. Recarregue a página.</p>
-  if (!loaded) return <Loader2 className="w-5 h-5 animate-spin text-white/50" />
+  if (!loaded) return <Loader2 className="w-5 h-5 animate-spin text-white/70" />
 
   const set = <K extends keyof ShopFeatures>(k: K, v: ShopFeatures[K]) => { setDraft(d => ({ ...d, [k]: v })); setStatus('') }
   const goalOk = Number.isInteger(draft.loyaltyGoal) && draft.loyaltyGoal >= 2 && draft.loyaltyGoal <= 50 && draft.loyaltyReward.trim().length > 0
@@ -64,7 +64,7 @@ const ExtrasSettings = ({ canEdit }: { canEdit: boolean }) => {
         )}
       </div>
 
-      <p className="pt-4 border-t border-white/5 text-white/45 text-xs font-body uppercase tracking-[0.18em]">Pra o cliente voltar · ligue o que quiser usar</p>
+      <p className="pt-4 border-t border-white/5 text-white/65 text-xs font-body uppercase tracking-[0.18em]">Pra o cliente voltar · ligue o que quiser usar</p>
       <Switch disabled={!canEdit} on={draft.reviewsEnabled} onChange={v => set('reviewsEnabled', v)}
         label="Avaliação pelo cliente" hint="Depois do atendimento ele dá nota pelo link do horário, e ela aparece no site." />
       <div className="space-y-3">

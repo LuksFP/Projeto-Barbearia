@@ -78,23 +78,23 @@ const ExpensesCard = ({ expenses, months, onCreate, onRemove, onEndRecurring }: 
     <div className="p-6 rounded-xl bg-[#141414] border border-[#252525]">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-5">
         <p className="text-white/65 text-xs font-semibold uppercase tracking-widest font-body mr-auto">Despesas</p>
-        <p className="text-white/50 text-xs font-body">Aluguel, luz, água, produtos… tudo que saiu do caixa</p>
+        <p className="text-white/70 text-xs font-body">Aluguel, luz, água, produtos… tudo que saiu do caixa</p>
       </div>
 
       {/* Lançar */}
       <div className="grid gap-3 sm:grid-cols-[1fr_140px_150px]">
         <div>
-          <label htmlFor="exp-desc" className="block text-white/55 text-xs font-body mb-1">O que foi</label>
+          <label htmlFor="exp-desc" className="block text-white/70 text-xs font-body mb-1">O que foi</label>
           <input id="exp-desc" value={description} onChange={e => setDescription(e.target.value.slice(0, 80))}
             placeholder="Ex.: Conta de luz" className={field} onKeyDown={e => { if (e.key === 'Enter') void save() }} />
         </div>
         <div>
-          <label htmlFor="exp-amount" className="block text-white/55 text-xs font-body mb-1">Valor (R$)</label>
+          <label htmlFor="exp-amount" className="block text-white/70 text-xs font-body mb-1">Valor (R$)</label>
           <input id="exp-amount" value={amount} onChange={e => setAmount(e.target.value.replace(/[^\d.,]/g, ''))}
             inputMode="decimal" placeholder="0,00" className={`${field} tabular-nums`} onKeyDown={e => { if (e.key === 'Enter') void save() }} />
         </div>
         <div>
-          <label htmlFor="exp-date" className="block text-white/55 text-xs font-body mb-1">Data</label>
+          <label htmlFor="exp-date" className="block text-white/70 text-xs font-body mb-1">Data</label>
           <input id="exp-date" type="date" value={date} onChange={e => setDate(e.target.value)} className={field} />
         </div>
       </div>
@@ -110,7 +110,7 @@ const ExpensesCard = ({ expenses, months, onCreate, onRemove, onEndRecurring }: 
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <label className="flex items-center gap-2 text-sm font-body text-white/75 cursor-pointer select-none">
           <input type="checkbox" checked={recurring} onChange={e => setRecurring(e.target.checked)} className="w-4 h-4 accent-amber-500" />
-          Repete todo mês <span className="text-white/45 text-xs">(aluguel, internet…)</span>
+          Repete todo mês <span className="text-white/65 text-xs">(aluguel, internet…)</span>
         </label>
         <button type="button" onClick={() => void save()} disabled={!canSave}
           className="ml-auto flex items-center gap-1.5 px-4 py-2 rounded-md text-sm font-semibold font-body bg-amber-500 text-black hover:bg-amber-400 disabled:opacity-40">
@@ -121,7 +121,7 @@ const ExpensesCard = ({ expenses, months, onCreate, onRemove, onEndRecurring }: 
       {/* Lista do mês */}
       <div className="mt-6 border-t border-white/5 pt-4">
         <div className="flex flex-wrap items-center gap-3 mb-3">
-          <label htmlFor="exp-month" className="text-white/55 text-xs font-body">Mês</label>
+          <label htmlFor="exp-month" className="text-white/70 text-xs font-body">Mês</label>
           <select id="exp-month" value={month} onChange={e => setMonth(e.target.value)}
             className="bg-[#101010] border border-[#262626] rounded-md px-2 py-1 text-white text-sm font-body">
             {monthOptions.map(m => <option key={m} value={m}>{monthName(m)}</option>)}
@@ -129,14 +129,14 @@ const ExpensesCard = ({ expenses, months, onCreate, onRemove, onEndRecurring }: 
           <p className="ml-auto text-sm font-body text-white/60">Total do mês <span className="text-white font-semibold tabular-nums ml-1">{brl(monthTotal)}</span></p>
         </div>
         {inMonth.length === 0 ? (
-          <p className="text-white/45 text-sm font-body py-4">Nenhuma despesa lançada em {monthName(month)}.</p>
+          <p className="text-white/65 text-sm font-body py-4">Nenhuma despesa lançada em {monthName(month)}.</p>
         ) : (
           <ul className="divide-y divide-white/5">
             {inMonth.map(e => (
               <li key={e.id} className="py-2.5 flex flex-wrap items-center gap-x-3 gap-y-1">
                 <div className="min-w-0 flex-1">
                   <p className="text-white/90 text-sm font-body truncate">{e.description}</p>
-                  <p className="text-white/45 text-xs font-body">
+                  <p className="text-white/65 text-xs font-body">
                     {categoryLabel(e.category)}
                     {e.recurring
                       ? <> · <Repeat className="inline w-3 h-3 -mt-0.5" /> todo mês desde {monthName(e.date.slice(0, 7))}{e.endsOn ? ` até ${monthName(prevMonth(e.endsOn.slice(0, 7)))}` : ''}</>
@@ -147,13 +147,13 @@ const ExpensesCard = ({ expenses, months, onCreate, onRemove, onEndRecurring }: 
                 {/* Fixa que só começa num mês futuro não tem o que encerrar: apaga */}
                 {e.recurring && !e.endsOn && e.date.slice(0, 7) <= today.slice(0, 7) && (
                   <button type="button" onClick={() => void act(e, 'end')} onBlur={() => setArmed(null)}
-                    className={`px-2 py-1 rounded-md text-xs font-body border ${armed === `end-${e.id}` ? 'border-amber-500/50 text-amber-300 bg-amber-500/10' : 'border-[#2a2a2a] text-white/50 hover:text-white'}`}>
+                    className={`px-2 py-1 rounded-md text-xs font-body border ${armed === `end-${e.id}` ? 'border-amber-500/50 text-amber-300 bg-amber-500/10' : 'border-[#2a2a2a] text-white/70 hover:text-white'}`}>
                     {armed === `end-${e.id}` ? 'Toque de novo: para no mês que vem' : 'Encerrar'}
                   </button>
                 )}
                 <button type="button" onClick={() => void act(e, 'remove')} onBlur={() => setArmed(null)}
                   aria-label={`Apagar ${e.description}`}
-                  className={`px-2 py-1 rounded-md text-xs font-body border flex items-center gap-1 ${armed === `remove-${e.id}` ? 'border-red-500/50 text-red-300 bg-red-500/10' : 'border-[#2a2a2a] text-white/45 hover:text-red-300'}`}>
+                  className={`px-2 py-1 rounded-md text-xs font-body border flex items-center gap-1 ${armed === `remove-${e.id}` ? 'border-red-500/50 text-red-300 bg-red-500/10' : 'border-[#2a2a2a] text-white/65 hover:text-red-300'}`}>
                   <Trash2 className="w-3.5 h-3.5" />{armed === `remove-${e.id}` ? (e.recurring ? 'Apaga de todos os meses' : 'Apagar?') : ''}
                 </button>
               </li>

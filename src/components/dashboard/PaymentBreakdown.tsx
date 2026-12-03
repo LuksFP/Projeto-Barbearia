@@ -8,7 +8,7 @@ const PaymentBreakdown = ({ payment }: { payment: OnlinePayment | undefined }) =
   if (payment?.status !== 'pago') return null
   const { amount, mpFee, platformFee } = payment
   return (
-    <dl className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] font-body text-white/50 tabular-nums">
+    <dl className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] font-body text-white/70 tabular-nums">
       <div className="flex gap-1"><dt>Pago</dt><dd className="text-white/80">{brl(amount)}</dd></div>
       <div className="flex gap-1"><dt>Mercado Pago</dt><dd className="text-white/80">{mpFee === null ? 'aguardando' : `− ${brl(mpFee)}`}</dd></div>
       <div className="flex gap-1"><dt>Nexio (BarberPro)</dt><dd className="text-white/80">− {brl(platformFee)}</dd></div>

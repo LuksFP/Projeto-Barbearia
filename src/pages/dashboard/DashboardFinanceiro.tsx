@@ -251,7 +251,7 @@ const DashboardFinanceiro = () => {
       {/* Header */}
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <p className="text-white/55 text-sm font-body mb-1">Visão financeira</p>
+          <p className="text-white/70 text-sm font-body mb-1">Visão financeira</p>
           <h1 className="font-heading text-3xl tracking-wide text-white">FINANCEIRO</h1>
         </div>
         <div className="flex items-center gap-3">
@@ -309,7 +309,7 @@ const DashboardFinanceiro = () => {
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <DollarSign className="w-10 h-10 text-white/10 mb-4" />
           <p className="text-white/65 font-body text-sm">Nenhum agendamento concluído no período.</p>
-          <p className="text-white/45 font-body text-xs mt-1">
+          <p className="text-white/65 font-body text-xs mt-1">
             Conclua agendamentos na Agenda para ver os dados aqui.
           </p>
           {/* Já dá pra ir lançando as despesas desde o primeiro dia */}
@@ -378,7 +378,7 @@ const DashboardFinanceiro = () => {
                 </div>
                 <p className="font-heading text-2xl text-white mb-1">{kpi.value}</p>
                 {kpi.sub && (
-                  <p className={`text-xs font-body ${kpi.subColor ?? 'text-white/55'}`}>{kpi.sub}</p>
+                  <p className={`text-xs font-body ${kpi.subColor ?? 'text-white/70'}`}>{kpi.sub}</p>
                 )}
               </motion.div>
             ))}
@@ -577,7 +577,7 @@ const DashboardFinanceiro = () => {
                 Por categoria
               </p>
               {byCategory.length === 0 && (
-                <p className="text-white/45 text-sm font-body">Sem dados.</p>
+                <p className="text-white/65 text-sm font-body">Sem dados.</p>
               )}
               {byCategory.map(({ cat, total, color }) => (
                 <div key={cat} className="space-y-1.5">
@@ -609,7 +609,7 @@ const DashboardFinanceiro = () => {
                 Por barbeiro
               </p>
               {byBarber.length === 0 && (
-                <p className="text-white/45 text-sm font-body">Sem dados de barbeiros.</p>
+                <p className="text-white/65 text-sm font-body">Sem dados de barbeiros.</p>
               )}
               {byBarber.map((b, i) => {
                 const barMax = byBarber[0]?.total ?? 1
@@ -624,7 +624,7 @@ const DashboardFinanceiro = () => {
                       </span>
                       <div className="text-right">
                         <span className="text-white/70">R$ {fmt(b.total)}</span>
-                        <span className="text-white/55 ml-2">({b.count} atend.)</span>
+                        <span className="text-white/70 ml-2">({b.count} atend.)</span>
                       </div>
                     </div>
                     <div className="h-1.5 rounded-full bg-[#1f1f1f] overflow-hidden">
@@ -669,7 +669,7 @@ const DashboardFinanceiro = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-sm font-body">
                   <thead>
-                    <tr className="border-b border-[#252525] text-white/55 text-xs">
+                    <tr className="border-b border-[#252525] text-white/70 text-xs">
                       <th className="text-left pb-3 pr-4">Barbeiro</th>
                       <th className="text-right pb-3 pr-4">Receita</th>
                       <th className="text-right pb-3 pr-4">%</th>
@@ -713,7 +713,7 @@ const DashboardFinanceiro = () => {
                   </tfoot>
                 </table>
               </div>
-              <p className="text-white/55 text-[11px] font-body mt-4">
+              <p className="text-white/70 text-[11px] font-body mt-4">
                 Comissão = receita gerada pelo barbeiro (atendimentos concluídos) × % configurado. "Casa" é o que fica pra barbearia.
               </p>
             </motion.div>
@@ -733,15 +733,15 @@ const DashboardFinanceiro = () => {
               <table className="w-full text-sm font-body">
                 <thead>
                   <tr className="border-b border-[#252525]">
-                    <th className="text-left text-white/55 text-xs pb-3 pr-4">Mês</th>
-                    <th className="text-right text-white/55 text-xs pb-3 pr-4">Serviços</th>
-                    <th className="text-right text-white/55 text-xs pb-3 pr-4">Loja</th>
+                    <th className="text-left text-white/70 text-xs pb-3 pr-4">Mês</th>
+                    <th className="text-right text-white/70 text-xs pb-3 pr-4">Serviços</th>
+                    <th className="text-right text-white/70 text-xs pb-3 pr-4">Loja</th>
                     {allCategories.map(cat => (
-                      <th key={cat} className="text-right text-white/45 text-xs pb-3 pr-4 hidden md:table-cell">
+                      <th key={cat} className="text-right text-white/65 text-xs pb-3 pr-4 hidden md:table-cell">
                         {cat}
                       </th>
                     ))}
-                    <th className="text-right text-white/55 text-xs pb-3">vs anterior</th>
+                    <th className="text-right text-white/70 text-xs pb-3">vs anterior</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -761,7 +761,7 @@ const DashboardFinanceiro = () => {
                           </td>
                         ))}
                         <td className={`py-3 text-right text-xs ${
-                          delta === null ? 'text-white/45'
+                          delta === null ? 'text-white/65'
                           : delta >= 0 ? 'text-emerald-400' : 'text-red-400'
                         }`}>
                           {delta !== null ? `${delta >= 0 ? '+' : ''}${delta}%` : '—'}

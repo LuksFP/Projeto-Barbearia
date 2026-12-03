@@ -28,7 +28,7 @@ const BirthdaysPanel = () => {
       <h2 className="flex items-center gap-2 text-white font-body font-semibold"><Cake className="w-4 h-4 text-pink-300" />Aniversariantes do mês</h2>
       {failed ? <p className="text-sm font-body text-red-300 mt-2">Não carregou os aniversários.</p>
         : list && month.length === 0 ? (
-          <p className="text-sm font-body text-white/55 mt-1.5">Ninguém este mês. Guarde o dia e o mês na ficha em <Link to="/dashboard/clientes" className="underline underline-offset-2">Clientes</Link>.</p>
+          <p className="text-sm font-body text-white/70 mt-1.5">Ninguém este mês. Guarde o dia e o mês na ficha em <Link to="/dashboard/clientes" className="underline underline-offset-2">Clientes</Link>.</p>
         ) : (
           <ul className="mt-1">
             {month.map(b => {
@@ -36,8 +36,8 @@ const BirthdaysPanel = () => {
               const wa = waUrl(b.phone, buildBirthdayMessage(b.name, barbershop.name, isToday))
               return (
                 <li key={b.clientId} className="flex items-center gap-3 py-1.5">
-                  <span className="w-12 text-sm font-body tabular-nums text-white/55">{String(b.day).padStart(2, '0')}/{String(b.month).padStart(2, '0')}</span>
-                  <span className={`flex-1 min-w-0 truncate text-sm font-body ${b.day < now.getDate() ? 'text-white/45' : 'text-white/85'}`}>
+                  <span className="w-12 text-sm font-body tabular-nums text-white/70">{String(b.day).padStart(2, '0')}/{String(b.month).padStart(2, '0')}</span>
+                  <span className={`flex-1 min-w-0 truncate text-sm font-body ${b.day < now.getDate() ? 'text-white/65' : 'text-white/85'}`}>
                     {b.name}{isToday && <b className="ml-2 text-pink-300">é hoje</b>}
                   </span>
                   {wa && <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={`Parabenizar ${b.name} no WhatsApp`}

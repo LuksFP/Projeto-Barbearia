@@ -382,7 +382,7 @@ const FeatureAnnouncementModal = () => {
             <button
               onClick={close}
               aria-label="Fechar"
-              className="absolute right-4 top-4 z-10 rounded-lg p-1.5 text-white/40 transition-colors hover:bg-white/5 hover:text-white"
+              className="absolute right-4 top-4 z-10 rounded-lg p-1.5 text-white/65 transition-colors hover:bg-white/5 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -396,12 +396,12 @@ const FeatureAnnouncementModal = () => {
               <h2 className="mt-4 font-heading text-2xl leading-tight tracking-wide text-white">
                 {current.title}
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-white/50 font-body">
+              <p className="mt-2 text-sm leading-relaxed text-white/70 font-body">
                 {current.description}
               </p>
 
               <div className="mt-6 space-y-3">
-                <p className="text-xs font-semibold uppercase tracking-wide text-white/30 font-body">
+                <p className="text-xs font-semibold uppercase tracking-wide text-white/50 font-body">
                   Como usar
                 </p>
                 {current.steps.map((step, i) => (

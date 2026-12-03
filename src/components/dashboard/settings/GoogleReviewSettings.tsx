@@ -39,7 +39,7 @@ const GoogleReviewSettings = ({ canEdit }: { canEdit: boolean }) => {
         Mais avaliações deixam a barbearia mais bem colocada no Google Maps.
       </p>
       <div>
-        <label htmlFor="google-review" className="block text-white/55 text-xs font-body mb-1.5">Link de avaliação do Google</label>
+        <label htmlFor="google-review" className="block text-white/70 text-xs font-body mb-1.5">Link de avaliação do Google</label>
         <div className="flex flex-col sm:flex-row gap-2">
           <input id="google-review" value={url} onChange={e => setUrl(e.target.value)} disabled={!canEdit}
             placeholder="https://g.page/r/…/review"
@@ -60,7 +60,7 @@ const GoogleReviewSettings = ({ canEdit }: { canEdit: boolean }) => {
         </div>
         {!ok && <p className="text-red-300 text-xs font-body mt-1.5">Cole o link completo, começando com https://</p>}
       </div>
-      <details className="text-white/55 text-xs font-body">
+      <details className="text-white/70 text-xs font-body">
         <summary className="cursor-pointer hover:text-white/80">Onde pego esse link?</summary>
         <ol className="list-decimal pl-5 mt-2 space-y-1 leading-relaxed">
           <li>Pesquise o nome da sua barbearia no Google, logado na conta que administra o perfil.</li>

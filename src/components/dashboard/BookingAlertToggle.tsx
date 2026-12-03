@@ -121,7 +121,7 @@ const BookingAlertToggle = ({ barbershopId, compact = false, locked = false }: P
       <span className={`whitespace-nowrap ${on ? 'text-white/70' : 'text-white/65'}`}>Avisos de agenda</span>
       <span
         className={`ml-auto text-[10px] font-semibold uppercase tracking-wider ${
-          on || blocked ? 'text-amber-400' : 'text-white/55'
+          on || blocked ? 'text-amber-400' : 'text-white/70'
         }`}
       >
         {blocked ? 'Pro' : on ? 'Ligado' : 'Desligado'}

@@ -108,7 +108,7 @@ const MpSubscription = ({ plan, returned = false }: Props) => {
           <button type="button" className={SECONDARY} disabled={busy !== null} onClick={() => setConfirmCancel(true)}>
             {busy === 'cancel' ? spinner : 'Cancelar assinatura'}
           </button>
-          <p className="text-white/55 text-xs font-body text-center">Trocar cartão abre a página do Mercado Pago.</p>
+          <p className="text-white/70 text-xs font-body text-center">Trocar cartão abre a página do Mercado Pago.</p>
         </>
       ) : (
         <form className="space-y-3" onSubmit={e => { e.preventDefault(); void subscribe() }}>
@@ -118,20 +118,20 @@ const MpSubscription = ({ plan, returned = false }: Props) => {
               type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)}
               className="w-full rounded-lg bg-[#0f0f0f] border border-[#2a2a2a] px-3 py-2.5 text-base sm:text-sm text-white font-body outline-none focus:border-amber-500/60"
             />
-            <span className="block text-white/55 text-xs font-body">
+            <span className="block text-white/70 text-xs font-body">
               Pague com a conta desse e-mail. Com outro, o Mercado Pago recusa.
             </span>
           </label>
           <button type="submit" className={PRIMARY} disabled={busy !== null}>
             {busy === 'subscribe' ? spinner : <>Assinar o {chosen.name}, {money(chosen.price)}/mês <ExternalLink className="w-3.5 h-3.5 opacity-60" /></>}
           </button>
-          <p className="text-white/55 text-xs font-body text-center">
+          <p className="text-white/70 text-xs font-body text-center">
             {startsLater
               ? `A primeira cobrança fica para ${day(startsLater)}, quando termina o período que você já pagou.`
               : 'A cobrança é feita na hora. O plano libera quando o Mercado Pago confirmar.'}
           </p>
           {waiting && (
-            <button type="button" className="block mx-auto text-white/55 text-xs font-body underline underline-offset-4"
+            <button type="button" className="block mx-auto text-white/70 text-xs font-body underline underline-offset-4"
               disabled={busy !== null} onClick={() => manage('cancel', {})}>
               Desistir da assinatura pendente
             </button>

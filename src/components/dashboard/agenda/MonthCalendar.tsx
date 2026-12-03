@@ -44,7 +44,7 @@ const MonthCalendar = ({ selected, today, counts, onSelect }: Props) => {
         </button>
       </div>
 
-      <div className="grid grid-cols-7 text-center text-xs font-body text-white/45 pb-2">
+      <div className="grid grid-cols-7 text-center text-xs font-body text-white/65 pb-2">
         {WEEKDAYS.map(d => <span key={d}>{d}</span>)}
       </div>
       <div className="grid grid-cols-7 gap-1">
@@ -67,12 +67,12 @@ const MonthCalendar = ({ selected, today, counts, onSelect }: Props) => {
               }`}
             >
               <span className={`text-base leading-none tabular-nums ${
-                isSelected ? 'text-[#0a0a0a] font-bold' : isToday ? 'text-amber-400 font-bold' : past ? 'text-white/35' : 'text-white/90 font-medium'
+                isSelected ? 'text-[#0a0a0a] font-bold' : isToday ? 'text-amber-400 font-bold' : past ? 'text-white/55' : 'text-white/90 font-medium'
               }`}>
                 {Number(date.slice(8))}
               </span>
               <span className={`h-3.5 sm:h-4 text-[11px] leading-[14px] sm:leading-4 tabular-nums ${
-                isSelected ? 'text-[#0a0a0a] font-semibold' : past ? 'text-white/35' : 'text-amber-400'
+                isSelected ? 'text-[#0a0a0a] font-semibold' : past ? 'text-white/55' : 'text-amber-400'
               }`}>
                 {n > 0 && <>{n}<span className="hidden sm:inline"> {n === 1 ? 'horário' : 'horários'}</span></>}
               </span>
@@ -80,7 +80,7 @@ const MonthCalendar = ({ selected, today, counts, onSelect }: Props) => {
           )
         })}
       </div>
-      <p className="mt-3 pt-3 border-t border-[#222] pl-1 text-xs font-body text-white/45">
+      <p className="mt-3 pt-3 border-t border-[#222] pl-1 text-xs font-body text-white/65">
         {total} {total === 1 ? 'horário' : 'horários'} no mês, sem contar cancelados
       </p>
     </div>

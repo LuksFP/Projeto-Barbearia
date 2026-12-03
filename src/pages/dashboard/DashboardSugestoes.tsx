@@ -215,7 +215,7 @@ const DashboardSugestoes = () => {
             <Send className="w-4 h-4" />
             {sending ? 'Enviando…' : 'Enviar sugestão'}
           </button>
-          <span className="text-white/55 text-xs font-body tabular-nums">{body.length}/{MAX_LEN}</span>
+          <span className="text-white/70 text-xs font-body tabular-nums">{body.length}/{MAX_LEN}</span>
         </div>
       </form>
 
@@ -224,9 +224,9 @@ const DashboardSugestoes = () => {
         <p className="text-white/60 text-xs font-body mb-4">Toda a equipe vê esta lista. Dá pra apagar a sua enquanto ela estiver como “Recebida”.</p>
 
         {loading ? (
-          <p className="text-white/55 text-sm font-body py-6">Carregando…</p>
+          <p className="text-white/70 text-sm font-body py-6">Carregando…</p>
         ) : list.length === 0 ? (
-          <p className="text-white/55 text-sm font-body py-6">Nenhuma sugestão ainda. A primeira pode ser a sua.</p>
+          <p className="text-white/70 text-sm font-body py-6">Nenhuma sugestão ainda. A primeira pode ser a sua.</p>
         ) : (
           <ol className="divide-y divide-[#1f1f1f] border-y border-[#1f1f1f]">
             {list.map(s => {
@@ -252,7 +252,7 @@ const DashboardSugestoes = () => {
                         type="button"
                         onClick={() => void remove(s)}
                         aria-label="Apagar sugestão"
-                        className="p-1 text-white/55 hover:text-red-400 transition-colors"
+                        className="p-1 text-white/70 hover:text-red-400 transition-colors"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>

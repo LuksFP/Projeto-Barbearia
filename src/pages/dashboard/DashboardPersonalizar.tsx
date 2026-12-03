@@ -48,10 +48,10 @@ const Field = ({
 }) => (
   <div className="space-y-1.5">
     <div className="flex items-center justify-between">
-      <label className="text-xs font-semibold text-white/55 font-body tracking-wide uppercase">
+      <label className="text-xs font-semibold text-white/70 font-body tracking-wide uppercase">
         {label}
       </label>
-      {hint && <span className="text-white/45 text-xs font-body">{hint}</span>}
+      {hint && <span className="text-white/65 text-xs font-body">{hint}</span>}
     </div>
     {multiline ? (
       <textarea
@@ -152,7 +152,7 @@ const DashboardPersonalizar = () => {
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-white/55 text-sm font-body mb-1">Site público</p>
+          <p className="text-white/70 text-sm font-body mb-1">Site público</p>
           <h1 className="font-heading text-3xl tracking-wide text-white">PERSONALIZAR</h1>
         </div>
         <div className="flex items-center gap-3 flex-wrap">
@@ -175,7 +175,7 @@ const DashboardPersonalizar = () => {
                   ? 'bg-emerald-500 text-white'
                   : hasChanges && validationErrors.length === 0
                   ? 'bg-amber-500 text-[#0a0a0a] hover:bg-amber-400'
-                  : 'bg-white/5 text-white/45 cursor-not-allowed'
+                  : 'bg-white/5 text-white/65 cursor-not-allowed'
               }`}
             >
               {saved ? <><Check className="w-4 h-4" /> Salvo</> : 'Salvar alterações'}
@@ -229,7 +229,7 @@ const DashboardPersonalizar = () => {
                 </h2>
 
                 <div>
-                  <p className="text-white/55 text-xs font-body mb-3">Paletas prontas</p>
+                  <p className="text-white/70 text-xs font-body mb-3">Paletas prontas</p>
                   <div className="flex gap-2 flex-wrap">
                     {COLOR_PRESETS.map(preset => (
                       <button
@@ -249,7 +249,7 @@ const DashboardPersonalizar = () => {
                             <Check className="w-3.5 h-3.5 text-white absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
                           )}
                         </div>
-                        <span className="text-white/55 text-xs font-body group-hover:text-white/75 transition-colors">
+                        <span className="text-white/70 text-xs font-body group-hover:text-white/75 transition-colors">
                           {preset.label}
                         </span>
                       </button>
@@ -259,7 +259,7 @@ const DashboardPersonalizar = () => {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-white/55 font-body tracking-wide uppercase">
+                    <label className="text-xs font-semibold text-white/70 font-body tracking-wide uppercase">
                       Cor principal
                     </label>
                     <button
@@ -272,7 +272,7 @@ const DashboardPersonalizar = () => {
                     <input ref={primaryRef} type="color" value={draft.primaryColor} onChange={e => handleField('primaryColor', e.target.value)} className="sr-only" />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-white/55 font-body tracking-wide uppercase">
+                    <label className="text-xs font-semibold text-white/70 font-body tracking-wide uppercase">
                       Cor de destaque
                     </label>
                     <button
@@ -342,7 +342,7 @@ const DashboardPersonalizar = () => {
                   className="h-2 rounded-full"
                   style={{ background: `linear-gradient(90deg, ${draft.primaryColor}, ${draft.accentColor})` }}
                 />
-                <p className="text-white/45 text-xs font-body text-center">Atualiza em tempo real</p>
+                <p className="text-white/65 text-xs font-body text-center">Atualiza em tempo real</p>
               </div>
 
               {/* Foto de capa */}
@@ -370,7 +370,7 @@ const DashboardPersonalizar = () => {
                   <button
                     onClick={() => coverInputRef.current?.click()}
                     disabled={uploadingCover}
-                    className="w-full h-28 rounded-xl border-2 border-dashed border-[#2a2a2a] hover:border-amber-500/40 flex flex-col items-center justify-center gap-2 text-white/55 hover:text-white/75 transition-all"
+                    className="w-full h-28 rounded-xl border-2 border-dashed border-[#2a2a2a] hover:border-amber-500/40 flex flex-col items-center justify-center gap-2 text-white/70 hover:text-white/75 transition-all"
                   >
                     {uploadingCover ? (
                       <><Loader2 className="w-6 h-6 animate-spin" /><span className="text-xs font-body">Enviando...</span></>
@@ -383,7 +383,7 @@ const DashboardPersonalizar = () => {
                 {uploadError && <p className="text-red-400 text-xs font-body">{uploadError}</p>}
 
                 <input ref={coverInputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={handleCoverUpload} className="sr-only" />
-                <p className="text-white/55 text-xs font-body">Recomendado: 1920×600 px.</p>
+                <p className="text-white/70 text-xs font-body">Recomendado: 1920×600 px.</p>
               </div>
             </div>
           </motion.div>
@@ -474,7 +474,7 @@ const DashboardPersonalizar = () => {
       {hasChanges && (
         <button
           onClick={() => setDraft({ ...barbershop })}
-          className="flex items-center gap-1.5 text-white/45 hover:text-white/70 text-xs font-body transition-colors"
+          className="flex items-center gap-1.5 text-white/65 hover:text-white/70 text-xs font-body transition-colors"
         >
           <RefreshCw className="w-3 h-3" />
           Descartar alterações

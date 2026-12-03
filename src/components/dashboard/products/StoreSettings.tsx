@@ -95,7 +95,7 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
             </div>
           ) : (
             <div>
-              <p className="text-white/50 text-xs font-body mb-2">
+              <p className="text-white/70 text-xs font-body mb-2">
                 Aparecem no agendamento: {selected.size}{limit !== null ? ` de ${limit}` : ''}
               </p>
               <ul className="divide-y divide-white/5 rounded-lg border border-white/5">
@@ -114,8 +114,8 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
                       />
                       <label htmlFor={`bump-${p.id}`} className="flex-1 min-w-0 text-sm font-body text-white/85 truncate">
                         {p.name}
-                        <span className="text-white/45"> · R$ {p.price.toFixed(2).replace('.', ',')}</span>
-                        {!p.visibleOnSite && <span className="text-white/45"> · fora do site</span>}
+                        <span className="text-white/65"> · R$ {p.price.toFixed(2).replace('.', ',')}</span>
+                        {!p.visibleOnSite && <span className="text-white/65"> · fora do site</span>}
                         {p.stock === 0 && <span className="text-red-300/80"> · sem estoque</span>}
                       </label>
                     </li>
@@ -123,7 +123,7 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
                 })}
               </ul>
               {atLimit && products.length > selected.size && (
-                <p className="text-white/50 text-xs font-body mt-2">Limite do {PLAN_NAME[plan]}. Desmarque um pra trocar.</p>
+                <p className="text-white/70 text-xs font-body mt-2">Limite do {PLAN_NAME[plan]}. Desmarque um pra trocar.</p>
               )}
             </div>
           )
@@ -135,7 +135,7 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
         <div className="flex-1">
           <p className="flex items-center gap-2 text-white text-sm font-semibold font-body">
             Loja no site
-            {!premium && <Lock className="w-3.5 h-3.5 text-white/40" aria-hidden />}
+            {!premium && <Lock className="w-3.5 h-3.5 text-white/65" aria-hidden />}
           </p>
           {premium ? (
             <p className="text-white/60 text-xs font-body mt-0.5">

@@ -40,7 +40,7 @@ const Plaque = ({ name, dim }: { name: string; dim?: boolean }) => (
 )
 
 const field = 'w-full bg-[#0f0f0f] border border-[#2a2a2a] rounded-md px-3 py-2 text-base sm:text-sm text-white font-body focus:outline-none focus:border-amber-500/60'
-const label = 'text-white/55 text-xs font-body mb-1.5 block'
+const label = 'text-white/70 text-xs font-body mb-1.5 block'
 
 const PlaqueGoal = ({ barbershopId, shopName, months, canClaim }: Props) => {
   const [claim, setClaim] = useState<PlaqueClaim | null | undefined>(undefined)
@@ -87,7 +87,7 @@ const PlaqueGoal = ({ barbershopId, shopName, months, canClaim }: Props) => {
           <ol className="flex items-center gap-2 mt-4">
             {steps.map((s, i) => (
               <li key={s.key} className="flex items-center gap-2">
-                <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-body border ${i <= at ? 'border-[#e9c46a]/40 bg-[#e9c46a]/10 text-[#f0cd73]' : 'border-[#2a2a2a] text-white/35'}`}>
+                <span className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-body border ${i <= at ? 'border-[#e9c46a]/40 bg-[#e9c46a]/10 text-[#f0cd73]' : 'border-[#2a2a2a] text-white/55'}`}>
                   <s.icon className="w-3 h-3" />{s.label}
                 </span>
                 {i < steps.length - 1 && <span className={`w-4 h-px ${i < at ? 'bg-[#e9c46a]/50' : 'bg-[#2a2a2a]'}`} />}
@@ -141,7 +141,7 @@ const PlaqueGoal = ({ barbershopId, shopName, months, canClaim }: Props) => {
                 <Award className="w-4 h-4" />Receber minha placa
               </button>
             ) : (
-              <p className="mt-3 text-white/50 text-xs font-body">Peça pro dono da barbearia entrar e pedir a placa.</p>
+              <p className="mt-3 text-white/70 text-xs font-body">Peça pro dono da barbearia entrar e pedir a placa.</p>
             )}
           </div>
         </motion.div>
@@ -219,10 +219,10 @@ const PlaqueGoal = ({ barbershopId, shopName, months, canClaim }: Props) => {
       <div className="flex-1 min-w-[240px]">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="text-white text-sm font-semibold font-body">Placa BarberPro dos R$ 10 mil</p>
-          <p className="text-white/50 text-xs font-body">fature R$ 10 mil num mês e a gente manda a placa</p>
+          <p className="text-white/70 text-xs font-body">fature R$ 10 mil num mês e a gente manda a placa</p>
         </div>
         <p className="mt-2 font-heading text-2xl text-white tabular-nums">
-          {brl0(revenueNow)} <span className="text-white/35 text-base">/ R$ 10.000 em {monthName(cur)}</span>
+          {brl0(revenueNow)} <span className="text-white/55 text-base">/ R$ 10.000 em {monthName(cur)}</span>
         </p>
 
         {/* Barra com marcos de 2,5 mil em 2,5 mil e o recorde */}
@@ -236,17 +236,17 @@ const PlaqueGoal = ({ barbershopId, shopName, months, canClaim }: Props) => {
             <span className="absolute -top-1 -bottom-1 w-0.5 bg-white/60 rounded" style={{ left: `${recordPct}%` }} title={`Recorde: ${brl0(record.total)}`} />
           )}
         </div>
-        <div className="flex justify-between mt-1 text-[10px] text-white/35 font-body tabular-nums">
+        <div className="flex justify-between mt-1 text-[10px] text-white/55 font-body tabular-nums">
           <span>0</span><span>2,5 mil</span><span>5 mil</span><span>7,5 mil</span><span>10 mil</span>
         </div>
 
         <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3 text-xs font-body">
           <span className="text-white/70">Faltam <b className="text-white">{brl0(missing)}</b></span>
-          <span className={projected >= PLAQUE_GOAL ? 'text-emerald-400' : 'text-white/55'}>
+          <span className={projected >= PLAQUE_GOAL ? 'text-emerald-400' : 'text-white/70'}>
             No ritmo de hoje, {monthName(cur)} fecha em {brl0(projected)}{projected >= PLAQUE_GOAL ? ': dá pra bater!' : ''}
           </span>
           {record && (
-            <span className="text-white/45">
+            <span className="text-white/65">
               Recorde: {monthName(record.month)}, {brl0(record.total)}{record.total < PLAQUE_GOAL ? ` (faltaram ${brl0(PLAQUE_GOAL - record.total)})` : ''}
             </span>
           )}

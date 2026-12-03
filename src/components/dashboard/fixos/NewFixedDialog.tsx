@@ -36,7 +36,7 @@ interface Props {
 
 const iso = (d: Date) => d.toLocaleDateString('sv-SE')
 const field = 'w-full bg-[#0f0f0f] border border-[#2a2a2a] rounded-md px-3 py-2 text-sm text-white font-body focus:outline-none focus:border-amber-500/60'
-const label = 'text-white/55 text-xs font-body mb-1.5 block'
+const label = 'text-white/70 text-xs font-body mb-1.5 block'
 const chip = (on: boolean) =>
   `px-2.5 py-1.5 rounded-md text-xs font-body border ${on ? 'bg-amber-500/15 border-amber-500/50 text-amber-300' : 'border-[#2a2a2a] text-white/65 hover:text-white'}`
 
@@ -131,7 +131,7 @@ const NewFixedDialog = ({ open, onClose, loadDay, onCreate }: Props) => {
                     <button key={c.id} type="button" onMouseDown={e => e.preventDefault()}
                       onClick={() => { setName(c.name); setPhone(c.phone); setSuggest(false) }}
                       className="w-full text-left px-3 py-2 text-sm font-body hover:bg-white/5">
-                      {c.name} <span className="text-white/40">{c.phone}</span>
+                      {c.name} <span className="text-white/65">{c.phone}</span>
                     </button>
                   ))}
                 </div>
@@ -164,7 +164,7 @@ const NewFixedDialog = ({ open, onClose, loadDay, onCreate }: Props) => {
               ))}
             </div>
             {picked.length > 0 && (
-              <p className="text-white/45 text-xs font-body mt-1.5">
+              <p className="text-white/65 text-xs font-body mt-1.5">
                 {duration} min · {price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
               </p>
             )}
@@ -182,11 +182,11 @@ const NewFixedDialog = ({ open, onClose, loadDay, onCreate }: Props) => {
           <div>
             <span className={label}>Hora {barber ? `(livres de ${barber.name} nesse dia)` : ''}</span>
             {!barberId ? (
-              <p className="text-white/40 text-xs font-body">Escolha o barbeiro primeiro.</p>
+              <p className="text-white/65 text-xs font-body">Escolha o barbeiro primeiro.</p>
             ) : dayApts === null ? (
-              <Loader2 className="w-4 h-4 animate-spin text-white/40" />
+              <Loader2 className="w-4 h-4 animate-spin text-white/65" />
             ) : slots.length === 0 ? (
-              <p className="text-white/50 text-xs font-body">Nenhum horário livre nesse dia. Tente outra data.</p>
+              <p className="text-white/70 text-xs font-body">Nenhum horário livre nesse dia. Tente outra data.</p>
             ) : (
               <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
                 {slots.map(s => (
@@ -202,9 +202,9 @@ const NewFixedDialog = ({ open, onClose, loadDay, onCreate }: Props) => {
 
           {time && (
             <div className="rounded-md border border-[#2a2a2a] bg-[#0f0f0f] p-3">
-              <p className="text-white/55 text-xs font-body mb-1">Já entram na Agenda às {time}</p>
-              <p className="text-white/85 text-sm font-body leading-relaxed">{dates.map(shortDate).join(' · ')} <span className="text-white/45">e assim por diante</span></p>
-              <p className="text-white/40 text-xs font-body mt-1.5">Data que bater com outro horário é pulada e aparece no aviso.</p>
+              <p className="text-white/70 text-xs font-body mb-1">Já entram na Agenda às {time}</p>
+              <p className="text-white/85 text-sm font-body leading-relaxed">{dates.map(shortDate).join(' · ')} <span className="text-white/65">e assim por diante</span></p>
+              <p className="text-white/65 text-xs font-body mt-1.5">Data que bater com outro horário é pulada e aparece no aviso.</p>
             </div>
           )}
         </div>

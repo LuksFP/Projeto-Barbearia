@@ -197,7 +197,7 @@ const DashboardAssinatura = () => {
   return (
     <div className="space-y-6 max-w-2xl mx-auto">
       <div>
-        <p className="text-white/55 text-sm font-body mb-1">Seu plano no BarberPro</p>
+        <p className="text-white/70 text-sm font-body mb-1">Seu plano no BarberPro</p>
         <h1 className="font-heading text-3xl tracking-wide text-white">ASSINATURA</h1>
       </div>
 
@@ -294,7 +294,7 @@ const DashboardAssinatura = () => {
 
         <div className="grid grid-cols-2 gap-4">
           <div className="p-4 rounded-xl bg-[#0f0f0f] border border-[#1f1f1f]">
-            <p className="text-white/55 text-xs font-body mb-1 flex items-center gap-1.5">
+            <p className="text-white/70 text-xs font-body mb-1 flex items-center gap-1.5">
               <CalendarDays className="w-3 h-3" />
               Início
             </p>
@@ -302,7 +302,7 @@ const DashboardAssinatura = () => {
           </div>
           {account.planStatus === 'cancelling' && account.cancelAt && (
             <div className="p-4 rounded-xl bg-[#0f0f0f] border border-orange-500/20">
-              <p className="text-white/55 text-xs font-body mb-1 flex items-center gap-1.5">
+              <p className="text-white/70 text-xs font-body mb-1 flex items-center gap-1.5">
                 <XCircle className="w-3 h-3 text-orange-400" />
                 Acesso até
               </p>
@@ -311,7 +311,7 @@ const DashboardAssinatura = () => {
           )}
           {account.planStatus === 'trial' && account.trialEndsAt && (
             <div className="p-4 rounded-xl bg-[#0f0f0f] border border-[#1f1f1f]">
-              <p className="text-white/55 text-xs font-body mb-1 flex items-center gap-1.5">
+              <p className="text-white/70 text-xs font-body mb-1 flex items-center gap-1.5">
                 <Clock className="w-3 h-3" />
                 Trial encerra
               </p>
@@ -320,7 +320,7 @@ const DashboardAssinatura = () => {
           )}
           {planConfig && (
             <div className="p-4 rounded-xl bg-[#0f0f0f] border border-[#1f1f1f]">
-              <p className="text-white/55 text-xs font-body mb-1 flex items-center gap-1.5">
+              <p className="text-white/70 text-xs font-body mb-1 flex items-center gap-1.5">
                 <CreditCard className="w-3 h-3" />
                 Valor
               </p>
@@ -334,7 +334,7 @@ const DashboardAssinatura = () => {
         {/* Benefícios do plano */}
         {planConfig && (
           <div className="space-y-2">
-            <p className="text-white/55 text-xs font-body uppercase tracking-wide">Incluso no plano</p>
+            <p className="text-white/70 text-xs font-body uppercase tracking-wide">Incluso no plano</p>
             <ul className="space-y-1.5">
               {planConfig.features.map((f, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm font-body text-white/75">
@@ -352,7 +352,7 @@ const DashboardAssinatura = () => {
             (chosenPlan ?? account.plan) ? (
               <MpSubscription plan={(chosenPlan ?? account.plan)!} returned={returnedFromMp} />
             ) : (
-              <p className="text-white/55 text-xs font-body text-center">Escolha um plano abaixo pra voltar a usar o painel.</p>
+              <p className="text-white/70 text-xs font-body text-center">Escolha um plano abaixo pra voltar a usar o painel.</p>
             )
           ) : hasSubscription ? (
             <>
@@ -372,7 +372,7 @@ const DashboardAssinatura = () => {
                 <p className="text-red-400 text-xs font-body text-center">{portalError}</p>
               )}
 
-              <p className="text-white/55 text-xs font-body text-center">
+              <p className="text-white/70 text-xs font-body text-center">
                 Atualizar cartão, ver faturas ou cancelar no portal Stripe. Pra mudar de plano, use a lista abaixo.
               </p>
             </>
@@ -389,14 +389,14 @@ const DashboardAssinatura = () => {
                   <><CreditCard className="w-4 h-4" /> Assinar o {planConfig.name} — R$ {fmt(planConfig.price)}/{planConfig.period}</>
                 )}
               </button>
-              <p className="text-white/55 text-xs font-body text-center">
+              <p className="text-white/70 text-xs font-body text-center">
                 {account.planStatus === 'trial'
                   ? 'O teste continua até o fim. Assinando agora, nada do que você já configurou se perde.'
                   : 'Pagamento pelo Stripe. O acesso libera assim que a cobrança confirmar.'}
               </p>
             </>
           ) : (
-            <p className="text-white/55 text-xs font-body text-center">
+            <p className="text-white/70 text-xs font-body text-center">
               Escolha um plano abaixo pra voltar a usar o painel.
             </p>
           )}
@@ -446,7 +446,7 @@ const DashboardAssinatura = () => {
                         <span className="ml-2 text-xs text-amber-400 font-normal">{plan.highlight}</span>
                       )}
                       {isDowngrade && (
-                        <span className="ml-2 text-xs text-white/55 font-normal">downgrade</span>
+                        <span className="ml-2 text-xs text-white/70 font-normal">downgrade</span>
                       )}
                     </p>
                     <p className="text-white/65 text-xs font-body mt-0.5">
@@ -454,8 +454,8 @@ const DashboardAssinatura = () => {
                     </p>
                   </div>
                   {upgradeLoading === plan.id
-                    ? <Loader2 className="w-4 h-4 text-white/55 animate-spin" />
-                    : <ArrowUpRight className="w-4 h-4 text-white/55 group-hover:text-amber-400 transition-colors" />
+                    ? <Loader2 className="w-4 h-4 text-white/70 animate-spin" />
+                    : <ArrowUpRight className="w-4 h-4 text-white/70 group-hover:text-amber-400 transition-colors" />
                   }
                 </button>
               )

@@ -182,7 +182,7 @@ const MembershipForm = ({ draft, onChange, onSave, onCancel, saving, barbers }: 
               <li key={i} className="flex items-center gap-2 text-sm font-body text-white/75">
                 <Check className="w-3.5 h-3.5 text-amber-400/60 shrink-0" />
                 <span className="flex-1">{b}</span>
-                <button onClick={() => removeBenefit(i)} className="text-white/45 hover:text-red-400 transition-colors">
+                <button onClick={() => removeBenefit(i)} className="text-white/65 hover:text-red-400 transition-colors">
                   <X className="w-3.5 h-3.5" />
                 </button>
               </li>
@@ -245,13 +245,13 @@ const PlanCard = ({ mem, onEdit, editing }: PlanCardProps) => {
               </span>
             )}
           </div>
-          <p className="text-white/55 text-xs font-body">{PERIOD_LABELS[mem.period]}</p>
+          <p className="text-white/70 text-xs font-body">{PERIOD_LABELS[mem.period]}</p>
         </div>
         <div className="text-right shrink-0 ml-4">
           <p className={`font-heading text-2xl ${isBarberPlan ? 'text-blue-400' : 'text-amber-400'}`}>
             R$ {mem.price}
           </p>
-          <p className="text-white/55 text-xs font-body">{mem.subscriberCount} assinantes</p>
+          <p className="text-white/70 text-xs font-body">{mem.subscriberCount} assinantes</p>
         </div>
       </div>
 
@@ -265,7 +265,7 @@ const PlanCard = ({ mem, onEdit, editing }: PlanCardProps) => {
       </ul>
 
       <div className="space-y-1.5 mb-5">
-        <div className="flex justify-between text-xs font-body text-white/45">
+        <div className="flex justify-between text-xs font-body text-white/65">
           <span>Assinantes</span>
           <span>{mem.subscriberCount} / 50</span>
         </div>
@@ -406,7 +406,7 @@ const DashboardClube = () => {
     return (
       <div className="space-y-6 max-w-2xl">
         <div>
-          <p className="text-white/55 text-sm font-body mb-1">Recorrência e benefícios</p>
+          <p className="text-white/70 text-sm font-body mb-1">Recorrência e benefícios</p>
           <h1 className="font-heading text-3xl tracking-wide text-white">CLUBE VIP</h1>
         </div>
         <p className="text-white/70 text-sm font-body leading-relaxed">
@@ -424,7 +424,7 @@ const DashboardClube = () => {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-white/55 text-sm font-body mb-1">Recorrência e benefícios</p>
+          <p className="text-white/70 text-sm font-body mb-1">Recorrência e benefícios</p>
           <h1 className="font-heading text-3xl tracking-wide text-white">CLUBE VIP</h1>
         </div>
         {view === 'planos' && (
@@ -476,7 +476,7 @@ const DashboardClube = () => {
             className="p-5 rounded-xl bg-[#161616] border border-[#262626]"
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="text-white/55 text-xs font-body">{kpi.label}</span>
+              <span className="text-white/70 text-xs font-body">{kpi.label}</span>
               <div className="w-7 h-7 rounded-lg bg-amber-500/[0.15] border border-amber-500/25 flex items-center justify-center">
                 <kpi.icon className="w-3.5 h-3.5 text-amber-400" />
               </div>
@@ -490,7 +490,7 @@ const DashboardClube = () => {
       <AnimatePresence>
         {creating && (
           <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-            <p className="text-white/55 text-xs font-semibold tracking-widest uppercase font-body mb-3">Novo plano</p>
+            <p className="text-white/70 text-xs font-semibold tracking-widest uppercase font-body mb-3">Novo plano</p>
             <MembershipForm
               draft={newDraft}
               onChange={setNewDraft}
@@ -508,7 +508,7 @@ const DashboardClube = () => {
         <div>
           <div className="flex items-center gap-2 mb-3 px-1">
             <Building2 className="w-3.5 h-3.5 text-amber-400/50" />
-            <p className="text-white/55 text-xs font-semibold tracking-widest uppercase font-body">Planos da barbearia</p>
+            <p className="text-white/70 text-xs font-semibold tracking-widest uppercase font-body">Planos da barbearia</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {barbershopPlans.map(mem => (
@@ -546,7 +546,7 @@ const DashboardClube = () => {
         <div>
           <div className="flex items-center gap-2 mb-3 px-1">
             <Scissors className="w-3.5 h-3.5 text-blue-400/50" />
-            <p className="text-white/55 text-xs font-semibold tracking-widest uppercase font-body">Planos por barbeiro</p>
+            <p className="text-white/70 text-xs font-semibold tracking-widest uppercase font-body">Planos por barbeiro</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {barberPlans.map(mem => (
@@ -580,7 +580,7 @@ const DashboardClube = () => {
       )}
 
       {memberships.length === 0 && !creating && (
-        <div className="text-center py-16 text-white/55 font-body text-sm">
+        <div className="text-center py-16 text-white/70 font-body text-sm">
           Nenhum plano criado ainda.{' '}
           <button
             onClick={() => { setCreating(true); setNewDraft(EMPTY_DRAFT) }}

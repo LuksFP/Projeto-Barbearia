@@ -66,7 +66,7 @@ const AppointmentExtras = ({ apt, shop, reviewUrl, onReminded, onReviewRequested
       )}
 
       {waFixed && (apt.remindedAt ? (
-        <button type="button" onClick={sendFixed} className={`${btn} border-transparent text-white/55 hover:bg-white/[0.06] hover:text-white`} title="Mandar de novo">
+        <button type="button" onClick={sendFixed} className={`${btn} border-transparent text-white/70 hover:bg-white/[0.06] hover:text-white`} title="Mandar de novo">
           <Check className="w-3 h-3 text-emerald-400" />Mensagem enviada
         </button>
       ) : (
@@ -77,7 +77,7 @@ const AppointmentExtras = ({ apt, shop, reviewUrl, onReminded, onReviewRequested
 
       {done && (wa ? (
         apt.reviewRequestedAt ? (
-          <button type="button" onClick={askReview} className={`${btn} border-transparent text-white/55 hover:bg-white/[0.06] hover:text-white`} title="Pedir de novo">
+          <button type="button" onClick={askReview} className={`${btn} border-transparent text-white/70 hover:bg-white/[0.06] hover:text-white`} title="Pedir de novo">
             <Check className="w-3 h-3 text-emerald-400" />Avaliação pedida
           </button>
         ) : (
@@ -86,7 +86,7 @@ const AppointmentExtras = ({ apt, shop, reviewUrl, onReminded, onReviewRequested
           </button>
         )
       ) : !apt.clientPhone ? null : (
-        <Link to="/dashboard/configuracoes#avaliacoes" className="text-[11px] text-white/45 hover:text-amber-300 font-body underline underline-offset-2">
+        <Link to="/dashboard/configuracoes#avaliacoes" className="text-[11px] text-white/65 hover:text-amber-300 font-body underline underline-offset-2">
           Pedir avaliação no Google: cadastre o link
         </Link>
       ))}
@@ -98,14 +98,14 @@ const AppointmentExtras = ({ apt, shop, reviewUrl, onReminded, onReviewRequested
       )}
 
       {showRepeat && (
-        <button type="button" onClick={() => onRepeat(apt)} className={`${btn} max-sm:hidden border-transparent text-white/55 hover:bg-white/[0.06] hover:text-white`}>
+        <button type="button" onClick={() => onRepeat(apt)} className={`${btn} max-sm:hidden border-transparent text-white/70 hover:bg-white/[0.06] hover:text-white`}>
           <Repeat className="w-3 h-3" />Repetir
         </button>
       )}
 
       {apt.recurrenceId && open && (
         <button type="button" onClick={() => void stop()} onBlur={() => setArmedStop(false)}
-          className={`${btn} max-sm:hidden ${armedStop ? 'border-red-500/50 bg-red-500/10 text-red-300' : 'border-transparent text-white/45 hover:bg-white/[0.06] hover:text-red-300'}`}>
+          className={`${btn} max-sm:hidden ${armedStop ? 'border-red-500/50 bg-red-500/10 text-red-300' : 'border-transparent text-white/65 hover:bg-white/[0.06] hover:text-red-300'}`}>
           {armedStop ? 'Toque de novo: cancela os próximos' : 'Parar repetição'}
         </button>
       )}

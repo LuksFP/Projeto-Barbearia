@@ -92,7 +92,7 @@ const FinancialComparison = ({ months }: { months: MonthRevenue[] }) => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Mês atual */}
         <div className="p-5 rounded-xl bg-[#161616] border border-[#262626]">
-          <p className="text-white/55 text-xs font-body mb-3">{current.label} — parcial</p>
+          <p className="text-white/70 text-xs font-body mb-3">{current.label} — parcial</p>
           <p className="font-heading text-3xl text-white mb-1">R$ {fmt(current.total)}</p>
           <div className={`flex items-center gap-1 text-xs font-body ${isUp ? 'text-emerald-400' : 'text-red-400'}`}>
             {isUp ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
@@ -102,14 +102,14 @@ const FinancialComparison = ({ months }: { months: MonthRevenue[] }) => {
 
         {/* Mês anterior */}
         <div className="p-5 rounded-xl bg-[#161616] border border-[#262626]">
-          <p className="text-white/55 text-xs font-body mb-3">{previous.label} — fechado</p>
+          <p className="text-white/70 text-xs font-body mb-3">{previous.label} — fechado</p>
           <p className="font-heading text-3xl text-white/75 mb-1">R$ {fmt(previous.total)}</p>
-          <p className="text-white/45 text-xs font-body">mês anterior</p>
+          <p className="text-white/65 text-xs font-body">mês anterior</p>
         </div>
 
         {/* Projeção */}
         <div className="p-5 rounded-xl bg-[#161616] border border-amber-500/15">
-          <p className="text-white/55 text-xs font-body mb-3">{current.label} — projeção</p>
+          <p className="text-white/70 text-xs font-body mb-3">{current.label} — projeção</p>
           <p className="font-heading text-3xl text-amber-400 mb-1">R$ {fmt(projected)}</p>
           <div className={`flex items-center gap-1 text-xs font-body ${projUp ? 'text-emerald-400' : 'text-red-400'}`}>
             {projUp ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
@@ -121,7 +121,7 @@ const FinancialComparison = ({ months }: { months: MonthRevenue[] }) => {
       {/* Barras por categoria */}
       <div className="p-5 rounded-xl bg-[#161616] border border-[#262626] space-y-4">
         <div className="flex items-center justify-between">
-          <p className="text-white/55 text-xs font-semibold tracking-widest uppercase font-body">Por categoria</p>
+          <p className="text-white/70 text-xs font-semibold tracking-widest uppercase font-body">Por categoria</p>
           <div className="flex items-center gap-4 text-xs font-body">
             <span className="flex items-center gap-1.5 text-white/65">
               <span className="w-2.5 h-2.5 rounded-sm bg-white/20 inline-block" />{previous.label}
@@ -163,7 +163,7 @@ const FinancialComparison = ({ months }: { months: MonthRevenue[] }) => {
                   }}
                 />
               </div>
-              <div className="flex justify-between text-[11px] font-body text-white/45">
+              <div className="flex justify-between text-[11px] font-body text-white/65">
                 <span>R$ {fmt(prev)}</span>
                 <span>R$ {fmt(curr)}</span>
               </div>
@@ -175,7 +175,7 @@ const FinancialComparison = ({ months }: { months: MonthRevenue[] }) => {
       {/* Histórico 3 meses */}
       {months.length >= 3 && (
         <div className="p-5 rounded-xl bg-[#161616] border border-[#262626]">
-          <p className="text-white/55 text-xs font-semibold tracking-widest uppercase font-body mb-4">Histórico</p>
+          <p className="text-white/70 text-xs font-semibold tracking-widest uppercase font-body mb-4">Histórico</p>
           <div className="flex items-end gap-1.5 sm:gap-3 h-20">
             {months.map((m, i) => {
               const maxTotal = Math.max(...months.map(x => x.total))
@@ -186,14 +186,14 @@ const FinancialComparison = ({ months }: { months: MonthRevenue[] }) => {
                   key={m.month}
                   className={`flex-1 min-w-0 flex-col items-center gap-1.5 ${i < months.length - 6 ? 'hidden sm:flex' : 'flex'}`}
                 >
-                  <span className="text-[10px] font-body text-white/55 whitespace-nowrap">R$ {fmtCompact(m.total)}</span>
+                  <span className="text-[10px] font-body text-white/70 whitespace-nowrap">R$ {fmtCompact(m.total)}</span>
                   <div className="w-full rounded-t flex items-end justify-center" style={{ height: 48 }}>
                     <div
                       className={`w-full rounded transition-all ${isLast ? 'bg-amber-500/70' : 'bg-white/10'}`}
                       style={{ height: `${heightPct}%` }}
                     />
                   </div>
-                  <span className="text-[10px] font-body text-white/55">{m.label.slice(0, 3)}</span>
+                  <span className="text-[10px] font-body text-white/70">{m.label.slice(0, 3)}</span>
                 </div>
               )
             })}
@@ -374,7 +374,7 @@ const DashboardOverview = () => {
 
       {/* Header */}
       <motion.div initial="hidden" animate="visible" variants={fadeUp} custom={0}>
-        <p className="text-white/55 text-sm font-body mb-1">Hoje — {dateLabel}</p>
+        <p className="text-white/70 text-sm font-body mb-1">Hoje — {dateLabel}</p>
         <h1 className="font-heading text-3xl tracking-wide text-white">
           BOM DIA, {barbershop?.logoText}
         </h1>
@@ -482,7 +482,7 @@ const DashboardOverview = () => {
                 : fixedTomorrowMorning.length === 0
                   ? (fixedList.length === 1 ? 'Cliente fixo hoje' : `${fixedList.length} clientes fixos hoje`)
                   : `${fixedList.length} clientes fixos · hoje e amanhã cedo`}
-              <span className="text-white/50 font-normal">· manda uma mensagem confirmando</span>
+              <span className="text-white/70 font-normal">· manda uma mensagem confirmando</span>
             </p>
             <Link to="/dashboard/fixos" className="text-violet-200/70 hover:text-violet-200 text-xs font-body shrink-0">Ver fixos →</Link>
           </div>
@@ -495,11 +495,11 @@ const DashboardOverview = () => {
                 </span>
                 <div className="flex-1 min-w-[10rem]">
                   <p className="text-white text-sm font-semibold font-body">{apt.clientName}</p>
-                  <p className="text-white/55 text-xs font-body">{apt.serviceName} · {apt.barberName}</p>
+                  <p className="text-white/70 text-xs font-body">{apt.serviceName} · {apt.barberName}</p>
                 </div>
                 {wasReminded(apt) ? (
                   <button type="button" onClick={() => sendFixed(apt)} title="Mandar de novo"
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-body font-semibold border border-[#2a2a2a] text-white/55 hover:text-white">
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-body font-semibold border border-[#2a2a2a] text-white/70 hover:text-white">
                     <Check className="w-3 h-3 text-emerald-400" />Mensagem enviada
                   </button>
                 ) : apt.clientPhone ? (
@@ -508,7 +508,7 @@ const DashboardOverview = () => {
                     <MessageCircle className="w-3 h-3" />Confirmar no WhatsApp
                   </button>
                 ) : (
-                  <span className="text-white/40 text-xs font-body">sem WhatsApp cadastrado</span>
+                  <span className="text-white/65 text-xs font-body">sem WhatsApp cadastrado</span>
                 )}
               </div>
             ))}
@@ -573,7 +573,7 @@ const DashboardOverview = () => {
         </div>
         <div className="space-y-2">
           {todayApts.length === 0 && (
-            <p className="text-white/55 text-sm font-body text-center py-8">Nenhum agendamento hoje.</p>
+            <p className="text-white/70 text-sm font-body text-center py-8">Nenhum agendamento hoje.</p>
           )}
           {todayApts.map((apt) => {
             const status = STATUS_CONFIG[apt.status]
@@ -677,7 +677,7 @@ const DashboardOverview = () => {
                   <span className="text-amber-400 font-heading text-lg">R$ {mem.price}/mês</span>
                 </div>
                 {mem.barberName && (
-                  <p className="text-white/55 text-xs font-body mb-3">Plano do barbeiro · {mem.barberName}</p>
+                  <p className="text-white/70 text-xs font-body mb-3">Plano do barbeiro · {mem.barberName}</p>
                 )}
                 <div className="flex items-center gap-3">
                   <div className="flex-1 h-1.5 rounded-full bg-[#2a2a2a] overflow-hidden">

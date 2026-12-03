@@ -112,7 +112,7 @@ const OnlinePaymentSettings = ({ barbershopId, canEdit, demo }: Props) => {
       </div>
 
       {conn === null ? (
-        <Loader2 className="w-4 h-4 animate-spin text-white/40" />
+        <Loader2 className="w-4 h-4 animate-spin text-white/65" />
       ) : conn.connected ? (
         <div className="flex flex-wrap items-center gap-3">
           <span className="flex items-center gap-1.5 text-emerald-300 text-sm font-body">
@@ -121,7 +121,7 @@ const OnlinePaymentSettings = ({ barbershopId, canEdit, demo }: Props) => {
           </span>
           {canEdit && !demo && (
             <button type="button" onClick={() => void disconnect()} onBlur={() => setConfirmOff(false)} disabled={busy !== null}
-              className={`ml-auto flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-body border transition-colors ${confirmOff ? 'border-red-500/50 bg-red-500/10 text-red-300' : 'border-[#2a2a2a] text-white/50 hover:text-red-300'}`}>
+              className={`ml-auto flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-body border transition-colors ${confirmOff ? 'border-red-500/50 bg-red-500/10 text-red-300' : 'border-[#2a2a2a] text-white/70 hover:text-red-300'}`}>
               <Unplug className="w-3.5 h-3.5" />
               {confirmOff ? 'Toque de novo pra desconectar' : 'Desconectar'}
             </button>
@@ -134,7 +134,7 @@ const OnlinePaymentSettings = ({ barbershopId, canEdit, demo }: Props) => {
           Conectar minha conta Mercado Pago
         </button>
       ) : (
-        <p className="text-white/45 text-xs font-body">Só o dono ou um admin conecta a conta.</p>
+        <p className="text-white/65 text-xs font-body">Só o dono ou um admin conecta a conta.</p>
       )}
     </div>
   )

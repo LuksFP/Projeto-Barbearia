@@ -161,7 +161,7 @@ const StoreAndServicesCharts = ({ servicesByMonth, storeByMonth }: Props) => {
               </ComposedChart>
             </ResponsiveContainer>
             {!hasCost && (
-              <p className="text-white/55 text-[11px] font-body mt-2">Preencha “quanto você pagou” nos produtos pra ver o lucro aqui.</p>
+              <p className="text-white/70 text-[11px] font-body mt-2">Preencha “quanto você pagou” nos produtos pra ver o lucro aqui.</p>
             )}
           </>
         )}

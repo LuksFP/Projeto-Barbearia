@@ -236,7 +236,7 @@ const DashboardEquipe = () => {
     <div className="space-y-6 max-w-4xl">
       <div className="flex items-center justify-between">
         <div>
-          <p className="text-white/55 text-sm font-body mb-1">Barbearia ativa</p>
+          <p className="text-white/70 text-sm font-body mb-1">Barbearia ativa</p>
           <h1 className="font-heading text-3xl tracking-wide text-white">EQUIPE</h1>
         </div>
         {!teamFull && (
@@ -301,13 +301,13 @@ const DashboardEquipe = () => {
               <span className={`text-xs font-body px-2.5 py-1 rounded-full ${
                 barber.active
                   ? 'bg-emerald-400/10 text-emerald-400 border border-emerald-400/20'
-                  : 'bg-white/5 text-white/55 border border-white/10'
+                  : 'bg-white/5 text-white/70 border border-white/10'
               }`}>
                 {barber.active ? 'Ativo' : 'Inativo'}
               </span>
               <button
                 onClick={() => openEdit(barber)}
-                className="flex items-center gap-1.5 text-xs text-white/55 hover:text-white/75 font-body transition-colors"
+                className="flex items-center gap-1.5 text-xs text-white/70 hover:text-white/75 font-body transition-colors"
               >
                 <Pencil className="w-3 h-3" />
                 Editar
@@ -322,7 +322,7 @@ const DashboardEquipe = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: barbers.length * 0.07 }}
           onClick={openInvite}
-          className="p-6 rounded-xl border border-dashed border-[#2a2a2a] hover:border-[#3a3a3a] text-white/55 hover:text-white/70 transition-all flex flex-col items-center justify-center gap-3 min-h-[200px]"
+          className="p-6 rounded-xl border border-dashed border-[#2a2a2a] hover:border-[#3a3a3a] text-white/70 hover:text-white/70 transition-all flex flex-col items-center justify-center gap-3 min-h-[200px]"
         >
           <div className="w-12 h-12 rounded-xl border border-[#2a2a2a] flex items-center justify-center">
             <Scissors className="w-5 h-5" />
@@ -351,7 +351,7 @@ const DashboardEquipe = () => {
               {/* Header fixo */}
               <div className="flex items-center justify-between px-6 pt-6 pb-4 flex-shrink-0 border-b border-[#1c1c1c]">
                 <h2 className="font-heading text-xl tracking-wide text-white">ADICIONAR BARBEIRO</h2>
-                <button onClick={() => setInviteOpen(false)} className="text-white/55 hover:text-white transition-colors">
+                <button onClick={() => setInviteOpen(false)} className="text-white/70 hover:text-white transition-colors">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -440,7 +440,7 @@ const DashboardEquipe = () => {
             >
               <div className="flex items-center justify-between px-6 pt-6 pb-4 flex-shrink-0">
                 <h2 className="font-heading text-xl tracking-wide text-white">EDITAR MEMBRO</h2>
-                <button onClick={() => setEditingBarber(null)} className="text-white/55 hover:text-white transition-colors">
+                <button onClick={() => setEditingBarber(null)} className="text-white/70 hover:text-white transition-colors">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -530,7 +530,7 @@ const DashboardEquipe = () => {
                     placeholder="15"
                     className={inputCls}
                   />
-                  <p className="mt-1.5 text-white/55 text-[11px] font-body">
+                  <p className="mt-1.5 text-white/70 text-[11px] font-body">
                     Um agendamento às 15:00 com 15 min bloqueia de 15:00 a 15:15.
                   </p>
                 </div>
@@ -544,7 +544,7 @@ const DashboardEquipe = () => {
                       className={inputCls}
                       aria-label="Começa às"
                     />
-                    <span className="text-white/55 text-xs font-body">às</span>
+                    <span className="text-white/70 text-xs font-body">às</span>
                     <input
                       type="time"
                       value={editForm.workEnd}
@@ -553,7 +553,7 @@ const DashboardEquipe = () => {
                       aria-label="Termina às"
                     />
                   </div>
-                  <p className="mt-1.5 text-white/55 text-[11px] font-body">
+                  <p className="mt-1.5 text-white/70 text-[11px] font-body">
                     Só você (admin) define. Fora desse horário o barbeiro não recebe agendamento, nem no site nem na agenda.
                     {(editForm.workStart || editForm.workEnd) && (
                       <button
@@ -578,7 +578,7 @@ const DashboardEquipe = () => {
                     placeholder="50"
                     className={inputCls}
                   />
-                  <p className="mt-1.5 text-white/55 text-[11px] font-body">
+                  <p className="mt-1.5 text-white/70 text-[11px] font-body">
                     % da receita gerada que fica com o barbeiro (aparece no Financeiro).
                   </p>
                 </div> : <ProUpsell message={PRO_MSG.commission} />}

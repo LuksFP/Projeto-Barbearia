@@ -58,15 +58,15 @@ const ProfitSection = ({ months, period, showCommission }: Props) => {
       {/* Resumo do período */}
       <div className="grid grid-cols-3 gap-3 sm:gap-6 mb-6">
         <div>
-          <p className="text-white/55 text-xs font-body">Faturamento ({period}m)</p>
+          <p className="text-white/70 text-xs font-body">Faturamento ({period}m)</p>
           <p className="text-white text-lg sm:text-2xl font-semibold font-body tabular-nums mt-1">{brl0(revenue)}</p>
         </div>
         <div>
-          <p className="text-white/55 text-xs font-body">Custos</p>
+          <p className="text-white/70 text-xs font-body">Custos</p>
           <p className="text-white text-lg sm:text-2xl font-semibold font-body tabular-nums mt-1">{brl0(costs)}</p>
         </div>
         <div>
-          <p className="text-white/55 text-xs font-body">Lucro{margin !== null ? ` · ${margin}% de margem` : ''}</p>
+          <p className="text-white/70 text-xs font-body">Lucro{margin !== null ? ` · ${margin}% de margem` : ''}</p>
           <p className={`text-lg sm:text-2xl font-semibold font-body tabular-nums mt-1 ${profit < 0 ? 'text-red-300' : 'text-white'}`}>{brl0(profit)}</p>
         </div>
       </div>
@@ -101,7 +101,7 @@ const ProfitSection = ({ months, period, showCommission }: Props) => {
       <div className="mt-5 border-t border-white/5 pt-4">
         <div className="flex flex-wrap items-baseline gap-x-3 mb-3">
           <p className="text-white text-sm font-semibold font-body mr-auto">{sel.label}: para onde foi o dinheiro</p>
-          <p className="text-white/45 text-xs font-body">toque numa barra pra ver outro mês</p>
+          <p className="text-white/65 text-xs font-body">toque numa barra pra ver outro mês</p>
         </div>
         <dl className="grid gap-x-8 gap-y-1.5 sm:grid-cols-2 text-sm font-body">
           <div className="flex justify-between"><dt className="text-white/65">Serviços</dt><dd className="text-white tabular-nums">{brl(sel.services)}</dd></div>
@@ -115,7 +115,7 @@ const ProfitSection = ({ months, period, showCommission }: Props) => {
           </div>
         </dl>
         {sel.expenses === 0 && (
-          <p className="text-white/45 text-xs font-body mt-3">Nenhuma despesa lançada nesse mês: o lucro está sem aluguel, contas etc. Lance abaixo.</p>
+          <p className="text-white/65 text-xs font-body mt-3">Nenhuma despesa lançada nesse mês: o lucro está sem aluguel, contas etc. Lance abaixo.</p>
         )}
       </div>
     </div>

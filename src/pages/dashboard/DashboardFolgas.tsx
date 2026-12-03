@@ -17,7 +17,7 @@ import { supabase } from '@/lib/supabase'
 import type { BarbershopAppointment } from '@/types/tenant'
 
 const ddmm = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}`
-const heading = 'text-white/55 text-xs font-body uppercase tracking-[0.18em]'
+const heading = 'text-white/70 text-xs font-body uppercase tracking-[0.18em]'
 
 const DashboardFolgas = () => {
   const { barbershop, barbers, isAdmin } = useTenant()
@@ -101,11 +101,11 @@ const DashboardFolgas = () => {
               const wa = waUrl(a.clientPhone, `Oi, ${a.clientName.split(' ')[0]}! Aqui é da ${barbershop.name}. Preciso mudar seu horário do dia ${ddmm(a.date)} às ${a.time.slice(0, 5)}. Qual outro dia ou horário fica bom pra você?`)
               return (
                 <li key={a.id} className="flex items-center gap-2 text-sm font-body text-white/75">
-                  <span className="tabular-nums text-white/55">{ddmm(a.date)} {a.time.slice(0, 5)}</span>
+                  <span className="tabular-nums text-white/70">{ddmm(a.date)} {a.time.slice(0, 5)}</span>
                   <span className="truncate flex-1">{a.clientName}{a.barberName ? ` · ${a.barberName}` : ''}</span>
                   {wa && (
                     <a href={wa} target="_blank" rel="noopener noreferrer" aria-label={`Avisar ${a.clientName} no WhatsApp`}
-                      className="w-9 h-9 grid place-items-center rounded-lg text-white/55 hover:text-emerald-300"><MessageCircle className="w-4 h-4" /></a>
+                      className="w-9 h-9 grid place-items-center rounded-lg text-white/70 hover:text-emerald-300"><MessageCircle className="w-4 h-4" /></a>
                   )}
                 </li>
               )
@@ -122,13 +122,13 @@ const DashboardFolgas = () => {
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-white text-sm font-body font-semibold tabular-nums">{describeBlock(b)}</p>
-          <p className="text-white/55 text-xs font-body mt-0.5">{nameOf(b.barberId)}{b.reason ? ` · ${b.reason}` : ''}</p>
+          <p className="text-white/70 text-xs font-body mt-0.5">{nameOf(b.barberId)}{b.reason ? ` · ${b.reason}` : ''}</p>
           {affectedList(b.id, affectedBy(b, apts, today))}
         </div>
         {canManage(b) && (
           <button type="button" onClick={() => void handleRemove(b.id)} onBlur={() => setArmed(null)}
             aria-label={armed === b.id ? 'Confirmar remoção' : `Remover bloqueio ${describeBlock(b)}`}
-            className={`shrink-0 h-9 min-w-9 px-2 flex items-center justify-center gap-1.5 rounded-lg text-xs font-body border ${armed === b.id ? 'border-red-500/50 bg-red-500/10 text-red-300' : 'border-transparent text-white/45 hover:text-red-300'}`}>
+            className={`shrink-0 h-9 min-w-9 px-2 flex items-center justify-center gap-1.5 rounded-lg text-xs font-body border ${armed === b.id ? 'border-red-500/50 bg-red-500/10 text-red-300' : 'border-transparent text-white/65 hover:text-red-300'}`}>
             <Trash2 className="w-4 h-4" />{armed === b.id && 'Toque de novo'}
           </button>
         )}
@@ -143,17 +143,17 @@ const DashboardFolgas = () => {
     </button>
   ) : null
 
-  const empty = (text: string) => <p className="py-4 text-white/50 text-sm font-body border-b border-[#232323]">{text}</p>
+  const empty = (text: string) => <p className="py-4 text-white/70 text-sm font-body border-b border-[#232323]">{text}</p>
 
   return (
     <div className="space-y-9 max-w-3xl">
       <div>
-        <p className="text-white/55 text-sm font-body mb-1">Quando o cliente não pode marcar</p>
+        <p className="text-white/70 text-sm font-body mb-1">Quando o cliente não pode marcar</p>
         <h1 className="font-heading text-3xl tracking-wide text-white">FOLGAS E BLOQUEIOS</h1>
       </div>
 
       {loading ? (
-        <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-white/40" /></div>
+        <div className="flex justify-center py-16"><Loader2 className="w-6 h-6 animate-spin text-white/65" /></div>
       ) : failed ? (
         <button type="button" onClick={() => void reload()} className="text-sm font-body text-red-300 underline">Não carregou os bloqueios. Tentar de novo</button>
       ) : (
@@ -167,7 +167,7 @@ const DashboardFolgas = () => {
 
           <section aria-labelledby="dias-h">
             <h2 id="dias-h" className={heading}>Dias de funcionamento</h2>
-            <p className="text-white/50 text-sm font-body mt-1.5">{isAdmin ? 'Toque no dia pra abrir ou fechar a barbearia toda semana.' : 'Os dias riscados são os que a barbearia não abre.'}</p>
+            <p className="text-white/70 text-sm font-body mt-1.5">{isAdmin ? 'Toque no dia pra abrir ou fechar a barbearia toda semana.' : 'Os dias riscados são os que a barbearia não abre.'}</p>
             <div className="grid grid-cols-7 gap-1 sm:gap-2 mt-3">
               {WEEKDAY_SHORT.map((name, d) => {
                 const isClosed = closed.some(b => b.weekdays?.[0] === d)

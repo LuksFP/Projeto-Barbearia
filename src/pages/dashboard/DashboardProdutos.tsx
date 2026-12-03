@@ -174,7 +174,7 @@ const DashboardProdutos = () => {
       {products.length > 3 && (
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-white/55 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-white/70 absolute left-3 top-1/2 -translate-y-1/2" />
             <input value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar produto" aria-label="Buscar produto"
               className="w-full bg-[#141414] border border-[#262626] rounded-md pl-9 pr-3 py-2 text-base sm:text-sm text-white font-body placeholder:text-white/40 focus:outline-none focus:border-amber-500/40" />
           </div>
@@ -188,7 +188,7 @@ const DashboardProdutos = () => {
       )}
 
       {loading ? (
-        <p className="text-white/55 text-sm font-body">Carregando a loja…</p>
+        <p className="text-white/70 text-sm font-body">Carregando a loja…</p>
       ) : products.length === 0 ? (
         <div className="py-12 max-w-sm">
           <Package className="w-7 h-7 text-amber-400/60 mb-3" />
@@ -217,7 +217,7 @@ const DashboardProdutos = () => {
                 <div className="w-12 h-12 rounded-md bg-[#181818] border border-[#242424] overflow-hidden shrink-0 flex items-center justify-center">
                   {p.imageUrls[0]
                     ? <img src={p.imageUrls[0]} alt="" loading="lazy" className="w-full h-full object-cover" />
-                    : <span className="font-heading text-lg text-white/55">{p.name.slice(0, 1).toUpperCase()}</span>}
+                    : <span className="font-heading text-lg text-white/70">{p.name.slice(0, 1).toUpperCase()}</span>}
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-white text-sm font-body font-medium leading-snug line-clamp-2 break-words">{p.name}</p>
@@ -225,7 +225,7 @@ const DashboardProdutos = () => {
                     <span className={`tabular-nums whitespace-nowrap ${st === 'esgotado' ? 'text-red-400' : st === 'acabando' ? 'text-amber-400' : 'text-white/65'}`}>
                       {st === 'esgotado' ? 'esgotado' : `${p.stock} em estoque`}
                     </span>
-                    <span className="text-white/55"> · {p.category}{!p.visibleOnSite && ' · fora do site'}</span>
+                    <span className="text-white/70"> · {p.category}{!p.visibleOnSite && ' · fora do site'}</span>
                   </p>
                 </div>
                 <p className="text-white text-sm font-body tabular-nums shrink-0">{brl(p.price)}</p>
@@ -244,11 +244,11 @@ const DashboardProdutos = () => {
 
       <section id="pedidos" className="scroll-mt-20">
         <h2 className="text-white text-sm font-semibold font-body">Pedidos do site</h2>
-        <p className="text-white/55 text-xs font-body mt-0.5 mb-3">
+        <p className="text-white/70 text-xs font-body mt-0.5 mb-3">
           Os deste mês e qualquer reserva que ainda não foi retirada. Agendamento cancelado cancela os produtos dele sozinho, menos os já pagos online.
         </p>
         {orders.length === 0 ? (
-          <p className="text-white/55 text-sm font-body py-4">
+          <p className="text-white/70 text-sm font-body py-4">
             {fullStore
               ? 'Nenhum pedido ainda. Os produtos marcados “mostrar no site” aparecem na loja do site e no agendamento.'
               : 'Nenhum pedido ainda. Quando um cliente separar o produto ao agendar, o pedido aparece aqui.'}

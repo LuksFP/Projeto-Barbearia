@@ -30,7 +30,7 @@ const PayWayBadge = ({ payment, localLabel, size = 'xs' }: Props) => {
     )
   }
   if (way === 'estornado') {
-    return <span className={`border font-body text-white/45 border-white/15 ${cls}`}>Estornado</span>
+    return <span className={`border font-body text-white/65 border-white/15 ${cls}`}>Estornado</span>
   }
   return (
     <span className={`flex items-center gap-1 border font-body text-white/60 border-white/15 ${cls}`}>

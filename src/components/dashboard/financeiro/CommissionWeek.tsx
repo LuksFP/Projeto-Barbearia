@@ -100,9 +100,9 @@ const CommissionWeek = ({ barbershopId, barbers, demoByBarber = [], demoWeeks = 
       </div>
 
       {rows === null ? (
-        <Loader2 className="w-4 h-4 animate-spin text-white/40" />
+        <Loader2 className="w-4 h-4 animate-spin text-white/65" />
       ) : rows.length === 0 ? (
-        <p className="text-white/45 text-sm font-body">Nenhum atendimento concluído nessa semana.</p>
+        <p className="text-white/65 text-sm font-body">Nenhum atendimento concluído nessa semana.</p>
       ) : (
         <>
           <ul className="divide-y divide-white/5">
@@ -112,7 +112,7 @@ const CommissionWeek = ({ barbershopId, barbers, demoByBarber = [], demoWeeks = 
                 <li key={r.barber.id} className="py-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
                   <div className="min-w-0 flex-1">
                     <p className="text-white text-sm font-body">{r.barber.name}</p>
-                    <p className="text-white/50 text-xs font-body tabular-nums">{r.count} atendimentos · {brl(r.revenue)} × {r.pct}%</p>
+                    <p className="text-white/70 text-xs font-body tabular-nums">{r.count} atendimentos · {brl(r.revenue)} × {r.pct}%</p>
                   </div>
                   <span className="text-amber-300 text-sm font-semibold font-body tabular-nums">{brl(r.amount)}</span>
                   {r.payout ? (
@@ -121,7 +121,7 @@ const CommissionWeek = ({ barbershopId, barbers, demoByBarber = [], demoWeeks = 
                         <Check className="w-3.5 h-3.5" />Pago {new Date(r.payout.paidAt).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}
                         {diff !== 0 && <span className="text-amber-200/90"> · {diff > 0 ? `faltam ${brl(diff)}` : `pago ${brl(-diff)} a mais`}</span>}
                       </span>
-                      <button type="button" onClick={() => void undo(r)} disabled={busy === r.barber.id} className="text-[11px] text-white/40 hover:text-white/70 font-body underline underline-offset-2">desfazer</button>
+                      <button type="button" onClick={() => void undo(r)} disabled={busy === r.barber.id} className="text-[11px] text-white/65 hover:text-white/70 font-body underline underline-offset-2">desfazer</button>
                     </div>
                   ) : (
                     <button type="button" onClick={() => void pay(r)} disabled={busy === r.barber.id || r.amount <= 0}

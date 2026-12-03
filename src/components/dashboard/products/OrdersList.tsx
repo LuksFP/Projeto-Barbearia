@@ -27,7 +27,7 @@ const when = (iso: string) => {
 const STATUS: Record<OrderStatus, { label: string; cls: string }> = {
   reservado: { label: 'Pra retirar', cls: 'text-amber-300 border-amber-500/40 bg-amber-500/10' },
   retirado: { label: 'Retirado', cls: 'text-emerald-300 border-emerald-500/30' },
-  cancelado: { label: 'Cancelado', cls: 'text-white/35 border-white/10 line-through' },
+  cancelado: { label: 'Cancelado', cls: 'text-white/55 border-white/10 line-through' },
 }
 
 interface Order {
@@ -99,8 +99,8 @@ const OrdersList = ({ orders, payments, ownPix, onConfirmPix, shopOnline, canRef
     <>
     {(shopOnline || payments.size > 0 || ownPix.size > 0) && open.length > 0 && (
       <div className="flex flex-wrap gap-x-6 gap-y-1 pb-3 text-sm font-body">
-        <p><span className="text-sky-300 font-semibold tabular-nums">{brlSum(total(openOnline))}</span> <span className="text-white/55">já pago · {openOnline.length}</span></p>
-        <p><span className="text-white font-semibold tabular-nums">{brlSum(total(openLocal))}</span> <span className="text-white/55">a receber na retirada · {openLocal.length}</span></p>
+        <p><span className="text-sky-300 font-semibold tabular-nums">{brlSum(total(openOnline))}</span> <span className="text-white/70">já pago · {openOnline.length}</span></p>
+        <p><span className="text-white font-semibold tabular-nums">{brlSum(total(openLocal))}</span> <span className="text-white/70">a receber na retirada · {openLocal.length}</span></p>
       </div>
     )}
     <ol className="divide-y divide-[#1c1c1c] border-y border-[#1c1c1c]">
@@ -118,17 +118,17 @@ const OrdersList = ({ orders, payments, ownPix, onConfirmPix, shopOnline, canRef
               {!own && (shopOnline || pay) && (o.status !== 'cancelado' || pay?.status === 'estornado') && (
                 <PayWayBadge payment={pay} localLabel={o.status === 'retirado' ? 'Pagou na retirada' : 'Paga na retirada'} />
               )}
-              {paid && pay?.appointmentId && <span className="text-[11px] text-white/45 font-body">junto com o corte</span>}
+              {paid && pay?.appointmentId && <span className="text-[11px] text-white/65 font-body">junto com o corte</span>}
               {o.withBooking && (
-                <span className="flex items-center gap-1 text-[11px] text-white/45 font-body">
+                <span className="flex items-center gap-1 text-[11px] text-white/65 font-body">
                   <CalendarCheck className="w-3.5 h-3.5" />junto com horário
                 </span>
               )}
-              <span className="text-white/30 text-xs font-body tabular-nums ml-auto">{when(o.createdAt)}</span>
+              <span className="text-white/50 text-xs font-body tabular-nums ml-auto">{when(o.createdAt)}</span>
             </div>
             <ul className="mt-1.5 text-sm font-body text-white/65">
               {o.lines.map(l => (
-                <li key={l.id} className={`flex gap-2 ${l.status === 'cancelado' ? 'line-through text-white/30' : ''}`}>
+                <li key={l.id} className={`flex gap-2 ${l.status === 'cancelado' ? 'line-through text-white/50' : ''}`}>
                   <span className="min-w-0 flex-1 break-words">{l.quantity}× {l.productName}</span>
                   <span className="tabular-nums shrink-0">{brl(l.total)}</span>
                 </li>
@@ -140,13 +140,13 @@ const OrdersList = ({ orders, payments, ownPix, onConfirmPix, shopOnline, canRef
               <span className="text-white text-sm font-body font-semibold tabular-nums mr-auto">{brl(o.total)}</span>
               {wa && o.status === 'reservado' && (
                 <a href={wa} target="_blank" rel="noreferrer"
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-body border border-[#2a2a2a] text-white/55 hover:text-white">
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-body border border-[#2a2a2a] text-white/70 hover:text-white">
                   <MessageCircle className="w-3.5 h-3.5" />WhatsApp
                 </a>
               )}
               {o.status !== 'cancelado' && (!paid || canRefund) && (
                 <button type="button" disabled={busy === o.orderId} onClick={() => void act(o, 'cancelado')} onBlur={() => setConfirming(c => (c === o.orderId ? null : c))}
-                  className={`px-2.5 py-1.5 rounded-md text-xs font-body border transition-colors ${confirming === o.orderId ? 'border-red-500/50 bg-red-500/10 text-red-300' : 'border-[#2a2a2a] text-white/50 hover:text-red-300'}`}>
+                  className={`px-2.5 py-1.5 rounded-md text-xs font-body border transition-colors ${confirming === o.orderId ? 'border-red-500/50 bg-red-500/10 text-red-300' : 'border-[#2a2a2a] text-white/70 hover:text-red-300'}`}>
                   {confirming === o.orderId
                     ? (paid ? 'Toque de novo: devolve o dinheiro' : 'Toque de novo: volta pro estoque')
                     : paid ? 'Estornar' : o.status === 'retirado' ? 'Devolução' : 'Cancelar'}

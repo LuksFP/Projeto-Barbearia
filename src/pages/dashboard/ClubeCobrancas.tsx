@@ -119,10 +119,10 @@ const ChargeRow = ({ b, barbershop, pixKey, onMarkPaid, onRevert, onEdit, onRemo
             <span className="hidden sm:inline">Dar baixa</span>
           </button>
         )}
-        <button onClick={onEdit} title="Editar" className="p-1.5 rounded-lg text-white/55 hover:text-white transition-colors">
+        <button onClick={onEdit} title="Editar" className="p-1.5 rounded-lg text-white/70 hover:text-white transition-colors">
           <Pencil className="w-3.5 h-3.5" />
         </button>
-        <button onClick={onRemove} title="Remover" className="p-1.5 rounded-lg text-white/55 hover:text-red-400 transition-colors">
+        <button onClick={onRemove} title="Remover" className="p-1.5 rounded-lg text-white/70 hover:text-red-400 transition-colors">
           <Trash2 className="w-3.5 h-3.5" />
         </button>
       </div>
@@ -150,7 +150,7 @@ const SubForm = ({ draft, onChange, onSave, onCancel, memberships, title }: SubF
 
   return (
     <div className="p-5 bg-[#0f0f0f] border border-[#2a2a2a] rounded-xl space-y-4">
-      <p className="text-white/55 text-xs font-semibold tracking-widest uppercase font-body">{title}</p>
+      <p className="text-white/70 text-xs font-semibold tracking-widest uppercase font-body">{title}</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label className="text-white/60 text-xs font-body mb-1.5 block">Nome do assinante</label>
@@ -342,9 +342,9 @@ const ClubeCobrancas = ({ club }: { club: ClubBilling }) => {
 
       {/* Lista */}
       {!ready ? (
-        <div className="flex items-center justify-center py-16 text-white/55"><Loader2 className="w-5 h-5 animate-spin" /></div>
+        <div className="flex items-center justify-center py-16 text-white/70"><Loader2 className="w-5 h-5 animate-spin" /></div>
       ) : billings.length === 0 ? (
-        <div className="text-center py-16 text-white/55 font-body text-sm">
+        <div className="text-center py-16 text-white/70 font-body text-sm">
           Nenhum assinante ainda.{' '}
           <button onClick={startCreate} className="text-amber-400/70 hover:text-amber-400 underline underline-offset-2 transition-colors">
             Adicionar o primeiro
@@ -378,7 +378,7 @@ const ClubeCobrancas = ({ club }: { club: ClubBilling }) => {
             </div>
           ))}
           {filtered.length === 0 && (
-            <p className="text-center py-10 text-white/55 font-body text-sm">Nenhuma cobrança nesse filtro.</p>
+            <p className="text-center py-10 text-white/70 font-body text-sm">Nenhuma cobrança nesse filtro.</p>
           )}
         </div>
       )}
