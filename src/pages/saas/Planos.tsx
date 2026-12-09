@@ -4,58 +4,10 @@ import { SAAS_PLANS } from '@/types/saas'
 import type { SaasPlan } from '@/types/saas'
 import { useSaasAccount } from '@/contexts/SaasAccountContext'
 
-// A tela segue a "tabela de preços" da landing: uma coluna por plano e cada linha é
-// uma coisa que o plano entrega, lado a lado. Antes eram três listas soltas que não
-// se alinhavam e a mesma informação aparecia três vezes na página.
-
-type Valor = boolean | string
-type Linha = { item: string; valores: [Valor, Valor, Valor] }
-
-const GRUPOS: { nome: string; linhas: Linha[] }[] = [
-  {
-    nome: 'Agenda',
-    linhas: [
-      { item: 'Agenda ao vivo em todos os celulares da equipe', valores: [true, true, true] },
-      { item: 'Link onde o cliente marca horário, 24h', valores: [true, true, true] },
-      { item: 'Confirmação e lembrete prontos no WhatsApp', valores: [true, true, true] },
-      { item: 'Aviso de agendamento novo com som no celular', valores: [false, true, true] },
-    ],
-  },
-  {
-    nome: 'Equipe',
-    linhas: [
-      { item: 'Pessoas na equipe, contando você', valores: ['Até 2', 'Sem limite', 'Sem limite'] },
-      { item: 'Comissão por barbeiro e exportação em CSV', valores: [false, true, true] },
-    ],
-  },
-  {
-    nome: 'Clientes',
-    linhas: [
-      { item: 'Ficha com histórico e observações', valores: [true, true, true] },
-      { item: 'Reativação de clientes sumidos', valores: [true, true, true] },
-      { item: 'Clube VIP: mensalidade e cobrança por PIX', valores: [false, true, true] },
-    ],
-  },
-  {
-    nome: 'Produtos',
-    linhas: [
-      { item: 'Cadastro de produtos', valores: ['Sem limite', 'Sem limite', 'Sem limite'] },
-      { item: 'Oferecidos no fim do agendamento', valores: ['1', 'Até 3', 'Sem limite'] },
-      { item: 'Loja completa no link: sacola e reserva sem horário', valores: [false, false, true] },
-    ],
-  },
-  {
-    nome: 'Financeiro',
-    linhas: [{ item: 'Receita por mês, serviço e barbeiro', valores: [true, true, true] }],
-  },
-  {
-    nome: 'Suporte',
-    linhas: [
-      { item: 'Suporte por e-mail', valores: [true, true, true] },
-      { item: 'Implantação: a gente configura a barbearia com você', valores: [false, false, true] },
-    ],
-  },
-]
+// Um bloco separado por plano, todos com a mesma estrutura: pra quem é, preço,
+// os três limites que mudam de um plano pro outro (sempre na mesma altura) e,
+// embaixo, só o que o plano acrescenta ao anterior. Assim a diferença aparece
+// sem ler três listas inteiras.
 
 const PRA_QUEM: Record<SaasPlan, string> = {
   basic: 'Pra quem atende sozinho ou com mais um',
@@ -63,36 +15,67 @@ const PRA_QUEM: Record<SaasPlan, string> = {
   premium: 'Pra quem também vende produto pelo link',
 }
 
-const TOM: Record<SaasPlan, { texto: string; check: string; faixa: string; faixaMd: string; topo: string; botao: string }> = {
+const LIMITES: { rotulo: string; valores: Record<SaasPlan, string> }[] = [
+  { rotulo: 'Equipe', valores: { basic: 'Até 2', pro: 'Sem limite', premium: 'Sem limite' } },
+  { rotulo: 'Produtos oferecidos', valores: { basic: '1', pro: 'Até 3', premium: 'Sem limite' } },
+  { rotulo: 'Loja no link', valores: { basic: 'Não', pro: 'Não', premium: 'Completa' } },
+]
+
+const INCLUI: Record<SaasPlan, { titulo: string; itens: string[] }> = {
   basic: {
-    texto: 'text-white',
-    check: 'text-white/70',
-    faixa: 'bg-white/[0.035]',
-    faixaMd: 'md:bg-white/[0.035]',
-    topo: 'border-t-white/40',
-    botao: 'border border-white/20 text-white/80 hover:border-white/50 hover:text-white',
+    titulo: 'O que vem',
+    itens: [
+      'Agenda ao vivo em todos os celulares da equipe',
+      'Link onde o cliente marca horário, 24h',
+      'Confirmação e lembrete prontos no WhatsApp',
+      'Ficha do cliente com histórico e observações',
+      'Reativação de clientes sumidos',
+      'Financeiro por mês, serviço e barbeiro',
+      'Cadastro de produtos sem limite',
+      'Suporte por e-mail',
+    ],
   },
   pro: {
-    texto: 'text-emerald-400',
-    check: 'text-emerald-400',
-    faixa: 'bg-emerald-400/[0.06]',
-    faixaMd: 'md:bg-emerald-400/[0.06]',
-    topo: 'border-t-emerald-400',
-    botao: 'bg-emerald-500 text-[#04140d] hover:bg-emerald-400',
+    titulo: 'Tudo do Básico, e mais',
+    itens: [
+      'Barbeiros sem limite',
+      'Aviso de agendamento novo com som no celular',
+      'Clube VIP com mensalidade e cobrança por PIX',
+      'Comissão por barbeiro e exportação em CSV',
+      'Até 3 produtos oferecidos no agendamento',
+    ],
   },
   premium: {
-    texto: 'text-amber-400',
-    check: 'text-amber-400',
-    faixa: 'bg-amber-400/[0.06]',
-    faixaMd: 'md:bg-amber-400/[0.06]',
-    topo: 'border-t-amber-400',
-    botao: 'bg-amber-500 text-[#0a0a0a] hover:bg-amber-400',
+    titulo: 'Tudo do Pro, e mais',
+    itens: [
+      'Loja completa no link, com sacola',
+      'Reserva de produto sem marcar horário',
+      'Produtos sem limite no agendamento',
+      'A gente configura a barbearia junto com você',
+    ],
   },
 }
 
-// Rótulo na 1ª coluna no computador; no celular ele ocupa a linha inteira e os
-// três valores ficam embaixo, então a tabela nunca rola pro lado.
-const GRADE = 'grid grid-cols-3 md:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]'
+const TOM: Record<SaasPlan, { nome: string; check: string; bloco: string; botao: string }> = {
+  basic: {
+    nome: 'text-white',
+    check: 'text-white/60',
+    bloco: 'bg-[#131313] border-white/[0.09]',
+    botao: 'border border-white/20 text-white/85 hover:border-white/45 hover:bg-white/[0.04]',
+  },
+  pro: {
+    nome: 'text-emerald-400',
+    check: 'text-emerald-400',
+    bloco: 'bg-[#0d1512] border-emerald-400/40 shadow-[0_0_0_1px_rgba(52,211,153,0.08),0_24px_60px_-30px_rgba(52,211,153,0.35)]',
+    botao: 'border border-transparent bg-emerald-500 text-[#04140d] hover:bg-emerald-400',
+  },
+  premium: {
+    nome: 'text-amber-400',
+    check: 'text-amber-400',
+    bloco: 'bg-[#15120b] border-amber-400/30',
+    botao: 'border border-transparent bg-amber-500 text-[#0a0a0a] hover:bg-amber-400',
+  },
+}
 
 const preco = (valor: number) => valor.toFixed(2).replace('.', ',')
 
@@ -102,7 +85,6 @@ const Planos = () => {
   const planoAtual = searchParams.get('plano') as SaasPlan | null
   const trialExpired = searchParams.get('trial') === 'expired'
   const { account, hasActivePlan } = useSaasAccount()
-  const destaque: SaasPlan = planoAtual && planoAtual in TOM ? planoAtual : 'pro'
 
   const handleSelect = (plan: SaasPlan) => {
     if (account) {
@@ -121,26 +103,6 @@ const Planos = () => {
   }
 
   const fimDoTeste = account?.trialEndsAt ? new Date(account.trialEndsAt) : null
-
-  // Cabeçalho e botões levam a faixa do plano em destaque sempre. As linhas só no
-  // computador: no celular o rótulo ocupa a linha inteira e a faixa sairia picotada.
-  const celulaPlano = (id: SaasPlan, extra = '') =>
-    `${extra} ${id === destaque ? TOM[id].faixa : ''}`
-  const celulaLinha = (id: SaasPlan, extra = '') =>
-    `${extra} ${id === destaque ? TOM[id].faixaMd : ''}`
-
-  const botoes = (onde: 'topo' | 'pe') => SAAS_PLANS.map((plan) => (
-    <div key={plan.id} className={celulaPlano(plan.id, `px-1.5 md:px-4 ${onde === 'topo' ? 'pt-4 pb-5' : 'py-5'}`)}>
-      <button
-        type="button"
-        onClick={() => handleSelect(plan.id)}
-        className={`w-full rounded-[5px] py-2.5 text-[13px] md:text-sm font-semibold font-body transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${TOM[plan.id].botao}`}
-      >
-        <span className="md:hidden">Escolher</span>
-        <span className="hidden md:inline">{plan.cta}</span>
-      </button>
-    </div>
-  ))
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white pt-16">
@@ -167,7 +129,7 @@ const Planos = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-10 md:pt-14 pb-20">
 
         {trialExpired && (
-          <div role="status" className="mb-10 border-l-2 border-red-500 bg-red-500/[0.07] pl-4 pr-5 py-3.5">
+          <div role="status" className="mb-10 rounded-2xl border border-red-500/25 bg-red-500/[0.07] px-5 py-4">
             <p className="text-red-300 font-semibold font-body">
               Seu teste grátis acabou{fimDoTeste
                 ? ` em ${fimDoTeste.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} às ${fimDoTeste.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
@@ -179,7 +141,7 @@ const Planos = () => {
           </div>
         )}
 
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-12 md:mb-14">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-10 md:mb-12">
           <h1 className="font-heading text-5xl md:text-[64px] leading-[0.9] tracking-wide">
             Escolha<br className="hidden md:block" /> seu plano
           </h1>
@@ -188,95 +150,66 @@ const Planos = () => {
           </p>
         </div>
 
-        <div role="table" aria-label="Comparação dos planos" className="border-b border-white/10">
-          {/* Cabeçalho: nome, pra quem é, preço e botão de cada plano */}
-          <div role="row" className={GRADE}>
-            <div role="columnheader" className="hidden md:flex items-end pb-5 pr-6">
-              <p className="text-white/45 text-xs font-body leading-relaxed">
-                Preço por barbearia, cobrado todo mês. Cadastrar produto é livre em todos.
-              </p>
-            </div>
-            {SAAS_PLANS.map((plan) => {
-              const tom = TOM[plan.id]
-              const ehDestaque = plan.id === destaque
-              return (
-                <div
-                  key={plan.id}
-                  role="columnheader"
-                  className={celulaPlano(plan.id, `relative flex flex-col px-2 md:px-5 pt-5 border-t-2 ${ehDestaque ? tom.topo : 'border-t-white/10'}`)}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-4 lg:gap-5 items-stretch">
+          {SAAS_PLANS.map((plan) => {
+            const tom = TOM[plan.id]
+            const inclui = INCLUI[plan.id]
+            const escolhido = planoAtual === plan.id
+            return (
+              <section
+                key={plan.id}
+                aria-labelledby={`plano-${plan.id}`}
+                className={`relative flex flex-col rounded-[22px] border p-6 lg:p-7 ${tom.bloco} ${escolhido ? 'ring-2 ring-white/30 ring-offset-2 ring-offset-[#0a0a0a]' : ''}`}
+              >
+                {plan.highlight && (
+                  <span className="absolute -top-3 left-6 rounded-full bg-emerald-400 px-3 py-1 text-[11px] font-bold font-body text-[#04140d]">
+                    {plan.highlight}
+                  </span>
+                )}
+
+                <h2 id={`plano-${plan.id}`} className={`font-heading text-[34px] leading-none tracking-wide ${tom.nome}`}>
+                  {plan.name}
+                </h2>
+                <p className="mt-2 text-white/60 text-sm font-body leading-5 md:min-h-[2.5rem]">{PRA_QUEM[plan.id]}</p>
+
+                <p className="mt-5 flex items-baseline gap-1">
+                  <span className="text-white/55 text-sm font-body">R$</span>
+                  <span className="font-heading text-[52px] leading-none text-white">{preco(plan.price)}</span>
+                  <span className="text-white/50 text-sm font-body">/{plan.period}</span>
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => handleSelect(plan.id)}
+                  className={`mt-5 w-full rounded-xl py-3 text-sm font-semibold font-body transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${tom.botao}`}
                 >
-                  {plan.highlight && (
-                    <span className="absolute -top-[11px] left-2 md:left-5 bg-emerald-400 text-[#04140d] text-[10px] md:text-[11px] font-bold font-body px-1.5 md:px-2 py-0.5 rounded-[3px] whitespace-nowrap">
-                      {plan.highlight}
-                    </span>
-                  )}
-                  <p className={`font-heading text-2xl md:text-3xl tracking-wide ${tom.texto}`}>{plan.name}</p>
-                  <p className="text-white/55 text-[11px] md:text-[13px] font-body leading-snug mt-1">
-                    {PRA_QUEM[plan.id]}
-                  </p>
-                  <p className="mt-auto pt-3 md:pt-4 flex items-baseline gap-0.5 whitespace-nowrap">
-                    <span className="text-white/50 text-xs md:text-sm font-body mr-0.5">R$</span>
-                    <span className="font-heading text-[32px] md:text-5xl leading-none text-white">{preco(plan.price)}</span>
-                    <span className="text-white/45 text-[11px] md:text-sm font-body">/{plan.period}</span>
-                  </p>
-                </div>
-              )
-            })}
-          </div>
-          <div role="row" className={GRADE}>
-            <div className="hidden md:block" />
-            {botoes('topo')}
-          </div>
+                  {plan.cta}
+                </button>
 
-          {GRUPOS.map((grupo) => (
-            <div key={grupo.nome} role="rowgroup">
-              <div role="row" className={GRADE}>
-                <div role="rowheader" className="col-span-3 md:col-span-1 pt-7 pb-2">
-                  <p className="font-heading text-xl tracking-wider text-amber-400/90">{grupo.nome}</p>
-                </div>
-                {SAAS_PLANS.map((plan) => (
-                  <div key={plan.id} aria-hidden className={celulaLinha(plan.id, 'hidden md:block')} />
-                ))}
-              </div>
-
-              {grupo.linhas.map((linha) => (
-                <div key={linha.item} role="row" className={`${GRADE} border-t border-white/[0.07]`}>
-                  <div role="rowheader" className="col-span-3 md:col-span-1 pt-3 md:py-3.5 md:pr-6 text-white/80 text-sm font-body leading-snug">
-                    {linha.item}
-                  </div>
-                  {linha.valores.map((valor, i) => {
-                    const plan = SAAS_PLANS[i]
+                <dl className="mt-6 rounded-2xl bg-black/30 border border-white/[0.06] divide-y divide-white/[0.06]">
+                  {LIMITES.map((limite) => {
+                    const valor = limite.valores[plan.id]
                     return (
-                      <div
-                        key={plan.id}
-                        role="cell"
-                        className={celulaLinha(plan.id, 'flex items-center justify-center md:justify-start px-2 md:px-5 py-2.5 md:py-3.5 text-center md:text-left')}
-                      >
-                        {valor === true ? (
-                          <>
-                            <Check className={`w-[18px] h-[18px] ${TOM[plan.id].check}`} strokeWidth={2.5} aria-hidden />
-                            <span className="sr-only">Incluso no {plan.name}</span>
-                          </>
-                        ) : valor === false ? (
-                          <>
-                            <span className="block w-3 h-px bg-white/25" aria-hidden />
-                            <span className="sr-only">Não incluso no {plan.name}</span>
-                          </>
-                        ) : (
-                          <span className="text-white text-[13px] md:text-sm font-semibold font-body leading-tight">{valor}</span>
-                        )}
+                      <div key={limite.rotulo} className="flex items-center justify-between gap-3 px-4 py-2.5">
+                        <dt className="whitespace-nowrap text-white/60 text-[13px] font-body">{limite.rotulo}</dt>
+                        <dd className={`whitespace-nowrap text-[13px] font-semibold font-body ${valor === 'Não' ? 'text-white/35' : 'text-white'}`}>{valor}</dd>
                       </div>
                     )
                   })}
-                </div>
-              ))}
-            </div>
-          ))}
+                </dl>
 
-          <div role="row" className={`${GRADE} border-t border-white/[0.07] mt-2`}>
-            <div className="hidden md:block" />
-            {botoes('pe')}
-          </div>
+                <p className="mt-6 mb-3 text-white/85 text-sm font-semibold font-body">{inclui.titulo}</p>
+                <ul className="space-y-2.5">
+                  {inclui.itens.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm font-body text-white/75 leading-snug">
+                      <Check className={`mt-0.5 h-4 w-4 shrink-0 ${tom.check}`} strokeWidth={2.5} aria-hidden />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          })}
         </div>
       </div>
     </div>
