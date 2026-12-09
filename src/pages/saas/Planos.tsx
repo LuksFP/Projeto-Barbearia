@@ -71,8 +71,14 @@ const Planos = () => {
         {/* Banner trial expirado */}
         {trialExpired && (
           <div className="mb-10 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-center">
-            <p className="text-red-400 text-sm font-semibold font-body mb-1">Seu período de teste encerrou.</p>
-            <p className="text-red-400/60 text-xs font-body">Escolha um plano abaixo para continuar usando o BarberPro.</p>
+            <p className="text-red-300 text-base font-semibold font-body mb-1">
+              Seu teste grátis expirou{account?.trialEndsAt
+                ? ` em ${new Date(account.trialEndsAt).toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} às ${new Date(account.trialEndsAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`
+                : ''}.
+            </p>
+            <p className="text-red-300/70 text-sm font-body">
+              O painel está bloqueado. Sua agenda, clientes e configurações continuam salvos: escolha um plano abaixo e tudo volta como estava.
+            </p>
           </div>
         )}
 

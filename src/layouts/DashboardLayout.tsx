@@ -239,12 +239,13 @@ const DashboardLayout = () => {
   })
 
   // Label do trial: dias quando > 24h, horas/minutos quando falta menos de 1 dia.
-  // `urgent` deixa o banner vermelho na reta final (< 6h).
+  // `urgent` deixa o banner vermelho no último dia e diz quando acaba, com hora.
   const trial = (() => {
     if (account?.planStatus !== 'trial' || !account.trialEndsAt) return null
     // Já assinou no teste: a cobrança está marcada pro fim dele, nada pra cobrar aqui.
     if (account.mpAuthorizedAt && account.mpPendingPlan) return null
-    const diffMs = new Date(account.trialEndsAt).getTime() - Date.now()
+    const endsAt = new Date(account.trialEndsAt)
+    const diffMs = endsAt.getTime() - Date.now()
     if (diffMs <= 0) return null
     const hours = diffMs / (1000 * 60 * 60)
     let label: string
@@ -258,7 +259,14 @@ const DashboardLayout = () => {
       const mins = Math.max(1, Math.round(diffMs / (1000 * 60)))
       label = `${mins} ${mins === 1 ? 'minuto' : 'minutos'}`
     }
-    return { label, urgent: hours < 6 }
+    const hora = endsAt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+    const hoje = new Date()
+    const amanha = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + 1)
+    const mesmoDia = (a: Date, b: Date) => a.toDateString() === b.toDateString()
+    const quando = mesmoDia(endsAt, hoje) ? `hoje às ${hora}`
+      : mesmoDia(endsAt, amanha) ? `amanhã às ${hora}`
+      : `${endsAt.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })} às ${hora}`
+    return { label, quando, urgent: hours < 24 }
   })()
 
   if (isLoading) {
@@ -356,8 +364,12 @@ const DashboardLayout = () => {
           }`}>
             <div className="flex items-center gap-2 min-w-0">
               <Clock className={`w-4 h-4 shrink-0 ${trial.urgent ? 'text-red-400' : 'text-amber-400'}`} />
-              <p className={`text-sm font-body truncate ${trial.urgent ? 'text-red-300' : 'text-amber-300'}`}>
-                <span className="font-semibold">{trial.label}</span> restante{trial.label.startsWith('1 ') ? '' : 's'} no teste gratuito
+              <p className={`text-sm font-body ${trial.urgent ? 'text-red-300' : 'text-amber-300 truncate'}`}>
+                {trial.urgent ? (
+                  <>Seu teste grátis acaba <span className="font-semibold">{trial.quando}</span>. Depois disso o painel fica bloqueado até você assinar.</>
+                ) : (
+                  <><span className="font-semibold">{trial.label}</span> restante{trial.label.startsWith('1 ') ? '' : 's'} no teste gratuito</>
+                )}
               </p>
             </div>
             <button

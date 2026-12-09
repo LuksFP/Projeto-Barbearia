@@ -92,8 +92,14 @@ const SaasGuard = ({ children }: { children: React.ReactNode }) => {
     if (account?.planStatus === 'pending') {
       return <Navigate to={`/pagamento?plano=${account.plan ?? 'pro'}`} state={{ from: location }} replace />
     }
-    // Trial expirado: redireciona para planos com flag para exibir mensagem
-    if (account?.planStatus === 'trial') {
+    // Trial expirado: redireciona para planos com flag para exibir mensagem.
+    // O cron expire-trials passa a conta pra 'cancelled' com plan = NULL uma hora
+    // depois, no máximo; quem já pagou e cancelou mantém o plano preenchido.
+    const trialAcabou =
+      account?.planStatus === 'trial' ||
+      (account?.planStatus === 'cancelled' && !account.plan && !account.cancelAt &&
+        !!account.trialEndsAt && new Date(account.trialEndsAt).getTime() <= Date.now())
+    if (trialAcabou) {
       return <Navigate to="/planos?trial=expired" state={{ from: location }} replace />
     }
     return <Navigate to="/planos" state={{ from: location }} replace />

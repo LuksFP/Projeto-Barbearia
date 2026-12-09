@@ -271,15 +271,35 @@ function escapeHtml(s: string): string {
 
 const EMAIL_RE = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/
 
+// Quem chama é outra Edge Function com a chave de serviço?
+// A chave mudou pro formato novo (sb_secret_…): o gateway troca o Authorization
+// por um JWT que ele mesmo gera, e a comparação com `Bearer <chave>` deixou de
+// bater — todo e-mail interno voltava 401 (o lembrete do fim do teste inclusive).
+// Aceita: a própria chave (formato antigo ou no header apikey) ou o JWT com
+// role=service_role. O JWT só chega aqui depois de o gateway conferir a
+// assinatura (verify_jwt = true no config.toml), então ler o payload basta.
+function isServiceRoleCall(req: Request): boolean {
+  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+  const auth = req.headers.get('Authorization') ?? ''
+  if (serviceKey && (auth === `Bearer ${serviceKey}` || req.headers.get('apikey') === serviceKey)) return true
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : ''
+  const payload = token.split('.')[1]
+  if (!payload) return false
+  try {
+    const b64 = payload.replace(/-/g, '+').replace(/_/g, '/')
+    const claims = JSON.parse(atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4))) as { role?: unknown }
+    return claims.role === 'service_role'
+  } catch {
+    return false
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders() })
 
   // Só as outras Edge Functions (service role) podem mandar email.
   // verify_jwt sozinho não basta: a anon key pública também é um JWT válido.
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
-  if (!serviceKey || req.headers.get('Authorization') !== `Bearer ${serviceKey}`) {
-    return err('Unauthorized', 401)
-  }
+  if (!isServiceRoleCall(req)) return err('Unauthorized', 401)
 
   let body: SendEmailBody
   try {
