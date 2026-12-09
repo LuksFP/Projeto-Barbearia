@@ -56,6 +56,7 @@ const NovaSenha = lazy(() => import("./pages/saas/NovaSenha"));
 const AuthCallback = lazy(() => import("./pages/saas/AuthCallback"));
 const CompletarRegistro = lazy(() => import("./pages/saas/CompletarRegistro"));
 const AdminPainel = lazy(() => import("./pages/admin/AdminPainel"));
+const AdminEntrar = lazy(() => import("./pages/admin/AdminPainel").then(m => ({ default: m.AdminEntrar })));
 
 // Landing do SaaS
 const Index = lazy(() => import("./pages/Index"));
@@ -158,6 +159,7 @@ const App = () => (
                         <Route path="/demo/:plan" element={<Demo />} />
                         <Route path="/aceitar-convite" element={<AceitarConvite />} />
                         <Route path="/admin" element={<AdminPainel />} />
+                        <Route path="/admin/entrar" element={<AdminEntrar />} />
 
                         {/* ── Site público da barbearia ── branding da casa */}
                         <Route path="/b/:slug" element={<PublicSiteLayout />}>

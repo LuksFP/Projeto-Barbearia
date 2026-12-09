@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Loader2, LogOut, RefreshCw } from 'lucide-react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase'
@@ -9,6 +9,8 @@ import NotFound from '@/pages/NotFound'
  * Painel do dono da plataforma: quantas barbearias assinam, quanto entra por mês,
  * quem está no teste e quem saiu. Lê a RPC platform_admin_overview, que só
  * responde pra quem está na tabela platform_admins.
+ * /admin é 404 pra quem não é admin (deslogado ou logado com outra conta): a rota
+ * não se revela. O login fica em /admin/entrar (AdminEntrar, mais abaixo).
  * Visual segue o painel da barbearia (fundo #0a0a0a, dourado, font-heading).
  */
 
@@ -96,8 +98,9 @@ export default function AdminPainel() {
   const [erro, setErro] = useState('')
   const [filtro, setFiltro] = useState<Filtro>('todas')
 
+  const navigate = useNavigate()
+
   useEffect(() => {
-    document.title = 'Admin · BarberPro'
     // Fora dos buscadores mesmo que alguém publique o link.
     const robots = document.createElement('meta')
     robots.name = 'robots'
@@ -164,12 +167,19 @@ export default function AdminPainel() {
   }, [linhas])
 
   const visiveis = linhas.filter(l => noFiltro(l.s, filtro))
+  const liberado = contas !== null
 
-  if (checandoSessao) return <Tela><Loader2 className="w-5 h-5 animate-spin text-white/50 mx-auto mt-40" /></Tela>
-  if (!session) return <Tela><Entrar /></Tela>
+  useEffect(() => {
+    if (liberado) document.title = 'Admin · BarberPro'
+  }, [liberado])
 
-  // Conta logada que não é admin: a página finge que não existe (não confirma o endereço).
-  if (semAcesso) return <NotFound />
+  // Sem sessão ou conta que não é admin: a página finge que não existe.
+  if (!checandoSessao && (!session || semAcesso)) return <NotFound />
+  // Enquanto confere o acesso não mostra nada do painel (nem o cabeçalho).
+  if (!liberado) {
+    if (erro) return <NotFound />
+    return <div className="min-h-screen bg-[#0d0b09]" />
+  }
 
   return (
     <Tela>
@@ -187,7 +197,7 @@ export default function AdminPainel() {
               <span className="hidden sm:inline">{geradoEm ? `Atualizado ${new Date(geradoEm).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}` : 'Atualizar'}</span>
             </button>
             <button
-              onClick={() => supabase.auth.signOut()}
+              onClick={() => { void supabase.auth.signOut().then(() => navigate('/admin/entrar', { replace: true })) }}
               aria-label="Sair"
               className="p-2 rounded-lg text-white/60 hover:text-white hover:bg-white/[0.05]"
             >
@@ -348,7 +358,13 @@ function Linha({ c, s }: { c: Conta; s: Situacao }) {
   )
 }
 
-function Entrar() {
+/**
+ * /admin/entrar: login da conta da plataforma. Depois de entrar confere na RPC se a
+ * conta é admin; se não for, sai na hora e responde igual a senha errada, pra não
+ * confirmar quais contas existem nem que o painel existe.
+ */
+export function AdminEntrar() {
+  const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [enviando, setEnviando] = useState(false)
@@ -360,11 +376,25 @@ function Entrar() {
     setEnviando(true)
     setErro('')
     const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: senha })
+    if (!error) {
+      const { error: semAcesso } = await supabase.rpc('platform_admin_overview')
+      if (!semAcesso) { navigate('/admin', { replace: true }); return }
+      await supabase.auth.signOut()
+    }
     setEnviando(false)
-    if (error) setErro('E-mail ou senha incorretos.')
+    setErro('E-mail ou senha incorretos.')
   }
 
+  useEffect(() => {
+    const robots = document.createElement('meta')
+    robots.name = 'robots'
+    robots.content = 'noindex, nofollow'
+    document.head.appendChild(robots)
+    return () => robots.remove()
+  }, [])
+
   return (
+    <Tela>
     <form onSubmit={entrar} className="max-w-sm mx-auto mt-32 px-6">
       <p className="font-heading text-lg text-amber-400 tracking-wider">BARBERPRO</p>
       <h1 className="font-heading text-3xl tracking-wide text-white mb-1">PAINEL DA PLATAFORMA</h1>
@@ -387,5 +417,6 @@ function Entrar() {
         {enviando && <Loader2 className="w-4 h-4 animate-spin" />} Entrar
       </button>
     </form>
+    </Tela>
   )
 }
