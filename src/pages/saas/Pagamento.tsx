@@ -112,7 +112,7 @@ const Pagamento = () => {
             <ArrowLeft className="w-4 h-4" />
             Cadastro
           </button>
-          <span className="font-heading text-lg text-amber-400 tracking-wider">BARBEROS</span>
+          <span className="font-heading text-lg text-amber-400 tracking-wider">BARBERPRO</span>
           <div className="flex items-center gap-1.5 text-white/20 text-xs font-body">
             <Lock className="w-3 h-3" />
             Pagamento seguro

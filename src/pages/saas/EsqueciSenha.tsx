@@ -50,7 +50,7 @@ const EsqueciSenha = () => {
             <ArrowLeft className="w-4 h-4" />
             Voltar
           </button>
-          <span className="font-heading text-lg text-amber-400 tracking-wider">BARBEROS</span>
+          <span className="font-heading text-lg text-amber-400 tracking-wider">BARBERPRO</span>
           <div className="w-16" />
         </div>
       </div>

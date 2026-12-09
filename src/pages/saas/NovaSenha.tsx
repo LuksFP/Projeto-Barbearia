@@ -125,7 +125,7 @@ const NovaSenha = () => {
       <div className="border-b border-white/5 shrink-0">
         <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
           <span className="text-white/20 text-sm font-body">Redefinição de senha</span>
-          <span className="font-heading text-lg text-amber-400 tracking-wider">BARBEROS</span>
+          <span className="font-heading text-lg text-amber-400 tracking-wider">BARBERPRO</span>
           <div className="w-24" />
         </div>
       </div>

@@ -122,7 +122,7 @@ const AceitarConvite = () => {
           <div className="w-9 h-9 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center">
             <Scissors className="w-4 h-4 text-amber-400" />
           </div>
-          <span className="font-heading text-xl text-amber-400 tracking-wider">BARBEROS</span>
+          <span className="font-heading text-xl text-amber-400 tracking-wider">BARBERPRO</span>
         </div>
 
         <div className="mb-8">

@@ -97,7 +97,7 @@ const Registrar = () => {
             <ArrowLeft className="w-4 h-4" />
             Planos
           </button>
-          <span className="font-heading text-lg text-amber-400 tracking-wider">BARBEROS</span>
+          <span className="font-heading text-lg text-amber-400 tracking-wider">BARBERPRO</span>
           <Link to="/entrar" className="text-white/40 hover:text-white text-sm font-body transition-colors">
             Já tenho conta
           </Link>
