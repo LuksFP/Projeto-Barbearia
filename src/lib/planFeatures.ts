@@ -5,7 +5,7 @@ import type { SaasAccount, SaasPlan } from '@/types/saas'
 
 /** O plano que vale pros recursos. No teste grátis a conta ainda não tem plano
  *  (só ganha quando assina), mas usa tudo do Premium. O banco faz a mesma
- *  conta em barbershop_store_plan (20261212120000_trial_is_premium.sql). */
+ *  conta em barbershop_store_plan (20261212180000_trial_is_premium.sql). */
 export const featurePlan = (
   account: Pick<SaasAccount, 'plan' | 'planStatus'> | null | undefined,
 ): SaasPlan | null => (account?.planStatus === 'trial' ? 'premium' : account?.plan ?? null)
