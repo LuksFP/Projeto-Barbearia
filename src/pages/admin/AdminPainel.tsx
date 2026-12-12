@@ -4,6 +4,7 @@ import { Loader2, LogOut, RefreshCw } from 'lucide-react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase'
 import NotFound from '@/pages/NotFound'
+import AdminSugestoes from './AdminSugestoes'
 
 /**
  * Painel do dono da plataforma: quantas barbearias assinam, quanto entra por mês,
@@ -264,6 +265,8 @@ export default function AdminPainel() {
                 </ul>
               </section>
             )}
+
+            <AdminSugestoes />
 
             <section className="mt-14">
               <div className="flex flex-wrap items-baseline gap-x-6 gap-y-3 mb-4">

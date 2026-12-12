@@ -1515,6 +1515,14 @@ export type Database = {
         Args: Record<string, never>
         Returns: Json
       }
+      platform_admin_suggestions: {
+        Args: Record<string, never>
+        Returns: Json
+      }
+      platform_admin_answer_suggestion: {
+        Args: { p_id: string; p_status: string; p_reply: string | null }
+        Returns: undefined
+      }
       ensure_fixed_appointments: {
         Args: { p_barbershop_id: string; p_days?: number }
         Returns: number
