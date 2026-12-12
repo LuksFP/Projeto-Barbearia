@@ -16,7 +16,7 @@ const Pagamento = () => {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { account, accessToken, isLoading } = useSaasAccount()
-  const plano = (searchParams.get('plano') ?? account?.plan ?? 'pro') as SaasPlan
+  const plano = (searchParams.get('plano') ?? account?.plan ?? 'premium') as SaasPlan
   const planConfig = SAAS_PLANS.find(p => p.id === plano) ?? SAAS_PLANS[1]
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)

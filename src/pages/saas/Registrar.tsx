@@ -11,8 +11,9 @@ import { motion } from 'framer-motion'
 const Registrar = () => {
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
-  const plano = (searchParams.get('plano') ?? 'pro') as SaasPlan
-  const planConfig = SAAS_PLANS.find(p => p.id === plano) ?? SAAS_PLANS[1]
+  const plano = (searchParams.get('plano') ?? 'premium') as SaasPlan
+  // O teste grátis é sempre do Premium, venha o link de qual plano vier
+  const premium = SAAS_PLANS.find(p => p.id === 'premium') ?? SAAS_PLANS[SAAS_PLANS.length - 1]
 
   const { signup, isLoggedIn, hasActivePlan, account, isLoading } = useSaasAccount()
 
@@ -145,19 +146,13 @@ const Registrar = () => {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-amber-400 text-xs font-semibold font-body">Você vai testar o plano</p>
-                <p className="text-white font-semibold font-body">{planConfig.name} <span className="text-white/45 font-normal">· depois dos 7 dias, R$ {planConfig.price.toFixed(2).replace('.', ',')}/mês</span></p>
+                <p className="text-white font-semibold font-body">{premium.name} <span className="text-white/45 font-normal">· 7 dias grátis, com tudo liberado</span></p>
               </div>
-              <button
-                onClick={() => navigate('/planos')}
-                className="text-white/30 hover:text-white/60 text-xs font-body transition-colors"
-              >
-                Trocar
-              </button>
             </div>
 
             <h1 className="font-heading text-3xl tracking-wide text-white mb-2">COMEÇAR O TESTE GRÁTIS</h1>
             <p className="text-white/40 text-sm font-body mb-5">
-              7 dias com tudo do Premium liberado, sem cartão. Só cobra se você assinar.
+              7 dias no plano mais completo, sem cartão. No fim você escolhe o plano, e só cobra se assinar.
             </p>
 
             <div className="border-l-2 border-amber-500 pl-4 mb-8">

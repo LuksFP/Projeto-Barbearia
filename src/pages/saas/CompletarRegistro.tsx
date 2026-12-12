@@ -22,8 +22,9 @@ function generateEmbedKey(slug: string): string {
 const CompletarRegistro = () => {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
-  const plano = (searchParams.get('plano') ?? 'pro') as SaasPlan
-  const planConfig = SAAS_PLANS.find(p => p.id === plano) ?? SAAS_PLANS[1]
+  const plano = (searchParams.get('plano') ?? 'premium') as SaasPlan
+  // O teste grátis é sempre do Premium
+  const premium = SAAS_PLANS.find(p => p.id === 'premium') ?? SAAS_PLANS[SAAS_PLANS.length - 1]
 
   const { refreshAccount } = useSaasAccount()
 
@@ -87,8 +88,8 @@ const CompletarRegistro = () => {
             <Scissors className="w-4 h-4 text-amber-400" />
           </div>
           <div>
-            <p className="text-amber-400 text-xs font-semibold font-body">Plano selecionado</p>
-            <p className="text-white font-semibold font-body text-sm">{planConfig.name} — R$ {planConfig.price.toFixed(2).replace('.', ',')}/mês</p>
+            <p className="text-amber-400 text-xs font-semibold font-body">Você vai testar o plano</p>
+            <p className="text-white font-semibold font-body text-sm">{premium.name} <span className="text-white/45 font-normal">· 7 dias grátis</span></p>
           </div>
         </div>
 

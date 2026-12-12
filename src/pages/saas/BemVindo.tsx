@@ -31,7 +31,7 @@ const BemVindoTeste = () => {
   const navigate = useNavigate()
   const { account } = useSaasAccount()
   const { mode, install } = useInstallApp()
-  const planConfig = SAAS_PLANS.find(p => p.id === account?.plan) ?? SAAS_PLANS[1]
+  const planConfig = SAAS_PLANS.find(p => p.id === account?.plan) ?? SAAS_PLANS.find(p => p.id === 'premium')!
   const dias = diasRestantes(account?.trialEndsAt ?? null)
   const jaInstalado = isStandaloneApp()
   const pushLiberado = planConfig.id !== 'basic'

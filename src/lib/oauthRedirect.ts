@@ -20,7 +20,7 @@ export function afterOAuth(s: OAuthState): string {
   if (!s.hasSession) return '/entrar?erro=oauth'
   if (!s.account) {
     // Equipe convidada não cria outra barbearia
-    return s.isMember ? '/dashboard' : `/registrar/completar?plano=${s.plano ?? 'pro'}`
+    return s.isMember ? '/dashboard' : `/registrar/completar?plano=${s.plano ?? 'premium'}`
   }
   if (s.account.status === 'pending') return `/pagamento?plano=${s.plano ?? asPlan(s.account.plan) ?? 'pro'}`
   return '/dashboard'

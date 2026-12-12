@@ -10,7 +10,7 @@ test('sem sessão (negou no Google ou falhou): volta pra entrar com aviso', () =
 
 test('quem nunca assinou completa o cadastro, levando o plano escolhido', () => {
   assert.equal(afterOAuth({ ...base, plano: 'basic' }), '/registrar/completar?plano=basic')
-  assert.equal(afterOAuth(base), '/registrar/completar?plano=pro')
+  assert.equal(afterOAuth(base), '/registrar/completar?plano=premium')
 })
 
 test('quem é da equipe de uma barbearia não cria outra barbearia', () => {
