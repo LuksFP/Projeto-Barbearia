@@ -1,7 +1,14 @@
 // Travas do plano Básico — o mesmo que o banco faz em 20261109074946_basic_plan_limits.sql.
 // O que já existia antes da trava continua valendo (equipe maior, clube criado,
 // aparelho com aviso, comissão mexida); só não entra coisa nova.
-import type { SaasPlan } from '@/types/saas'
+import type { SaasAccount, SaasPlan } from '@/types/saas'
+
+/** O plano que vale pros recursos. No teste grátis a conta ainda não tem plano
+ *  (só ganha quando assina), mas usa tudo do Premium. O banco faz a mesma
+ *  conta em barbershop_store_plan (20261212120000_trial_is_premium.sql). */
+export const featurePlan = (
+  account: Pick<SaasAccount, 'plan' | 'planStatus'> | null | undefined,
+): SaasPlan | null => (account?.planStatus === 'trial' ? 'premium' : account?.plan ?? null)
 
 /** Só trava quando o plano é Básico de verdade. Sem conta carregada (barbeiro
  *  convidado, carregando) não esconde nada — o banco segura de qualquer jeito. */

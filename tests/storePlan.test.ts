@@ -19,3 +19,12 @@ test('desmarcado e fora do site não ocupam vaga', () => {
   const list = [p('a', '2026-01', false), p('b', '2026-02', true, false), p('c', '2026-03')]
   assert.deepEqual([...bumpSelection(list, 1)], ['c'])
 })
+
+test('teste grátis vale como Premium; fora dele vale o plano da conta', async () => {
+  const { featurePlan } = await import('../src/lib/planFeatures.ts')
+  assert.equal(featurePlan({ plan: null, planStatus: 'trial' }), 'premium')
+  assert.equal(featurePlan({ plan: 'basic', planStatus: 'trial' }), 'premium')
+  assert.equal(featurePlan({ plan: 'basic', planStatus: 'active' }), 'basic')
+  assert.equal(featurePlan({ plan: null, planStatus: 'cancelled' }), null)
+  assert.equal(featurePlan(null), null)
+})

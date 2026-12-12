@@ -109,7 +109,7 @@ const DashboardConfiguracoes = () => {
         <Field label="Nome"       value={barbershop.name} />
         <Field label="Slug / URL" value={`/b/${barbershop.slug}`} hint="imutável" />
         <Field label="Tagline"    value={barbershop.tagline} />
-        <Field label="Plano"      value={account?.plan ? PLAN_NAME[account.plan] : 'Sem plano'} hint={barbershop.active ? 'Ativo' : 'Inativo'} />
+        <Field label="Plano"      value={account?.planStatus === 'trial' ? 'Premium (teste grátis)' : account?.plan ? PLAN_NAME[account.plan] : 'Sem plano'} hint={barbershop.active ? 'Ativo' : 'Inativo'} />
       </Section>
 
       <Section title="Contato e Localização" icon={MapPin}>

@@ -157,7 +157,7 @@ const Registrar = () => {
 
             <h1 className="font-heading text-3xl tracking-wide text-white mb-2">COMEÇAR O TESTE GRÁTIS</h1>
             <p className="text-white/40 text-sm font-body mb-5">
-              7 dias com o painel liberado, sem cartão. Só cobra se você assinar.
+              7 dias com tudo do Premium liberado, sem cartão. Só cobra se você assinar.
             </p>
 
             <div className="border-l-2 border-amber-500 pl-4 mb-8">

@@ -13,6 +13,7 @@ import { useTenant } from '@/contexts/TenantContext'
 import { useSaasAccount } from '@/contexts/SaasAccountContext'
 import { useProducts, productErrorMessage } from '@/hooks/useProducts'
 import { bumpLimit, hasFullStore } from '@/lib/storePlan'
+import { featurePlan } from '@/lib/planFeatures'
 import { toast } from '@/hooks/use-toast'
 import ProductFormDialog from '@/components/dashboard/products/ProductFormDialog'
 import OrdersList, { groupOrders } from '@/components/dashboard/products/OrdersList'
@@ -32,9 +33,10 @@ const stockState = (p: Product): 'ok' | 'acabando' | 'esgotado' =>
 const DashboardProdutos = () => {
   const { barbershop, isAdmin } = useTenant()
   const { account } = useSaasAccount()
-  const fullStore = hasFullStore(account?.plan)
-  const limit = bumpLimit(account?.plan)
-  const planName = PLAN_NAME[account?.plan ?? 'basic']
+  const plan = featurePlan(account)
+  const fullStore = hasFullStore(plan)
+  const limit = bumpLimit(plan)
+  const planName = PLAN_NAME[plan ?? 'basic']
   const { products, sales, loading, demo, save, remove, setOrderStatus, reload } = useProducts(barbershop?.id)
   // Pagamento online (Mercado Pago) por pedido; demo não tem
   const [payments, setPayments] = useState<Map<string, OnlinePayment>>(new Map())

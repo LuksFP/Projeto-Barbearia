@@ -11,6 +11,7 @@ import { useTenant } from '@/contexts/TenantContext'
 import { useSaasAccount } from '@/contexts/SaasAccountContext'
 import { demoStoreSettings, productErrorMessage, saveDemoStoreSettings, useProducts } from '@/hooks/useProducts'
 import { bumpLimit, bumpSelection, hasFullStore } from '@/lib/storePlan'
+import { featurePlan } from '@/lib/planFeatures'
 import { toast } from '@/hooks/use-toast'
 import { PLAN_NAME } from '@/types/saas'
 import OnlinePaymentSettings from './OnlinePaymentSettings'
@@ -22,7 +23,7 @@ const StoreSettings = ({ canEdit }: { canEdit: boolean }) => {
   const { barbershop, updateBarbershop } = useTenant()
   const { account } = useSaasAccount()
   const { products, loading, demo, setInBump } = useProducts(barbershop?.id)
-  const plan = account?.plan ?? 'basic'
+  const plan = featurePlan(account) ?? 'basic'
   const limit = bumpLimit(plan)
   const premium = hasFullStore(plan)
 

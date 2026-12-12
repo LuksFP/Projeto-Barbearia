@@ -38,7 +38,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          Toda conta nova tem <strong>7 dias grátis</strong>, sem cadastrar cartão. Depois disso, o painel só
+          Toda conta nova tem <strong>7 dias grátis</strong> com tudo do plano Premium, sem cadastrar cartão. Depois disso, o painel só
           continua liberado com um plano pago. Os planos, preços e o que cada um inclui estão na{' '}
           <Link to="/planos">página de planos</Link>.
         </p>

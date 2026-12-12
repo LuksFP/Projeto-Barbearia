@@ -368,7 +368,7 @@ const DashboardLayout = () => {
                 {trial.urgent ? (
                   <>Seu teste grátis acaba <span className="font-semibold">{trial.quando}</span>. Depois disso o painel fica bloqueado até você assinar.</>
                 ) : (
-                  <><span className="font-semibold">{trial.label}</span> restante{trial.label.startsWith('1 ') ? '' : 's'} no teste gratuito</>
+                  <><span className="font-semibold">{trial.label}</span> restante{trial.label.startsWith('1 ') ? '' : 's'} no teste gratuito, com tudo do Premium liberado</>
                 )}
               </p>
             </div>

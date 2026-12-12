@@ -22,6 +22,7 @@ import { productRepository, type StoreMonth } from '@/repositories/productReposi
 import PlaqueGoal from '@/components/dashboard/PlaqueGoal'
 import { buildFixedReminder } from '@/lib/reminders'
 import { waUrl } from '@/lib/whatsapp'
+import { featurePlan } from '@/lib/planFeatures'
 import type { BarbershopAppointment } from '@/types/tenant'
 import type { MonthRevenue } from '@/types/tenant'
 
@@ -248,8 +249,8 @@ const DashboardOverview = () => {
   const [storeMonths, setStoreMonths] = useState<StoreMonth[]>([])
   const [copiedLink, setCopiedLink] = useState(false)
 
-  // Todo plano tem site público com agendamento; sem plano, sem link
-  const hasSite = !!account?.plan
+  // Todo plano tem site público com agendamento (teste grátis incluso); sem plano, sem link
+  const hasSite = !!featurePlan(account)
   const publicUrl = publicSiteUrl(barbershop?.slug ?? '')
 
   const copyPublicLink = async () => {

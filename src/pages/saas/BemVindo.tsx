@@ -48,7 +48,7 @@ const BemVindoTeste = () => {
         <div>
           <p className="inline-flex items-center gap-2 text-amber-400 text-xs font-semibold tracking-[0.25em] uppercase font-body mb-5">
             <Scissors className="w-3.5 h-3.5" />
-            Teste grátis ativo{dias !== null && ` · ${dias} ${dias === 1 ? 'dia' : 'dias'} restantes`}
+            Teste grátis ativo{dias !== null && ` · ${dias} ${dias === 1 ? 'dia' : 'dias'} restantes`} · tudo do Premium
           </p>
           <h1 className="font-heading text-5xl md:text-6xl tracking-wide leading-[0.95] mb-5">
             {account?.ownerName?.split(' ')[0].toUpperCase() ?? 'BARBEIRO'},

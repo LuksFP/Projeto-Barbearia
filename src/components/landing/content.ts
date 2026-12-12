@@ -65,7 +65,7 @@ export const PERGUNTAS: Pergunta[] = [
   {
     pergunta: 'Dá pra testar antes de pagar?',
     resposta:
-      'Dá. São 7 dias grátis com acesso ao painel, sem cadastrar cartão. E a demonstração abre agora mesmo, sem criar conta.',
+      'Dá. São 7 dias grátis com tudo do Premium liberado, sem cadastrar cartão. E a demonstração abre agora mesmo, sem criar conta.',
   },
   {
     pergunta: 'Tem app pra instalar no celular?',

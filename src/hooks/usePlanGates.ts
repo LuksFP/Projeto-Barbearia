@@ -3,7 +3,7 @@
 // o banco faz a mesma conta em 20261109074946_basic_plan_limits.sql.
 import { useSaasAccount } from '@/contexts/SaasAccountContext'
 import { useTenant } from '@/contexts/TenantContext'
-import { BASIC_TEAM_LIMIT, commissionInUse, isBasicPlan } from '@/lib/planFeatures'
+import { BASIC_TEAM_LIMIT, commissionInUse, featurePlan, isBasicPlan } from '@/lib/planFeatures'
 
 export interface PlanGates {
   basic: boolean
@@ -21,7 +21,7 @@ export interface PlanGates {
 export function usePlanGates(): PlanGates {
   const { account } = useSaasAccount()
   const { barbers, memberships } = useTenant()
-  const basic = isBasicPlan(account?.plan)
+  const basic = isBasicPlan(featurePlan(account))
   return {
     basic,
     teamFull: basic && barbers.length >= BASIC_TEAM_LIMIT,

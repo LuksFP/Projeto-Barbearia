@@ -16,6 +16,7 @@ import {
 } from '@/repositories/productRepository'
 import type { PublicProduct, StoreMode } from '@/repositories/publicStoreRepository'
 import { bumpLimit, bumpSelection, hasFullStore } from '@/lib/storePlan'
+import { featurePlan } from '@/lib/planFeatures'
 import { useSaasAccount } from '@/contexts/SaasAccountContext'
 import type { SaasPlan } from '@/types/saas'
 
@@ -170,7 +171,7 @@ export function useProducts(barbershopId: string | undefined) {
   const save = async (input: ProductInput, id?: string): Promise<Product> => {
     if (!barbershopId) throw new Error('sem barbearia')
     // Cadastro é livre; o produto novo só entra no "Leve junto" se sobrar vaga
-    const limit = bumpLimit(demo ? demoPlanOf(barbershopId) : account?.plan)
+    const limit = bumpLimit(demo ? demoPlanOf(barbershopId) : featurePlan(account))
     const current = demo ? loadDemo(barbershopId).products.filter(p => p.active) : products
     const hasSlot = limit === null || bumpSelection(current, limit).size < limit
     if (demo) {
@@ -216,7 +217,7 @@ export function useProducts(barbershopId: string | undefined) {
   const setInBump = async (id: string, inBump: boolean) => {
     // Quem está marcado mas ficou fora do limite é desmarcado antes: senão
     // entraria sozinho no lugar do produto que o dono acabou de tirar
-    const limit = bumpLimit(demo && barbershopId ? demoPlanOf(barbershopId) : account?.plan)
+    const limit = bumpLimit(demo && barbershopId ? demoPlanOf(barbershopId) : featurePlan(account))
     const inUse = bumpSelection(products, limit)
     const changes = new Map(
       products.filter(p => p.inBump && p.visibleOnSite && !inUse.has(p.id)).map(p => [p.id, false]),
