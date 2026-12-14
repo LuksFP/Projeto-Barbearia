@@ -70,7 +70,7 @@ const ClientReturnPanel = ({ client }: { client: BarbershopClient }) => {
     }, 'Prêmio entregue')
   }
 
-  const useOne = (p: ClientPackage) => run(async () => {
+  const consumeOne = (p: ClientPackage) => run(async () => {
     await returnRepository.use(bs, p)
     await loadPacks()
   }, 'Descontado 1 do pacote')
@@ -139,7 +139,7 @@ const ClientReturnPanel = ({ client }: { client: BarbershopClient }) => {
             <div key={p.id} className="mb-3">
               <p className="text-sm font-body text-white/80">{p.name} · <b>restam {p.totalUses - p.used}</b> de {p.totalUses} <span className="text-white/65">({brl(p.price)})</span></p>
               <div className="flex items-center gap-3 mt-1.5">
-                {p.used < p.totalUses && <button type="button" disabled={busy} onClick={() => void useOne(p)} className="h-9 px-3 rounded-lg border border-amber-500/40 text-amber-300 text-xs font-semibold font-body disabled:opacity-40">Usar 1</button>}
+                {p.used < p.totalUses && <button type="button" disabled={busy} onClick={() => void consumeOne(p)} className="h-9 px-3 rounded-lg border border-amber-500/40 text-amber-300 text-xs font-semibold font-body disabled:opacity-40">Usar 1</button>}
                 {p.used > 0 && <button type="button" disabled={busy} onClick={() => void undoOne(p)} className="h-9 text-xs font-body text-white/65 underline underline-offset-2 hover:text-white">Desfazer último</button>}
               </div>
             </div>
