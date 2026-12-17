@@ -53,6 +53,29 @@ async function markPastDue(supabase: ReturnType<typeof createAdminClient>, accou
   if (error) throw new Error(`markPastDue: ${error.message}`)
 }
 
+// Uma conta pode ter mais de uma assinatura no Stripe: cada checkout com cartão
+// recusado deixa uma assinatura 'incomplete' para trás, que o Stripe expira
+// ~23h depois (incomplete_expired). O evento dessa tentativa antiga traz o mesmo
+// saas_account_id e derrubava a conta que já tinha pago por outra assinatura.
+// Só a assinatura gravada na conta pode mudar o status dela; sem nenhuma gravada
+// (ainda no teste), só um evento que ativa o plano conta.
+async function isCurrentSubscription(
+  supabase: ReturnType<typeof createAdminClient>,
+  accountId: string,
+  sub: Stripe.Subscription,
+  allowWhenNone: boolean,
+): Promise<boolean> {
+  const { data, error } = await supabase
+    .from('saas_accounts')
+    .select('stripe_subscription_id')
+    .eq('id', accountId)
+    .maybeSingle()
+  if (error) throw new Error(`isCurrentSubscription: ${error.message}`)
+  const current = data?.stripe_subscription_id as string | null | undefined
+  if (current) return current === sub.id
+  return allowWhenNone
+}
+
 Deno.serve(async (req) => {
   if (req.method !== 'POST') return err('Method not allowed', 405)
 
@@ -150,6 +173,12 @@ Deno.serve(async (req) => {
 
       if (!accountId) break
 
+      const ativa = sub.status === 'active' || sub.status === 'trialing'
+      if (!(await isCurrentSubscription(supabase, accountId, sub, ativa && !sub.cancel_at_period_end))) {
+        console.log(`subscription.updated ignorado: ${sub.id} (${sub.status}) não é a assinatura atual da conta ${accountId}`)
+        break
+      }
+
       const update: Record<string, string | null> = {}
       let nextStatus: string
 
@@ -220,6 +249,11 @@ Deno.serve(async (req) => {
       const sub = event.data.object as Stripe.Subscription
       const accountId = sub.metadata?.saas_account_id
       if (!accountId) break
+
+      if (!(await isCurrentSubscription(supabase, accountId, sub, false))) {
+        console.log(`subscription.deleted ignorado: ${sub.id} não é a assinatura atual da conta ${accountId}`)
+        break
+      }
 
       const { data: account } = await supabase
         .from('saas_accounts')
